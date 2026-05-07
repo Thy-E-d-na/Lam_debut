@@ -1,0 +1,3 @@
+Each model uses 2 UV maps. UV0 uses tex_001, and UV1 uses tex_000. The model's scale appears to be modified in-game. Some additional edits may be necessary to match the in-game appearance.
+
+Model obj24_goddess02 appears to be a low-poly version. Reuses the same textures as obj05_goddess01.
