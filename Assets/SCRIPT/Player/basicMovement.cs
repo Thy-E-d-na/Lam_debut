@@ -1,47 +1,46 @@
 using UnityEngine;
-using UnityEngine.AI;
-
+using UnityEngine.InputSystem;
 
 public class basicMovement : MonoBehaviour
 {
-    private NavMeshAgent agent;
-    private Animator anim;
+    [SerializeField] private float walkSpeed = 10f;
+    [SerializeField] private float rotateSpeed = 10f;
 
-    [Header("Movement")]
-    public float walkSpeed = 3.5f;
+    public CharacterController _charCtrl;
 
-    [Header("Input Setting")]
-    [SerializeField] private LayerMask groundLayer;
-    [SerializeField] private float sampleDistance = 0.5f;
-    
-    public static event System.Action<Vector3> OnGroundTouch;
-    private void Start()
+    private InputAction moveInput;
+
+
+    private float gravity = 9.81f;
+
+
+    private void Awake()
     {
-        anim = GetComponent<Animator>();
-        agent = GetComponent<NavMeshAgent>();
-        agent.speed = walkSpeed;
+        _charCtrl = GetComponent<CharacterController>();
+        moveInput = InputSystem.actions["Move"];
     }
     private void Update()
     {
-        if(Input.GetMouseButtonDown(0))
+        if (_charCtrl.isGrounded)
         {
-            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-            RaycastHit hit;
-            if (Physics.Raycast(ray, out hit,groundLayer))
-            {
-                //check if the clicked point is on the NavMesh
-                if(NavMesh.SamplePosition(hit.point, out NavMeshHit navHit, sampleDistance, NavMesh.AllAreas))
-                {
-                    agent.SetDestination(navHit.position);
-                    OnGroundTouch?.Invoke(navHit.position);
-                }
-                else 
-                    Debug.Log("Clicked point is not on the NavMesh.");
-            }
+            Move();
         }
-        //Player Animation
-        float normalizedSpeed = Mathf.InverseLerp(0f, agent.speed, agent.velocity.magnitude);
-        anim.SetFloat("speed", normalizedSpeed);
+        else
+        {
+            _charCtrl.Move(Vector3.down * gravity * Time.deltaTime);
+        }
+     
     }
-
+    void Move()
+    {
+        var input = moveInput.ReadValue<Vector2>();
+        var direction = (Vector3.right * input.x + Vector3.forward * input.y).normalized;
+        _charCtrl.Move(direction * walkSpeed * Time.deltaTime);
+        if(direction != Vector3.zero)
+        {
+            var targetRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotateSpeed * Time.deltaTime);
+        }
+    }
+    
 }
