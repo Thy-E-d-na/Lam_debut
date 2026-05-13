@@ -1,17 +1,29 @@
 using UnityEngine;
 
-public class ShiftMngt 
+public class ShiftMngt: MonoBehaviour
 {
+    //shiftData
     private int workDays = 5;
     public int currentDay = 0;
     private float timeConstraint = 600f;
     public float timeLeft = 0f;
 
+    private bool shiftStart = false;
 
-    public void startShift()
+    private void Start()
+    {
+        startShift();
+    }
+    private void Update()
+    {
+        timeLeft -= Time.deltaTime;
+        isShiftOver();
+    }
+    public bool startShift()
     {
         currentDay++;
         timeLeft = timeConstraint;
+        return shiftStart;
     }
     public bool finishShift()
     {
@@ -32,3 +44,4 @@ public class ShiftMngt
         return false;
     }
 }
+
