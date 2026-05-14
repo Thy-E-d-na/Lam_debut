@@ -17,6 +17,7 @@ public class basicMovement : MonoBehaviour
 
     private Vector3 velocity;
    
+    WaveMngt waveMngt;
 
     private void Awake()
     {
@@ -24,7 +25,17 @@ public class basicMovement : MonoBehaviour
         moveInput = InputSystem.actions["Move"];
 
     }
-    private void Update() => Move();
+    private void Start()
+    {
+        waveMngt = FindAnyObjectByType<WaveMngt>();
+    }
+    private void Update()
+    {
+        Move();
+        if (transform.position.y < waveMngt.waterSurface.transform.position.y)
+            transform.position = new Vector3(630, 120, 80); // Reset player position to the origin
+    }
+   
 
     void Move()
     {

@@ -1357,7 +1357,7 @@
     "m_Title": "ABSORPTION",
     "m_Position": {
         "x": -1948.0001220703125,
-        "y": -86.99986267089844
+        "y": -87.00006103515625
     }
 }
 
@@ -2703,10 +2703,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "waveScale",
+    "m_Name": "waveFrequency",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "waveScale",
-    "m_DefaultReferenceName": "_waveScale",
+    "m_RefNameGeneratedByDisplayName": "waveFrequency",
+    "m_DefaultReferenceName": "_waveFrequency",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -2718,7 +2718,7 @@
     "m_Hidden": false,
     "m_PerRendererData": false,
     "m_customAttributes": [],
-    "m_Value": 2.0,
+    "m_Value": 8.0,
     "m_FloatType": 0,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {
@@ -2768,7 +2768,7 @@
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "48d0695b6d544767981b4cda6a48e7c9",
     "m_Id": 0,
-    "m_DisplayName": "waveScale",
+    "m_DisplayName": "waveFrequency",
     "m_SlotType": 1,
     "m_Hidden": false,
     "m_ShaderOutputName": "Out",
@@ -5560,8 +5560,8 @@
     "m_ObjectId": "b8d327595dbc4486b498f02b7b013585",
     "m_Title": "COLOR",
     "m_Position": {
-        "x": -1341.0,
-        "y": -491.99993896484377
+        "x": -1341.0001220703125,
+        "y": -492.00006103515627
     }
 }
 
@@ -6103,7 +6103,7 @@
     "m_Title": "RIPPLE",
     "m_Position": {
         "x": -1808.0001220703125,
-        "y": 602.0001831054688
+        "y": 602.0
     }
 }
 
@@ -6129,8 +6129,8 @@
     "m_ObjectId": "dc2568baae1f44f398cc21cf3073041d",
     "m_Title": "DEPTH",
     "m_Position": {
-        "x": -2648.0,
-        "y": 321.00018310546877
+        "x": -2648.000244140625,
+        "y": 320.9999694824219
     }
 }
 

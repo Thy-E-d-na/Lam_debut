@@ -7,15 +7,18 @@ public class WaveMngt : MonoBehaviour
     [SerializeField] private float waveHeight = 0.5f;
     [SerializeField] private float waveFrequency = 1f;
     [SerializeField] private float waveSpeed = 1f;
+   
 
     private const int textureSize = 256;
 
     public GameObject waterSurface;
     Material waterMat;
     Texture2D waveScale;
+
+
     private void Start()
     {
-        
+        SetVariables();
     }
     void SetVariables()
     {
@@ -26,9 +29,9 @@ public class WaveMngt : MonoBehaviour
     {
         waveScale = new Texture2D(textureSize, textureSize, TextureFormat.RGBA32, false);
         waveScale.wrapMode = TextureWrapMode.Repeat;
-        for(int i = 0; i < textureSize; i++)
+        for (int i = 0; i < textureSize; i++)
         {
-            for(int j = 0; j < textureSize; j++)
+            for (int j = 0; j < textureSize; j++)
             {
                 float x = (float)i / textureSize;
                 float y = (float)j / textureSize;
@@ -41,8 +44,8 @@ public class WaveMngt : MonoBehaviour
     }
     public float waterHeightAtPosition(Vector3 position)
     {
-        return waterSurface.transform.position.y + 
-        waveScale.GetPixelBilinear(position.x * waveFrequency, position.z * waveFrequency + Time.time * waveSpeed).g 
+        return waterSurface.transform.position.y +
+        waveScale.GetPixelBilinear(position.x * waveFrequency, position.z * waveFrequency + Time.time * waveSpeed).g
         * waveHeight * waterSurface.transform.localScale.x;
     }
     private void OnValidate()
@@ -58,4 +61,12 @@ public class WaveMngt : MonoBehaviour
         waterMat.SetFloat("_WaveSpeed", waveSpeed);
     }
 
+
+    
 }
+
+
+
+
+
+

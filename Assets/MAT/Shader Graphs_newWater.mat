@@ -24,6 +24,14 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _SampleTexture2DLOD_bf4b1ae43471452aae303c8918244b60_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: 1a22cc4495d73514aa761aec724cd525, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _displacement:
+        m_Texture: {fileID: 2800000, guid: 91e4930f3dddabb4f89b27fbccc12095, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -48,6 +56,7 @@ Material:
     - _rippleStrength: 9.1
     - _waterDepth: 0.8
     - _waveAmplitude: 0
+    - _waveFrequency: 0.7
     - _waveScale: 1
     - _waveSpeed: 0.2
     m_Colors:

@@ -8,4 +8,6 @@ public class SoulMovement : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
     }
+
+    [SerializeField] private float moveSpeed = 5f;
 }
