@@ -1,0 +1,1148 @@
+fileFormatVersion: 2
+guid: 7d63079eb5fca9545b7dca10176a2101
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 652
+        width: 126
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5fda8009fd18b046a4a6035f2afa18a
+      internalID: 1880340225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_1
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 652
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46ee21f4b947df34082c046480f07d06
+      internalID: -1081778961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_2
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 652
+        width: 126
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1159039ea6eed9643b0603f1d0f3534b
+      internalID: -1070104171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_3
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 652
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48f4013e3c447f947958f0519b322430
+      internalID: 1754441429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_4
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 652
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b53e951f486eb8440be7b61e06dbaf2e
+      internalID: -451421245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_5
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 652
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3ac1e4b71e073246876231d0e0da592
+      internalID: -1134024731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_6
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 652
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b7fdf05713217249acc8afa41e7145a
+      internalID: 1965908879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_7
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 652
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e8fe206a93a6614193e1eb4ac1e7da1
+      internalID: -61143155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 522
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 570e51084d6eba54aaadbca4250f474c
+      internalID: 538697757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_9
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 522
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7dba76157e9b3a41bb8ce968a46dca9
+      internalID: -603814804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_10
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 522
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d677bf67618d08429b789e06b8f3c4d
+      internalID: 2089191271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_11
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 522
+        width: 126
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6dcf62a0eabfd5438de8251588b5dab
+      internalID: 2069206289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_12
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 522
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc29e5a801e1bf24dadeca165f1f61f2
+      internalID: 817348296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_13
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 522
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0802b35ec19a3f645842799d8e6668f8
+      internalID: 475616317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_14
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 522
+        width: 126
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8accf7ca300c2a443b9531614dd46aab
+      internalID: 1374519000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_15
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 522
+        width: 126
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 931dc2615a6a59a44b8012dc094cfe1b
+      internalID: -237617292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 392
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eb43de2df6ca2f4e9ff4bc66eb66ccc
+      internalID: -1079599501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_17
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 392
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e06437f6416017c4098c684149d0c625
+      internalID: -1655699914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_18
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 392
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fca0b0ff02c81b3498695c4267d42392
+      internalID: -1184272640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_19
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 392
+        width: 126
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3521a4c2731e366449d00953c7dfc4c8
+      internalID: 45705848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_20
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 392
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1578ed64830df3948bf6d5dfd6e71168
+      internalID: 1118145640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_21
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 392
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9e48f04723983b45b4230920708a6f1
+      internalID: 1902734631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_22
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 392
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20aed5f85267a4e479ac3cb354f81221
+      internalID: -843764079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_23
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 392
+        width: 126
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb971d7ffe3696043944e410833e40bc
+      internalID: 648075324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 262
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ab90ae9762a5324cbedc9475a7b77d6
+      internalID: 1149890377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_25
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 262
+        width: 126
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba244a22408171f4389879a9cfca08a1
+      internalID: -1873837888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_26
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 262
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4f1232655f08a74ba86f02a47ab1072
+      internalID: -1059995404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_27
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 262
+        width: 126
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1415b8e7b9d5474885b17c30a140065
+      internalID: 164672181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_28
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 262
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 862cac29ed043774180b43efde520229
+      internalID: 1983495934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_29
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 262
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af4b9c01cd87ddd4f91839ddb3716516
+      internalID: 1329450702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_30
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 262
+        width: 126
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 547b399a8112d614fbbf409ae14351d0
+      internalID: -989861076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_31
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 262
+        width: 126
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee1405e915e832a44b53debc32ba8c7e
+      internalID: 891376960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 132
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a381f9c771ab6f4f8da12c757182a8c
+      internalID: 995867140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_33
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 132
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6cde5ec4082e6f4fa058ea24688b26d
+      internalID: 1759215209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_34
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 132
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6eff5b6211988140bb6dbabcd16b14a
+      internalID: 2033114549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_35
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 132
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c836453a296aac4fb15f689e9cb5d1a
+      internalID: -649091747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_36
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 132
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5376719f0480b2f49b772eedf02967e0
+      internalID: 368784827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_37
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 132
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf4471612081b374bb96e5f7eb9b3be9
+      internalID: -217164028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_38
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 132
+        width: 126
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ddfcc1745f3def45b52c376b6d6d5ff
+      internalID: 1592231584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_39
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 132
+        width: 126
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 067f0c0bd825b1d4cb199f40a3cb0a17
+      internalID: 315884427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50863364bcf99584e90df2e8af954fb2
+      internalID: -963709034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_41
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 2
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96c145ef179caf5478db58c96cfa1287
+      internalID: 1482863857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_42
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 2
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e09075b3f0d905e42a2fa0bee000082f
+      internalID: -618369771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 077ddb76dfa7c88438907796480f5d0a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_0: 1880340225
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_1: -1081778961
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_10: 2089191271
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_11: 2069206289
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_12: 817348296
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_13: 475616317
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_14: 1374519000
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_15: -237617292
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_16: -1079599501
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_17: -1655699914
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_18: -1184272640
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_19: 45705848
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_2: -1070104171
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_20: 1118145640
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_21: 1902734631
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_22: -843764079
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_23: 648075324
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_24: 1149890377
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_25: -1873837888
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_26: -1059995404
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_27: 164672181
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_28: 1983495934
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_29: 1329450702
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_3: 1754441429
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_30: -989861076
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_31: 891376960
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_32: 995867140
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_33: 1759215209
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_34: 2033114549
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_35: -649091747
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_36: 368784827
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_37: -217164028
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_38: 1592231584
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_39: 315884427
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_4: -451421245
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_40: -963709034
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_41: 1482863857
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_42: -618369771
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_43: -609063767
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_5: -1134024731
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_6: 1965908879
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_7: -61143155
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_8: 538697757
+      PC _ Computer - Garage_ Bad Dream Adventure - GUI - Log Portraits_9: -603814804
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

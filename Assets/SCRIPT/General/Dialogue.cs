@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class Dialogue
 {
     public string name;
-    public Image avatar;
+    public SpriteRenderer avatar;
 
     [TextArea(3, 10)]
     public string[] sentences;
