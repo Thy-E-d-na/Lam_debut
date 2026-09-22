@@ -9,10 +9,16 @@ EditorBuildSettings:
     path: Assets/SCENES/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
-    path: Assets/SCENES/Menu.unity
+    path: Assets/4_SCENES/Menu.unity
     guid: 812c253a0626fb84aab875f9419d713e
   - enabled: 1
-    path: Assets/SCENES/GameWorld.unity
+    path: Assets/4_SCENES/Pledge.unity
+    guid: 495536ac237a33d4cb0ba8004cab99bd
+  - enabled: 1
+    path: Assets/4_SCENES/GameWorld.unity
     guid: e6ba98afd5bc9ba48b9d206393a788cc
+  - enabled: 1
+    path: Assets/4_SCENES/FinalEncounter.unity
+    guid: f3034c8f6ec84664385c2a73a848ef36
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
