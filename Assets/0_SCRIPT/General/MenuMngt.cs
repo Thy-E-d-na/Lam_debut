@@ -2,15 +2,38 @@ using UnityEngine;
 
 public class MenuMngt : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static MenuMngt MenuInstance { get; set; }
+    public GameObject menuCanvas;
+    public GameObject uiCanvas;
+    public bool isMenuOpen = true;
+    private void Awake()
     {
-        
+        if (MenuInstance == null)
+        {
+            MenuInstance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
-
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        if (Input.GetKeyDown(KeyCode.Escape) && !isMenuOpen)
+        {
+           uiCanvas.SetActive(false);
+           menuCanvas.SetActive(true);
+            isMenuOpen = true;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            
+        }
+        else if (Input.GetKeyDown(KeyCode.Escape) && isMenuOpen)
+        {
+            uiCanvas.SetActive(true);
+            menuCanvas.SetActive(false);
+            isMenuOpen = false;
+        }
     }
 }
