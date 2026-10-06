@@ -24,6 +24,9 @@ public class GameMngt : MonoBehaviour
         CoreMngt.CoreInstance.OnFinalEvent += FinalEncounter;
         CoreMngt.CoreInstance.TrueEnd += TrueEndTrigger;
         CoreMngt.CoreInstance.OnGameOver += GameOverHandler;
+
+
+        
     }
 
     private void OnDestroy()
@@ -35,8 +38,9 @@ public class GameMngt : MonoBehaviour
     }
     private void Update()
     {
-
+        
     }
+  
     public void CloseShop()
     {
 

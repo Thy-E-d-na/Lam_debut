@@ -1,9 +1,18 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
+public enum PlayerState
+{
+    Normal,
+    Fishing,
+    Talking,
+    Paused
+}
 public class basicMovement : MonoBehaviour
 {
+    public PlayerState currentState { get; private set; } = PlayerState.Normal;
+
     private CharacterController charCtrl;
     private float gravity = -9.81f;
     [SerializeField] private float speed = 5f;
@@ -12,15 +21,33 @@ public class basicMovement : MonoBehaviour
     private InputAction moveAction;
     [SerializeField] private InputActionReference jumpAction;
     Vector3 velocity;
+    bool blockMove, blockRotate;
 
     private void Start()
     {
         charCtrl = GetComponent<CharacterController>();
         moveAction = InputSystem.actions["Move"];
+        SetState(PlayerState.Normal);
+       
     }
-    private void Update()
+
+    public void SetState(PlayerState state)
+    {
+        currentState = state;
+        blockMove = currentState == PlayerState.Fishing || currentState == PlayerState.Talking;
+        blockRotate = currentState == PlayerState.Talking;
+    }
+    private void Update() 
     {
         Move();
+        if(DialogueMngt.DiaInstance.isInDialogue)
+        {
+            SetState(PlayerState.Talking);
+        }
+        else if(!DialogueMngt.DiaInstance.isInDialogue)
+        {
+            SetState(PlayerState.Normal);
+        }
     }
 
     void Move()
@@ -28,8 +55,8 @@ public class basicMovement : MonoBehaviour
         velocity.y += gravity * Time.deltaTime;
         var input = moveAction.ReadValue<Vector2>();
 
-        var dir = (transform.forward * input.y);
-        var rot = (transform.right * input.x).normalized;
+        var dir = blockMove ? Vector3.zero : (transform.forward * input.y);
+        var rot = blockRotate ? Vector3.zero : (transform.right * input.x).normalized;
         if (charCtrl.isGrounded && jumpAction.action.WasPressedThisFrame())
         {
             velocity.y = Mathf.Sqrt(jumpForce * -2f * gravity);

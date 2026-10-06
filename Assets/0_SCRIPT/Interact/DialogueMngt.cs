@@ -4,16 +4,19 @@ using UnityEngine.UI;
 
 public class DialogueMngt : MonoBehaviour // set active dialogue panel, set text, set name and avatar of npc
 {
-    public static DialogueMngt instance { get; private set; }
+    public static DialogueMngt DiaInstance { get; private set; }
     public GameObject dialoguePanel;
     public TMP_Text dialogueText, nameText;
     public Image avtImg;
     public Image nextButton;
+
+    public bool isInDialogue;
+
     private void Awake()
     {
-        if (instance == null)
+        if (DiaInstance == null)
         {
-            instance = this;
+            DiaInstance = this;
         }
         else
         {
@@ -46,34 +49,44 @@ public class DialogueMngt : MonoBehaviour // set active dialogue panel, set text
         nextButton.gameObject.SetActive(act);
 
     }
-    //public static DialogueMngt instance { get; private set; }
-    //public GameObject dialoguePanel;
-    //public TMP_Text dialogueText, nameText;
-    //public Image avtImg;
-    //private void Awake()
-    //{
-    //    if (instance == null)
-    //    {
-    //        instance = this;
-    //    }
-    //    else
-    //    {
-    //        Destroy(gameObject);
-    //    }
-    //}
-    //public void ShowDialogue(bool show)
-    //{
-    //    dialoguePanel.SetActive(show);
-
-    //}
-    //public void SetNPCInfo(string name, Sprite avt)
-    //{
-    //    nameText.text = name;
-    //    avtImg.sprite = avt;
-
-    //}
-    //public void SetText(string text)
-    //{
-    //    dialogueText.text = text;
-    //}
 }
+
+
+
+
+
+
+
+
+
+//public static DialogueMngt instance { get; private set; }
+//public GameObject dialoguePanel;
+//public TMP_Text dialogueText, nameText;
+//public Image avtImg;
+//private void Awake()
+//{
+//    if (instance == null)
+//    {
+//        instance = this;
+//    }
+//    else
+//    {
+//        Destroy(gameObject);
+//    }
+//}
+//public void ShowDialogue(bool show)
+//{
+//    dialoguePanel.SetActive(show);
+
+//}
+//public void SetNPCInfo(string name, Sprite avt)
+//{
+//    nameText.text = name;
+//    avtImg.sprite = avt;
+
+//}
+//public void SetText(string text)
+//{
+//    dialogueText.text = text;
+//}
+
