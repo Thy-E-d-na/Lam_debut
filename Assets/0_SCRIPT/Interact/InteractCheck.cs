@@ -36,6 +36,7 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
             if (obj != null && Input.GetKeyDown(KeyCode.E))
             {
                 room1.StartFishing();
+                interaction_text.text = "";
                 promptUI.E_fishing.SetActive(false);
                 promptUI.X_quitFishing.SetActive(true);
             }
@@ -46,7 +47,7 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
             promptUI.X_quitFishing.SetActive(false);
             room1.StopFishing();
         }
-        DescribeToggle(interaction_text.text != null);
+        DescribeToggle(!string.IsNullOrEmpty(interaction_text.text));
     }
     public InteractableObject InteractCheckObj()
     {

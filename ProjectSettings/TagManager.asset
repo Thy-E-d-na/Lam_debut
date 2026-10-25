@@ -6,6 +6,11 @@ TagManager:
   tags:
   - Soul
   - Water
+  - TrackerPoint
+  - Down
+  - Up
+  - L
+  - R
   layers:
   - Default
   - TransparentFX

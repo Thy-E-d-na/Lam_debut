@@ -6,6 +6,7 @@ public enum PlayerState
 {
     Normal,
     Fishing,
+    FishingLocked,
     Talking,
     Paused
 }
@@ -34,8 +35,8 @@ public class basicMovement : MonoBehaviour
     public void SetState(PlayerState state)
     {
         currentState = state;
-        blockMove = currentState == PlayerState.Fishing || currentState == PlayerState.Talking;
-        blockRotate = currentState == PlayerState.Talking;
+        blockMove = currentState == PlayerState.Fishing || currentState == PlayerState.Talking || currentState == PlayerState.FishingLocked;
+        blockRotate = currentState == PlayerState.Talking || currentState == PlayerState.FishingLocked;
     }
     private void Update() 
     {
@@ -44,10 +45,7 @@ public class basicMovement : MonoBehaviour
         {
             SetState(PlayerState.Talking);
         }
-        else if(!DialogueMngt.DiaInstance.isInDialogue)
-        {
-            SetState(PlayerState.Normal);
-        }
+       
     }
 
     void Move()
@@ -57,7 +55,7 @@ public class basicMovement : MonoBehaviour
 
         var dir = blockMove ? Vector3.zero : (transform.forward * input.y);
         var rot = blockRotate ? Vector3.zero : (transform.right * input.x).normalized;
-        if (charCtrl.isGrounded && jumpAction.action.WasPressedThisFrame())
+        if (!blockMove && charCtrl.isGrounded && jumpAction.action.WasPressedThisFrame())
         {
             velocity.y = Mathf.Sqrt(jumpForce * -2f * gravity);
         }

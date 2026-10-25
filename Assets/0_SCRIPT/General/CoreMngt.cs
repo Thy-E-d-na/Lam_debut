@@ -99,6 +99,7 @@ public class CoreMngt : MonoBehaviour
     /// Check fishing rod after closed Shop UI, if fishing rod = 0, trigger GameOver1 event
     /// </summary>
     /// 
+    public bool HasRod => fishingRod > 0;
     public void BrokenRod()
     {
         if (fishingRod <= 0) return;
