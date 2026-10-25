@@ -15,21 +15,3 @@ public class InteractableObject : MonoBehaviour
 }
 
 
-// ----SHOP----- 
-//ItemData.cs.
-
-public enum ItemType { Decor, SpeedItem, Fuel }
-
-[Serializable]
-public struct ItemData
-{
-    public int id;
-    public string name, describe;
-    public ItemType type;
-    public int price;
-}
-public class InteractableItem  : MonoBehaviour
-{
-   public ItemData data;
-
-}
