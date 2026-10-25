@@ -48,6 +48,8 @@ public class CoreMngt : MonoBehaviour
     //Trigger Ending B
     [SerializeField] private int interactionCount = 0;
     [SerializeField] private int interactionLimit = 3;
+    private int fuelCount, speedItemCount, daysWithoutFuel;
+    private bool usedFuelToday, usedSpeedItemToday;
 
     #endregion
 
@@ -175,6 +177,11 @@ public class CoreMngt : MonoBehaviour
         soulsClassified = 0;
         dailyCoin = 0;
         deadlockCount = 0;
+        fuelCount = 0;
+        speedItemCount = 0;
+        daysWithoutFuel= 0;
+        usedFuelToday = false;
+        usedSpeedItemToday = false;
     }
     // ===================== GENERAL =====================
 
@@ -215,27 +222,27 @@ public class CoreMngt : MonoBehaviour
 
     #region PackData
 
-    //public void ExportState(SaveData data)
-    //{
-    //    data._coins = coins;
-    //    data._curentDay = curentDay;
-    //    data._fishingRod = fishingRod;
-    //    data._fishingRodPrice = fishingRodPrice;
-    //    data._interactionCount = interactionCount;
-    //    data.myProps = new List<Item>(myItems);
-    //}
+    public void ExportState(SaveData data)
+    {
+       data._coins = coins;
+       data._curentDay = curentDay;
+       data._fishingRod = fishingRod;
+       data._fishingRodPrice = fishingRodPrice;
+       data._interactionCount = interactionCount;
+    }
 
-    //public void ImportState(SaveData source)
-    //{
-    //    coins = source._coins;
-    //    curentDay = source._curentDay;
-    //    fishingRod = source._fishingRod;
-    //    fishingRodPrice = source._fishingRodPrice;
-    //    interactionCount = source._interactionCount;
-    //    myItems = source.myProps != null ? new List<Item>(source.myProps) : new List<Item>();
+    public void ImportState(SaveData source)
+    {
+        if(source == null) return;
+       coins = source._coins;
+       curentDay = source._curentDay;
+       fishingRod = source._fishingRod;
+       fishingRodPrice = source._fishingRodPrice;
+       interactionCount = source._interactionCount;
 
-    //    ResetDailyVariable();
-    //}
+
+       ResetDailyVariable();
+    }
     #endregion
 
 }
