@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 
 #region enum - struct
 
@@ -64,6 +63,7 @@ public class CrisisSequence : MonoBehaviour
     [SerializeField] private List<NoteData> noteData;
     [SerializeField] private Transform noteContainer;
     [SerializeField] private float resolveDelay = 0.8f;
+    [SerializeField] private float crisisStartDelay = 1.5f;
     private RhythmController rhythmController;
     private BaitCaster baitCaster;
     private Room1Controller room1;
@@ -111,9 +111,9 @@ public class CrisisSequence : MonoBehaviour
     void HandleBaitLanded(Vector3 p) => StartCrisis();
     private void StartCrisis()
     {
-        currentLevel = 1;
+        currentLevel = 1;     
         OnCrisisStart?.Invoke();
-        StartNewRound();
+        StartCoroutine(Delay(crisisStartDelay));
     }
     void StartNewRound()
     {
@@ -236,7 +236,7 @@ public class CrisisSequence : MonoBehaviour
             return;
         }
         Debug.Log("PASS, level:" + currentLevel);
-        StartCoroutine(Delay());
+        StartCoroutine(Delay(resolveDelay));
     }
 
     private void CrisisOutCome()
@@ -260,7 +260,7 @@ public class CrisisSequence : MonoBehaviour
                 return;
             }
             Debug.Log("FAILED, LEVEL: " + currentLevel);
-            StartCoroutine(Delay());
+            StartCoroutine(Delay(resolveDelay));
         }
     }
     #endregion
@@ -268,15 +268,12 @@ public class CrisisSequence : MonoBehaviour
 
     #region resolving
 
-    
-    
-
-    IEnumerator Delay()
+    IEnumerator Delay(float t)
     {
-        yield return new WaitForSeconds(resolveDelay);
+        yield return new WaitForSeconds(t);
         StartNewRound();
     }
-
+   
     #endregion
 }
 

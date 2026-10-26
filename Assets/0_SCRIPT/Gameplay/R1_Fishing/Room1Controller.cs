@@ -23,6 +23,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
     [SerializeField] private CrisisSequence crisis;
     [SerializeField] private GameObject reticle;
     [SerializeField] private float reticleStartDistance = 50f;
+    [SerializeField] private GameObject crisisCam;
 
     #region ||-------EVENTS------||
     public event Action OnCastStart;
@@ -97,6 +98,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
         Vector3 pos = player.transform.position + player.transform.forward * reticleStartDistance;
         pos.y = 105f;
         reticle.transform.position = pos;
+        crisisCam.gameObject.SetActive(phase == FishingPhase.Crisis); 
     }
   
     public void StartFishing()
@@ -107,6 +109,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
         }
         isFishingSessionActive = true;
         SetPhase(FishingPhase.Ready);
+
     }
     public void StopFishing()
     {
@@ -120,6 +123,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
         reticle.SetActive(false);
         currentPhase = FishingPhase.Ready;
         OnSessionEnd?.Invoke();
+        crisisCam.gameObject.SetActive(false);
     }
 
 }
