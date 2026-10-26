@@ -54,34 +54,39 @@ public class CrisisSequence : MonoBehaviour
 
     public List<int> notes = new List<int>();
     private List<int> randomNote = new List<int>(); //avoid same note triple in a row
+    private List<BtnController> buttons = new List<BtnController>();
 
     int currentLevel;
     bool finishSequence, isInActivator;
     int index = 0;
     public bool isRoundActive;
 
+    [SerializeField] private List<NoteData> noteData;
+    [SerializeField] private Transform noteContainer;
+    [SerializeField] private float resolveDelay = 0.8f;
+    private RhythmController rhythmController;
+    private BaitCaster baitCaster;
+    private Room1Controller room1;
+
+    #region ||------EVENTS-------||
     public event Action OnCrisisStart;
     public event Action<bool> PassOrFail;
-
-    private RhythmController rhythmController;
-
-    [SerializeField] private Transform noteContainer;
-    private LevelData GetLvData(int n) => levelData[n - 1];
-
-    [SerializeField] private List<NoteData> noteData;
-    private List<BtnController> buttons = new List<BtnController>();
+    public event Action OnCrisisEnd;
+    #endregion
 
     private void Start()
     {
         currentLevel = 1;
         rhythmController = GetComponent<RhythmController>();
+        baitCaster = GetComponent<BaitCaster>();
+        room1 = FindAnyObjectByType<Room1Controller>();
         rhythmController.OnExit += CrisisOutCome;
-
+        baitCaster.OnBaitLand += HandleBaitLanded;
+        room1.OnSessionEnd += AbortCrisis;
     }
   
     private void Update()
     {
-        if(Input.GetKeyDown(KeyCode.C)) CrisisInit();
         if (isRoundActive)
         {
             NoteChecker();
@@ -91,27 +96,25 @@ public class CrisisSequence : MonoBehaviour
             }
         }
     }
-    
-    
+    private LevelData GetLvData(int n) => levelData[n - 1];
+
     private void OnDestroy()
     {
         rhythmController.OnExit -= CrisisOutCome;
+        baitCaster.OnBaitLand -= HandleBaitLanded;
+        room1.OnSessionEnd -= AbortCrisis;
     }
 
 
 
-    #region Set up
-    public event Action OnCrisisEnd;
-
-
-
-    private void CrisisInit()
+    #region ||-------Set up--------||
+    void HandleBaitLanded(Vector3 p) => StartCrisis();
+    private void StartCrisis()
     {
         currentLevel = 1;
         OnCrisisStart?.Invoke();
         StartNewRound();
     }
-
     void StartNewRound()
     {
         GenerateNotes(GetLvData(currentLevel).notesCount);
@@ -163,15 +166,24 @@ public class CrisisSequence : MonoBehaviour
     }
     void EndCrisisUI()
     {
-        rhythmController.StopSequence();
-        rhythmController.StopCrisis();
-        foreach(Transform child in noteContainer)
-            { Destroy(child.gameObject); }
-        buttons.Clear();
-        isRoundActive = false;
+        CleanupCrisis();
         OnCrisisEnd?.Invoke();
     }
-
+    void CleanupCrisis()
+    {
+        rhythmController.StopSequence();
+        rhythmController.StopCrisis();
+        foreach (Transform child in noteContainer)
+        { Destroy(child.gameObject); }
+        buttons.Clear();
+        isRoundActive = false;
+        baitCaster.HideBait();
+    }
+    void AbortCrisis()
+    {
+        StopAllCoroutines();
+        CleanupCrisis();
+    }
     #endregion
 
 
@@ -244,9 +256,7 @@ public class CrisisSequence : MonoBehaviour
             if (currentLevel > 5)
             {
                 CoreMngt.CoreInstance.BrokenRod();
-                EndCrisisUI();
-                
-                Debug.Log("Break");
+                EndCrisisUI();            
                 return;
             }
             Debug.Log("FAILED, LEVEL: " + currentLevel);
@@ -258,7 +268,7 @@ public class CrisisSequence : MonoBehaviour
 
     #region resolving
 
-    [SerializeField] private float resolveDelay = 0.8f;
+    
     
 
     IEnumerator Delay()
@@ -270,6 +280,6 @@ public class CrisisSequence : MonoBehaviour
     #endregion
 }
 
-#region
+#region ||------ -------||
 
 #endregion
