@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
+using Unity.Cinemachine;
 
 public enum FishingPhase
 {
@@ -24,6 +25,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
     [SerializeField] private GameObject reticle;
     [SerializeField] private float reticleStartDistance = 50f;
     [SerializeField] private GameObject crisisCam;
+    public GameObject aimingCam;
 
     #region ||-------EVENTS------||
     public event Action OnCastStart;
@@ -59,7 +61,8 @@ public class Room1Controller : MonoBehaviour, IRoomController
         if (!isFishingSessionActive) return;
         if(currentPhase == FishingPhase.Ready && Input.GetKeyDown(KeyCode.Space))
         {
-            SetPhase(FishingPhase.Aiming);
+            SetPhase(FishingPhase.Aiming); 
+            aimingCam.SetActive(true);
         }  
         else if (currentPhase == FishingPhase.Aiming && Input.GetKeyDown(KeyCode.Space))
         {
@@ -67,6 +70,11 @@ public class Room1Controller : MonoBehaviour, IRoomController
             SetPhase(FishingPhase.Casting);
             OnCastStart?.Invoke();
         }
+        //if(aimingCam)
+        //{
+            
+        //    //ToDo cam moving when reticle move
+        //}
     }
 
     #region interface
@@ -93,7 +101,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
         {
             player.GetComponent<basicMovement>().SetState(PlayerState.FishingLocked);
         }
-        Debug.Log("Phase: " + phase);
+        
         reticle.SetActive(phase == FishingPhase.Aiming);
         Vector3 pos = player.transform.position + player.transform.forward * reticleStartDistance;
         pos.y = 105f;
@@ -124,6 +132,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
         currentPhase = FishingPhase.Ready;
         OnSessionEnd?.Invoke();
         crisisCam.gameObject.SetActive(false);
+        aimingCam.SetActive(false);
     }
 
 }

@@ -50,21 +50,21 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _TransCoeff: 1
-    - _absorpCoeff: 0.455
+    - _absorpCoeff: 0.5
     - _rippleDensity: 9
     - _rippleSlimness: 9
-    - _rippleStrength: 9.1
-    - _waterDepth: 0.8
+    - _rippleStrength: 7.2
+    - _waterDepth: 1
     - _waveAmplitude: 0
     - _waveFrequency: 0.7
     - _waveScale: 1
     - _waveSpeed: 0.2
     m_Colors:
-    - _absorpColor: {r: 0.2056986, g: 0.2046102, b: 0.20754719, a: 1}
+    - _absorpColor: {r: 0.20392157, g: 0.20392157, b: 0.20784314, a: 1}
     - _deepColor: {r: 0.076094694, g: 0.112892464, b: 0.2830189, a: 1}
     - _rippleColor: {r: 0.17264321, g: 0.5, b: 0.16273585, a: 1}
-    - _shallowColor: {r: 0.27772337, g: 0.6822244, b: 0.745283, a: 1}
-    - _waterColor: {r: 1, g: 0.63362885, b: 0.60784316, a: 1}
+    - _shallowColor: {r: 0, g: 0.68590456, b: 0.7924528, a: 1}
+    - _waterColor: {r: 1, g: 0.6179246, b: 0.6179246, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &6078854962052250917
