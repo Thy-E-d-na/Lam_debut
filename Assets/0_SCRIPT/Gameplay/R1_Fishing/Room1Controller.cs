@@ -61,20 +61,20 @@ public class Room1Controller : MonoBehaviour, IRoomController
         if (!isFishingSessionActive) return;
         if(currentPhase == FishingPhase.Ready && Input.GetKeyDown(KeyCode.Space))
         {
-            SetPhase(FishingPhase.Aiming); 
+            SetPhase(FishingPhase.Aiming);
             aimingCam.SetActive(true);
         }  
         else if (currentPhase == FishingPhase.Aiming && Input.GetKeyDown(KeyCode.Space))
         {
             CastPoint = reticle.transform.position;
             SetPhase(FishingPhase.Casting);
+            crisisCam.gameObject.SetActive(true);
             OnCastStart?.Invoke();
         }
-        //if(aimingCam)
-        //{
-            
-        //    //ToDo cam moving when reticle move
-        //}
+        else if(currentPhase == FishingPhase.Aiming && Input.GetKeyDown(KeyCode.Backspace)) 
+        {
+            SetPhase(FishingPhase.Ready);
+        }
     }
 
     #region interface
@@ -106,7 +106,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
         Vector3 pos = player.transform.position + player.transform.forward * reticleStartDistance;
         pos.y = 105f;
         reticle.transform.position = pos;
-        crisisCam.gameObject.SetActive(phase == FishingPhase.Crisis); 
+        
     }
   
     public void StartFishing()
