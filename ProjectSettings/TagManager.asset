@@ -22,7 +22,7 @@ TagManager:
   - CollectedSoul
   - River
   - 
-  - ParticalEffect
+  - 
   - 
   - 
   - 
@@ -53,9 +53,6 @@ TagManager:
     locked: 0
   - name: Top
     uniqueID: 1759394655
-    locked: 0
-  - name: UI
-    uniqueID: 1171537911
     locked: 0
   m_RenderingLayers:
   - Default

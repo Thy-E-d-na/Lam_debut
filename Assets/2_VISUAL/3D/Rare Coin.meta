@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/2_VISUAL/3D/Rare Coin.meta
 guid: 9e312322ff53ca749854ad4509079ef1
+========
+guid: 8e7dbc589ec5e354a82c57543bba16bf
+>>>>>>>> parent of 90bf70d (someUI):Assets/0_SCRIPT/draft.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

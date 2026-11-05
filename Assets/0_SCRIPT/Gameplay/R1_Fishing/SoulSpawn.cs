@@ -1,7 +1,5 @@
-using System.Collections.Generic;
+using System.Drawing;
 using UnityEngine;
-using UnityEngine.AI;
-using UnityEngine.Pool;
 
 public class SoulSpawn : MonoBehaviour
 {
@@ -9,6 +7,7 @@ public class SoulSpawn : MonoBehaviour
     [SerializeField] private int fishCount = 5;
     [SerializeField] private float spawnRadius = 20f;
     private BaitCaster baitCaster;
+<<<<<<< HEAD
     private ObjectPool<GameObject> fishPool;
     private List<GameObject> activeFish = new List<GameObject>();
 
@@ -37,11 +36,16 @@ public class SoulSpawn : MonoBehaviour
         {
             fishPool.Release(f);
         }
+=======
+    private void Start()
+    {
+>>>>>>> parent of 90bf70d (someUI)
         baitCaster = GetComponent<BaitCaster>();
         baitCaster.OnBaitLand += HandleBaitLanded;
     }
     void HandleBaitLanded(Vector3 p)
     {
+<<<<<<< HEAD
         ReleaseAll();
 
         int agentType = fishSoul.GetComponent<NavMeshAgent>().agentTypeID;
@@ -87,6 +91,9 @@ public class SoulSpawn : MonoBehaviour
             fishPool.Release(f);
         }
         activeFish.Clear();
+=======
+        Debug.Log("Spawn " + fishCount + " fish around " + p);
+>>>>>>> parent of 90bf70d (someUI)
     }
     private void OnDestroy()
     {

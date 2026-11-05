@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 
 #region enum - struct
 
@@ -55,26 +54,19 @@ public class CrisisSequence : MonoBehaviour
     public List<int> notes = new List<int>();
     private List<int> randomNote = new List<int>(); //avoid same note triple in a row
     private List<BtnController> buttons = new List<BtnController>();
-    public List<Image> soulObtain = new List<Image>();
 
     int currentLevel;
     bool finishSequence, isInActivator;
     int index = 0;
     public bool isRoundActive;
-    private bool waitingConfirm;  
 
     [SerializeField] private List<NoteData> noteData;
     [SerializeField] private Transform noteContainer;
     [SerializeField] private float resolveDelay = 0.8f;
     [SerializeField] private float crisisStartDelay = 1.5f;
-    [SerializeField] private ParticleSystemSCript passVfx;
-    [SerializeField] private ParticleSystemSCript failedVfx;
-    [SerializeField] private ParticleSystemSCript catchVfx;
-    [SerializeField] private GameObject soulObtainPnl;
     private RhythmController rhythmController;
     private BaitCaster baitCaster;
     private Room1Controller room1;
-    private int obtainedIndex;
 
     #region ||------EVENTS-------||
     public event Action OnCrisisStart;
@@ -102,12 +94,6 @@ public class CrisisSequence : MonoBehaviour
             {
                CrisisOutCome();
             }
-        }
-        if(waitingConfirm && Input.GetKeyDown(KeyCode.Return))
-        {
-            HideObtain();
-            OnCrisisEnd?.Invoke();
-            return;
         }
     }
     private LevelData GetLvData(int n) => levelData[n - 1];
@@ -181,22 +167,7 @@ public class CrisisSequence : MonoBehaviour
     void EndCrisisUI()
     {
         CleanupCrisis();
-        ShowObtain();
-        
-    }
-  void ShowObtain()
-    {
-        obtainedIndex = UnityEngine.Random.Range(0, soulObtain.Count);
-        catchVfx.PlayVFX();
-        soulObtainPnl.SetActive(true);
-        soulObtain[obtainedIndex].gameObject.SetActive(true);
-        waitingConfirm = true;
-    }
-  void HideObtain()
-    {
-        soulObtainPnl.SetActive(false);
-        soulObtain[obtainedIndex].gameObject.SetActive(false);
-        waitingConfirm = false;
+        OnCrisisEnd?.Invoke();
     }
     void CleanupCrisis()
     {
@@ -212,7 +183,6 @@ public class CrisisSequence : MonoBehaviour
     {
         StopAllCoroutines();
         CleanupCrisis();
-        if (waitingConfirm) HideObtain();
     }
     #endregion
 
@@ -273,14 +243,10 @@ public class CrisisSequence : MonoBehaviour
     {
         if (!isRoundActive) return;
         isRoundActive = false;
-        if (rhythmController.isInZone && finishSequence)
-        {
-            passVfx.PlayVFX();
-            Pass();
-        }
+        if (rhythmController.isInZone && finishSequence) Pass();
+
         else //branch FAIL
         {
-            failedVfx.PlayVFX();
             foreach (Transform child in noteContainer)
             {
                 Destroy(child.gameObject);
@@ -290,8 +256,7 @@ public class CrisisSequence : MonoBehaviour
             if (currentLevel > 5)
             {
                 CoreMngt.CoreInstance.BrokenRod();
-                CleanupCrisis();
-                OnCrisisEnd?.Invoke();
+                EndCrisisUI();            
                 return;
             }
             Debug.Log("FAILED, LEVEL: " + currentLevel);
@@ -301,7 +266,7 @@ public class CrisisSequence : MonoBehaviour
     #endregion
 
 
-    #region ||------ resolving -------|| 
+    #region resolving
 
     IEnumerator Delay(float t)
     {

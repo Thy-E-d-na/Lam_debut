@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class RhythmController : MonoBehaviour
 {
-    public Slider rhythmSlider;
+    [SerializeField] private Slider rhythmSlider;
     [SerializeField] private float zoneMin = 0.9f, zoneMax = 1.1f;
 
     private float trackpointSpeed;
