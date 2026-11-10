@@ -11,6 +11,7 @@ TagManager:
   - Up
   - L
   - R
+  - Scale
   layers:
   - Default
   - TransparentFX
@@ -21,7 +22,7 @@ TagManager:
   - playGround
   - CollectedSoul
   - River
-  - 
+  - Interactable
   - ParticalEffect
   - 
   - 

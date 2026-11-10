@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8072478957717845296}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: br_j2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41,7 +41,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2292544529884474223}
   - component: {fileID: 330552589736529551}
-  m_Layer: 0
+  - component: {fileID: 6710622689530563963}
+  m_Layer: 9
   m_Name: _0_0_node
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -127,6 +128,28 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.13581514, y: 11.06186, z: 0.07299471}
     m_Extent: {x: 12.656614, y: 11.073239, z: 4.8483653}
   m_DirtyAABB: 0
+--- !u!64 &6710622689530563963
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1604968037851311434}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5773017241322573481, guid: 38e7a144197ba3446a86833bdb5944d3, type: 3}
 --- !u!1 &1840466041281522070
 GameObject:
   m_ObjectHideFlags: 0
@@ -136,7 +159,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1351491868343497516}
-  m_Layer: 0
+  - component: {fileID: 5926544911490791371}
+  m_Layer: 9
   m_Name: int_sgn_Libra
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -160,6 +184,20 @@ Transform:
   - {fileID: 6677756840358690738}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5926544911490791371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840466041281522070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e94f8f2b6d2b9c4488098a38d09f35f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
+  ItemName: Scale
+  Describe: "To reckon the soul\u2019s karma"
 --- !u!1 &2522095635967212769
 GameObject:
   m_ObjectHideFlags: 0
@@ -169,7 +207,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1510029395387714146}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: br_j
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -202,7 +240,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3568142196313550092}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: br_j1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -233,7 +271,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6677756840358690738}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: bs_j
   m_TagString: Untagged
   m_Icon: {fileID: 0}

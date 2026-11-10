@@ -13,6 +13,10 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
     [SerializeField] private Room1Controller room1;
     [SerializeField] private InteractPromptUI promptUI;
     private basicMovement _movement;
+
+    [Header("Interact Obj")]
+    [SerializeField] private float interactRange = 1f ;
+
     private void Start()
     {       
         interaction_text = promptUI.interaction_Info_UI.GetComponent<TMP_Text>();
@@ -32,7 +36,7 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
                 //TODO check then dialogue soul.Interact();
             }
             
-            var obj = InteractCheckObj();
+            var obj = RiverCheck();
             if (obj != null && Input.GetKeyDown(KeyCode.E))
             {
                 room1.StartFishing();
@@ -47,9 +51,11 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
             promptUI.X_quitFishing.SetActive(false);
             room1.StopFishing();
         }
+        InteractableObject interactable = InteractCheckObj();
         DescribeToggle(!string.IsNullOrEmpty(interaction_text.text));
+        
     }
-    public InteractableObject InteractCheckObj()
+    public InteractableObject RiverCheck()
     {
        
         int mask = LayerMask.GetMask("River");
@@ -68,7 +74,25 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
         promptUI.E_fishing.SetActive(false);        
         return null;
     }
-       
+
+    public InteractableObject InteractCheckObj()
+    {
+        int mask = LayerMask.GetMask("Interactable");
+        Collider[] arr = Physics.OverlapSphere(transform.position, interactRange, mask);
+        foreach (Collider col in arr)
+        {
+            targetDir = col.transform.position - transform.position;
+            if (Vector3.Angle(transform.forward, targetDir) <= 45f && col.TryGetComponent(out InteractableObject interact))
+            {
+                interaction_text.text = interact.GetDescription();
+                return interact;
+            }
+        }
+        //interaction_text.text = null;
+        //promptUI.E_talk.SetActive(false);
+        return null;
+    }
+
     public InteractableSoul InteractCheckSoul()
     {
         int mask = LayerMask.GetMask("CollectedSoul");
@@ -93,6 +117,7 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
 
     private void DescribeToggle(bool x)
     {
+
         promptUI.interaction_Info_UI.SetActive(x);
     }
 }

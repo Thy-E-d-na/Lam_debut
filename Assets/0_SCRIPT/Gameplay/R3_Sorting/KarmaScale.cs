@@ -7,6 +7,7 @@ public class KarmaScale : MonoBehaviour
     [SerializeField] private int midMax = 20;
     [SerializeField] private int badMax = 100;
 
+    [SerializeField] private Basket testBatsket;
     public SortedSoul Weigh()
     {
         
@@ -32,6 +33,7 @@ public class KarmaScale : MonoBehaviour
         {
             var soul = Weigh();
             Debug.Log($"Soul Rank: {soul.tag}, Karma: {soul.karma}");
+            testBatsket.Place(soul);
         }
     }
 }
