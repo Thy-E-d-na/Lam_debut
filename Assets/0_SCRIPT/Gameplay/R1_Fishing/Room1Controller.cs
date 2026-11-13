@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
-using Unity.Cinemachine;
 
 public enum FishingPhase
 {
@@ -95,11 +94,11 @@ public class Room1Controller : MonoBehaviour, IRoomController
         currentPhase = phase;
         if (phase == FishingPhase.Ready)
         {
-            player.GetComponent<basicMovement>().SetState(PlayerState.Fishing);
+            player.GetComponent<basicMovement>().SetState(PlayerState.Move_Locked);
         }
         else
         {
-            player.GetComponent<basicMovement>().SetState(PlayerState.FishingLocked);
+            player.GetComponent<basicMovement>().SetState(PlayerState.Move_Rotate_Locked);
         }
         
         reticle.SetActive(phase == FishingPhase.Aiming);

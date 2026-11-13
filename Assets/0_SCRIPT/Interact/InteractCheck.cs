@@ -11,6 +11,7 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
     [SerializeField] private float riverRange = 3f;
 
     [SerializeField] private Room1Controller room1;
+    [SerializeField] private Room3Controller room3;
     [SerializeField] private InteractPromptUI promptUI;
     private basicMovement _movement;
 
@@ -24,18 +25,17 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
     }
 
     void Update()
-    {       
-        if(!room1.isFishingSessionActive)
+    {
+        if (!room1.isFishingSessionActive)
         {
             var soul = InteractCheckSoul();
             if (soul != null && Input.GetKeyDown(KeyCode.E))
             {
                 promptUI.E_talk.SetActive(true);
                 _movement.SetState(PlayerState.Talking);
-                
+
                 //TODO check then dialogue soul.Interact();
             }
-            
             var obj = RiverCheck();
             if (obj != null && Input.GetKeyDown(KeyCode.E))
             {
@@ -45,15 +45,29 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
                 promptUI.X_quitFishing.SetActive(true);
             }
         }
-        if(room1.isFishingSessionActive && Input.GetKeyDown(KeyCode.X))
+        if (room1.isFishingSessionActive && Input.GetKeyDown(KeyCode.X))
         {
 
             promptUI.X_quitFishing.SetActive(false);
             room1.StopFishing();
         }
-        InteractableObject interactable = InteractCheckObj();
-        DescribeToggle(!string.IsNullOrEmpty(interaction_text.text));
-        
+
+        if(!room3.isInSortingSession)
+        {
+            InteractableObject interactable = InteractCheckObj();
+            DescribeToggle(!string.IsNullOrEmpty(interaction_text.text));
+            promptUI.E_useScale.SetActive(interactable != null);
+            if (room3.isInRoom3 && interactable != null && Input.GetKeyDown(KeyCode.E) && interactable.TryGetComponent(out KarmaScale scale))
+            {
+                scale.Weigh();
+                promptUI.E_useScale.SetActive(false);
+                room3.StartSorting();
+            }
+        }
+        if (room3.isInSortingSession && Input.GetKeyDown(KeyCode.X))
+        {
+            room3.StopSorting();
+        }
     }
     public InteractableObject RiverCheck()
     {

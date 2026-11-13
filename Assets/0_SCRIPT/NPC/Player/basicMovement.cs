@@ -5,8 +5,9 @@ using UnityEngine.InputSystem;
 public enum PlayerState
 {
     Normal,
-    Fishing,
-    FishingLocked,
+    Move_Locked,
+    Move_Rotate_Locked,
+    Jump_Locked,
     Talking,
     Paused
 }
@@ -22,7 +23,7 @@ public class basicMovement : MonoBehaviour
     private InputAction moveAction;
     [SerializeField] private InputActionReference jumpAction;
     Vector3 velocity;
-    bool blockMove, blockRotate;
+    bool blockMove, blockRotate, blockJump;
 
     private void Start()
     {
@@ -35,8 +36,9 @@ public class basicMovement : MonoBehaviour
     public void SetState(PlayerState state)
     {
         currentState = state;
-        blockMove = currentState == PlayerState.Fishing || currentState == PlayerState.Talking || currentState == PlayerState.FishingLocked;
-        blockRotate = currentState == PlayerState.Talking || currentState == PlayerState.FishingLocked;
+        blockMove = currentState == PlayerState.Move_Locked || currentState == PlayerState.Talking || currentState == PlayerState.Move_Rotate_Locked;
+        blockRotate = currentState == PlayerState.Talking || currentState == PlayerState.Move_Rotate_Locked;
+        blockJump = currentState == PlayerState.Jump_Locked; 
     }
     private void Update() 
     {
@@ -55,7 +57,7 @@ public class basicMovement : MonoBehaviour
 
         var dir = blockMove ? Vector3.zero : (transform.forward * input.y);
         var rot = blockRotate ? Vector3.zero : (transform.right * input.x).normalized;
-        if (!blockMove && charCtrl.isGrounded && jumpAction.action.WasPressedThisFrame())
+        if (!blockMove && charCtrl.isGrounded && jumpAction.action.WasPressedThisFrame() && !blockJump)
         {
             velocity.y = Mathf.Sqrt(jumpForce * -2f * gravity);
         }

@@ -7,8 +7,5 @@ public class InteractPromptUI : MonoBehaviour
     public GameObject E_talk;
     public GameObject E_fishing;
     public GameObject X_quitFishing;
-    private void Start()
-    {
-        
-    }
+    public GameObject E_useScale;
 }
