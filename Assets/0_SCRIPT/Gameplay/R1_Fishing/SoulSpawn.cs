@@ -8,7 +8,10 @@ public class SoulSpawn : MonoBehaviour
     [SerializeField] private GameObject fishSoul;
     [SerializeField] private int fishCount = 5;
     [SerializeField] private float spawnRadius = 20f;
+    [SerializeField] private Room1Controller room1;
+
     private BaitCaster baitCaster;
+    private CrisisSequence crisis;
     private ObjectPool<GameObject> fishPool;
     private List<GameObject> activeFish = new List<GameObject>();
 
@@ -38,7 +41,11 @@ public class SoulSpawn : MonoBehaviour
             fishPool.Release(f);
         }
         baitCaster = GetComponent<BaitCaster>();
+        crisis = GetComponent<CrisisSequence>();
         baitCaster.OnBaitLand += HandleBaitLanded;
+        room1.OnSessionEnd += ReleaseAll;
+        crisis.OnCrisisEnd += ReleaseAll;
+        crisis.OnCatch += ReleaseAll;
     }
     void HandleBaitLanded(Vector3 p)
     {
@@ -91,5 +98,8 @@ public class SoulSpawn : MonoBehaviour
     private void OnDestroy()
     {
         baitCaster.OnBaitLand -= HandleBaitLanded;
+        crisis.OnCrisisEnd -= ReleaseAll;
+        crisis.OnCatch -= ReleaseAll;
+        room1.OnSessionEnd -= ReleaseAll;
     }
 }

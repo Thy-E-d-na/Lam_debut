@@ -10,9 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 3733755136556090976}
   - component: {fileID: 439053252053742012}
+  - component: {fileID: 8523813967076254205}
+  - component: {fileID: 5062622275855117619}
   m_Layer: 0
   m_Name: Fish
-  m_TagString: Untagged
+  m_TagString: FishPool
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -57,6 +59,35 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 8
   m_ObstacleAvoidanceType: 4
+--- !u!114 &8523813967076254205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2109209095864356595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 085bb704b653f194696f29200eabef60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Floating
+  amplitude: 8
+  speedMul: 15
+--- !u!114 &5062622275855117619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2109209095864356595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a4e4a707d0deac499156114efdd3cba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wander
+  clusterR: 4
+  wanderSpeed: 1
+  arriveDist: 0.2
 --- !u!1001 &1325458817748005159
 PrefabInstance:
   m_ObjectHideFlags: 0

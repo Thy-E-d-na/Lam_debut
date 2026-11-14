@@ -6,17 +6,36 @@ public class Floating : MonoBehaviour
     private float baseLocalY;
     [SerializeField] private float amplitude;
     [SerializeField] private float speedMul;
+    [SerializeField] private float speedMul_PoolFish;
 
     private void Start()
     {
         baseLocalY = transform.localPosition.y;
         phase = Random.Range(0f, 6.28f);
         speedMul = Random.Range(0.8f, 1.2f);
+        speedMul_PoolFish = Random.Range(3, speedMul_PoolFish);
     }
     private void Update()
     {
+        if(gameObject.CompareTag("FishPool"))
+        {
+            FishPool();
+        }
+        else
+        {
+            FishUI();
+        }
+    }
+    void FishUI()
+    {
         Vector3 y = transform.localPosition;
         y.y = baseLocalY + amplitude * Mathf.Sin(Time.time * speedMul + phase);
+        transform.localPosition = y;
+    }
+    void FishPool()
+    {
+        Vector3 y = transform.localPosition;
+        y.y = baseLocalY + amplitude * Mathf.Sin(Time.time * speedMul_PoolFish + phase);
         transform.localPosition = y;
     }
 }

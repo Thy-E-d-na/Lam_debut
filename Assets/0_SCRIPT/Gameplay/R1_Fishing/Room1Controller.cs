@@ -132,6 +132,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
         OnSessionEnd?.Invoke();
         crisisCam.gameObject.SetActive(false);
         aimingCam.SetActive(false);
+
     }
 
 }

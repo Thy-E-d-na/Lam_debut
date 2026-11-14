@@ -12,6 +12,7 @@ TagManager:
   - L
   - R
   - Scale
+  - FishPool
   layers:
   - Default
   - TransparentFX

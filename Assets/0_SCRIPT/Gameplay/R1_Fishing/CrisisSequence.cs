@@ -80,6 +80,7 @@ public class CrisisSequence : MonoBehaviour
     public event Action OnCrisisStart;
     public event Action<bool> PassOrFail;
     public event Action OnCrisisEnd;
+    public event Action OnCatch;
     #endregion
 
     private void Start()
@@ -182,7 +183,7 @@ public class CrisisSequence : MonoBehaviour
     {
         CleanupCrisis();
         ShowObtain();
-        
+        OnCatch?.Invoke();
     }
   void ShowObtain()
     {
