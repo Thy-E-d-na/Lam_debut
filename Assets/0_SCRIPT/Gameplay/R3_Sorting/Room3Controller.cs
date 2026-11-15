@@ -31,8 +31,8 @@ public class Room3Controller : MonoBehaviour, IRoomController
 
     GameObject player;
     public Vector3 CastPoint;
-    [SerializeField] private GameObject reticle;
-    [SerializeField] private float reticleStartDistance = 50f;
+    public GameObject reticle3;
+    [SerializeField] private float reticleStartDistance = 10f;
     [SerializeField] private CameraMngt roomZone;
 
     public bool isInRoom3;
@@ -57,6 +57,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 SetPhase(SortingPhase.SortAiming);
+                Debug.Log(currentPhase);
             }
         }
         else if (currentPhase == SortingPhase.SortAiming)
@@ -82,7 +83,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
     public void SetPhase(SortingPhase phase)
     {
         currentPhase = phase;
-        if (phase == SortingPhase.SortAiming || phase == SortingPhase.Throwing)
+        if (currentPhase == SortingPhase.SortAiming || currentPhase == SortingPhase.Throwing)
         {
             player.GetComponent<basicMovement>().SetState(PlayerState.Move_Rotate_Locked);
         }
@@ -91,11 +92,9 @@ public class Room3Controller : MonoBehaviour, IRoomController
             player.GetComponent<basicMovement>().SetState(PlayerState.Jump_Locked);
         }
         
-        player.GetComponent<basicMovement>().SetState(PlayerState.Normal);
-        reticle.SetActive(phase == SortingPhase.SortAiming);
+        reticle3.SetActive(phase == SortingPhase.SortAiming);
         Vector3 pos = player.transform.position + player.transform.forward * reticleStartDistance;
-        pos.y = 105f;
-        reticle.transform.position = pos;
+        reticle3.transform.position = pos;
     }
 
 
@@ -119,7 +118,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
         }
         isInSortingSession = false;
         player.GetComponent<basicMovement>().SetState(PlayerState.Normal);
-        reticle.SetActive(false);
+        reticle3.SetActive(false);
         currentPhase = SortingPhase.Weigh;
     }
 }

@@ -38,7 +38,7 @@ public class basicMovement : MonoBehaviour
         currentState = state;
         blockMove = currentState == PlayerState.Move_Locked || currentState == PlayerState.Talking || currentState == PlayerState.Move_Rotate_Locked;
         blockRotate = currentState == PlayerState.Talking || currentState == PlayerState.Move_Rotate_Locked;
-        blockJump = currentState == PlayerState.Jump_Locked; 
+        blockJump = currentState == PlayerState.Jump_Locked || currentState == PlayerState.Move_Rotate_Locked; 
     }
     private void Update() 
     {
@@ -57,7 +57,7 @@ public class basicMovement : MonoBehaviour
 
         var dir = blockMove ? Vector3.zero : (transform.forward * input.y);
         var rot = blockRotate ? Vector3.zero : (transform.right * input.x).normalized;
-        if (!blockMove && charCtrl.isGrounded && jumpAction.action.WasPressedThisFrame() && !blockJump)
+        if (!blockJump && charCtrl.isGrounded && jumpAction.action.WasPressedThisFrame())
         {
             velocity.y = Mathf.Sqrt(jumpForce * -2f * gravity);
         }

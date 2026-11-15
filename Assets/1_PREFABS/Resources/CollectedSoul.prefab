@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 8162875706622292804}
   - component: {fileID: 4400900204632606445}
   - component: {fileID: 3389427854493218045}
+  - component: {fileID: 43161354192088696}
   m_Layer: 7
   m_Name: CollectedSoul
   m_TagString: Soul
@@ -128,7 +129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a1b45efa6c4c4945bfdd997698cc43e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableSoul
-  dialogueData: {fileID: 0}
+  dialogueData: {fileID: 11400000, guid: f9de6fa3fa174d144ae6a74fbe893f57, type: 2}
 --- !u!114 &8162875706622292804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -163,8 +164,8 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.5
-  m_BaseOffset: 0
+  m_Height: 1
+  m_BaseOffset: 0.5
   m_WalkableMask: 5
   m_ObstacleAvoidanceType: 4
 --- !u!114 &3389427854493218045
@@ -181,3 +182,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
   ItemName: CollectedSoul
   Describe: It strictly said no talking was allowed with these souls
+--- !u!114 &43161354192088696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7934318941258012155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86945e5e850beae4b9036e46eca68c79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoulData

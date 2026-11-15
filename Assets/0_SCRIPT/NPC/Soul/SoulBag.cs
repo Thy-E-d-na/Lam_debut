@@ -4,5 +4,17 @@ using UnityEngine;
 
 public class SoulBag : MonoBehaviour
 {
-    [SerializeField] private List<SoulData> _data;
+    public List<SoulData> souls = new List<SoulData>();
+    public int Count => souls.Count;  
+    public SoulData TakeNext()
+    {
+        if (souls.Count == 0) return null;
+        var soul = souls[0];
+        souls.RemoveAt(0);
+        return soul;
+    }
+    public void ReturnBag(SoulData soul)
+    {       
+        souls.Add(soul);
+    }
 }

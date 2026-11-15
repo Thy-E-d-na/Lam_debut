@@ -1,38 +1,30 @@
-using System.Collections.Generic;
+
 using UnityEngine;
+
 
 public class Basket : MonoBehaviour
 {
-    [SerializeField] private GateType gateType;
-    [SerializeField] private int capacity;
-    [SerializeField] private int tolerance = 3;
-    private List<SortedSoul> sortedSouls = new List<SortedSoul>();
-    private int currentLoad;
-
-    public bool CanClear => currentLoad >= capacity;
-    public bool IsOverflow => currentLoad > capacity + tolerance;
-
-    public void Place(SortedSoul soul)
+    [SerializeField] private Gate _gate;
+    private void Start()
     {
-        sortedSouls.Add(soul);
-        currentLoad += soul.karma;
-        Debug.Log($"{gateType} load {currentLoad}/{capacity} canClear={CanClear} overflow={IsOverflow}");
+        _gate = GetComponent<Gate>();
     }
-    public SortedSoul TakeOut()
+    
+    private void OnTriggerEnter(Collider other)
     {
-        if(sortedSouls.Count == 0) 
+        if (other.gameObject.CompareTag("Soul"))
         {
-            Debug.Log($"{gateType} empty");
-            return null;
+            var soul = other.gameObject.GetComponent<SoulData>();
+            if(soul != null && soul.isThrown) 
+            _gate.Place(soul);
+            
         }
-        else
-        {
-            var last = sortedSouls[sortedSouls.Count - 1];
-            sortedSouls.RemoveAt(sortedSouls.Count - 1);
-            currentLoad -= last.karma;
-            Debug.Log($"{gateType} load {currentLoad}/{capacity} canClear={CanClear} overflow={IsOverflow}");
-            return last;
-        }
-
     }
+    //private void OnTriggerExit(Collider other)
+    //{
+    //    if (other.gameObject.CompareTag("Soul"))
+    //    {
+    //       _gate.TakeOut();
+    //    }
+    //}
 }
