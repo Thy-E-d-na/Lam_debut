@@ -704,7 +704,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Floating
   amplitude: 5
   speedMul: 1.2
-  deltaY: 10
+  deltaY: 12
   speedMul_PoolFish: 0
 --- !u!4 &3315046246546020569 stripped
 Transform:
@@ -918,7 +918,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Floating
   amplitude: 5
   speedMul: 1.2
-  deltaY: 9
+  deltaY: 10
   speedMul_PoolFish: 0
 --- !u!4 &5433721091905393664 stripped
 Transform:

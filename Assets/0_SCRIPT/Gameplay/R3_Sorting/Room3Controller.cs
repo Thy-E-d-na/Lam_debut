@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 
 
 
@@ -32,7 +31,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
     GameObject player;
     public Vector3 CastPoint;
     public GameObject reticle3;
-    [SerializeField] private float reticleStartDistance = 10f;
+    [SerializeField] private float reticleStartDistance = 5f;
     [SerializeField] private CameraMngt roomZone;
 
     public bool isInRoom3;

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.AI;
 
 public class SortingAimController : MonoBehaviour
 {
@@ -7,8 +6,8 @@ public class SortingAimController : MonoBehaviour
     private Transform reticle;
     private Transform player;
     [SerializeField] private float moveSpeed = 50f;
-    [SerializeField] private float heightTolerance = 116f;
-    [SerializeField] private float horizontalTolerance = 0.5f;
+    [SerializeField] private BoxCollider aimArea;
+
 
     [Header("Castline")]
     [SerializeField] private LineRenderer aimLine;
@@ -26,7 +25,6 @@ public class SortingAimController : MonoBehaviour
         player = GameObject.FindWithTag("Player").transform;
         reticle = room3.reticle3.transform;
         aimLine.positionCount = segments;
-        Debug.Log(NavMesh.GetAreaFromName("SortingNavMesh"));
     }
     private void Update()
     {
@@ -45,12 +43,9 @@ public class SortingAimController : MonoBehaviour
         float v = Input.GetAxisRaw("Vertical");
         Vector3 dir = player.right * h + player.forward * v;
         Vector3 next = reticle.position + dir * moveSpeed * Time.deltaTime;
-        int mask = 1 << NavMesh.GetAreaFromName("Sorting");
-        if (NavMesh.SamplePosition(next, out NavMeshHit hit, heightTolerance, mask))
+        if(aimArea.bounds.Contains(next))
         {
-            float space = new Vector2(hit.position.x - next.x, hit.position.z - next.z).magnitude;
-            if (space <= horizontalTolerance) reticle.position = new Vector3(next.x, reticle.position.y, next.z);
-            else return;
+            reticle.position = new Vector3(next.x,reticle.position.y,next.z);
         }
 
     }
