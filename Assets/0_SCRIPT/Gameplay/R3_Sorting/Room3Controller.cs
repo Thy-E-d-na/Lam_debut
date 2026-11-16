@@ -32,11 +32,19 @@ public class Room3Controller : MonoBehaviour, IRoomController
     public Vector3 CastPoint;
     public GameObject reticle3;
     [SerializeField] private float reticleStartDistance = 5f;
+    [SerializeField] private float reticleHeight = 115f;
     [SerializeField] private CameraMngt roomZone;
-
+    [SerializeField] private GameObject aimingCam;
+    [SerializeField] private KarmaScale scale;
     public bool isInRoom3;
     public bool isInSortingSession;
 
+
+    [Header("Throw")]
+    [SerializeField] private SoulThrower thrower;
+    [SerializeField] private SortingAimController aim;
+    private SoulBag bag => player.GetComponent<SoulBag>();
+    private SoulData currentSoul;
 
     private void Start()
     {
@@ -44,6 +52,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
         cams.AddRange(allCams);
         player = GameObject.FindGameObjectWithTag("Player");
         isInSortingSession = false;
+        thrower.OnSoulLanded += HandleSoulLanded;
     }
     private void Update()
     {
@@ -56,13 +65,25 @@ public class Room3Controller : MonoBehaviour, IRoomController
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 SetPhase(SortingPhase.SortAiming);
-                Debug.Log(currentPhase);
+            }
+            if (Input.GetKeyDown(KeyCode.Return))
+            {
+                if (currentSoul != null) bag.ReturnBag(currentSoul);
+                currentSoul = bag.TakeNext();
+                scale.Weigh(currentSoul);
+                Debug.Log(bag.Count);
             }
         }
         else if (currentPhase == SortingPhase.SortAiming)
         {
             if (Input.GetKeyDown(KeyCode.Space))
             {
+                if(currentSoul == null) currentSoul = bag.TakeNext();
+                if (currentSoul == null) return;
+
+                thrower.Throw(currentSoul, aim.StartPoint, reticle3.transform.position, aim.currentApex);
+                currentSoul = null;
+                scale.ClearDisplay();
                 SetPhase(SortingPhase.Throwing);
             }
             if (Input.GetKeyDown(KeyCode.Backspace))
@@ -70,14 +91,11 @@ public class Room3Controller : MonoBehaviour, IRoomController
                 SetPhase(SortingPhase.Weigh);
             }
         }
-        else if (currentPhase == SortingPhase.Throwing)
-        {
-            if (Input.GetKeyDown(KeyCode.X))
-            {
-                SetPhase(SortingPhase.Free);
-            }
-        }
+      
     }
+
+
+    #region ||-------SETUP N PHASE------||
 
     public void SetPhase(SortingPhase phase)
     {
@@ -85,24 +103,30 @@ public class Room3Controller : MonoBehaviour, IRoomController
         if (currentPhase == SortingPhase.SortAiming || currentPhase == SortingPhase.Throwing)
         {
             player.GetComponent<basicMovement>().SetState(PlayerState.Move_Rotate_Locked);
+            aimingCam.SetActive(true);
+            Debug.Log($"throw {bag.souls.Count}");
         }
         else if (phase == SortingPhase.Weigh)
         {
             player.GetComponent<basicMovement>().SetState(PlayerState.Jump_Locked);
+            aimingCam.SetActive(false);
         }
-        
+
         reticle3.SetActive(phase == SortingPhase.SortAiming);
         Vector3 pos = player.transform.position + player.transform.forward * reticleStartDistance;
+        pos.y = reticleHeight;
         reticle3.transform.position = pos;
     }
 
 
     public void StartSorting()
     {
+        if (isInSortingSession || bag.Count == 0) return;
         foreach (var cam in cams)
         {
             if (cam.isCamActive) cam.DisableCam();
         }
+       
         isInSortingSession = true;
         SetPhase(SortingPhase.Weigh);
 
@@ -110,6 +134,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
 
     public void StopSorting()
     {
+        if (!isInSortingSession) return;
         foreach (var cam in cams)
         {
             if (cam.isCamActive)
@@ -118,8 +143,33 @@ public class Room3Controller : MonoBehaviour, IRoomController
         isInSortingSession = false;
         player.GetComponent<basicMovement>().SetState(PlayerState.Normal);
         reticle3.SetActive(false);
-        currentPhase = SortingPhase.Weigh;
+        currentPhase = SortingPhase.Free;
+        aimingCam.SetActive(false);
+        if (currentSoul != null)
+        {
+            bag.ReturnBag(currentSoul);
+            scale.ClearDisplay();
+            currentSoul = null;
+        }
     }
+    #endregion
+
+
+    #region||-------THROW------||
+
+    void HandleSoulLanded(SoulData s)
+    {
+        if(bag.Count == 0) StopSorting();
+        else SetPhase(SortingPhase.SortAiming);
+        
+    }
+
+    private void OnDestroy()
+    {
+        thrower.OnSoulLanded -= HandleSoulLanded;
+    }
+
+    #endregion
 }
 
 

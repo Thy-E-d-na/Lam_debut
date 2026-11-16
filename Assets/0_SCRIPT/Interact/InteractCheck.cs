@@ -59,7 +59,6 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
             promptUI.E_useScale.SetActive(interactable != null);
             if (room3.isInRoom3 && interactable != null && Input.GetKeyDown(KeyCode.E) && interactable.TryGetComponent(out KarmaScale scale))
             {
-                scale.Weigh();
                 promptUI.E_useScale.SetActive(false);
                 room3.StartSorting();
             }

@@ -52,13 +52,13 @@ Material:
     - _TransCoeff: 1
     - _absorpCoeff: 0.5
     - _rippleDensity: 55
-    - _rippleSlimness: 4.22
-    - _rippleStrength: 0
-    - _waterDepth: 0.8
+    - _rippleSlimness: 7.26
+    - _rippleStrength: 0.4
+    - _waterDepth: 0.45
     - _waveAmplitude: 0
     - _waveFrequency: 1
     - _waveScale: 1
-    - _waveSpeed: 0.1
+    - _waveSpeed: 0.2
     m_Colors:
     - _absorpColor: {r: 0.20392157, g: 0.20392157, b: 0.20784314, a: 1}
     - _deepColor: {r: 0.076094694, g: 0.112892464, b: 0.2830189, a: 1}

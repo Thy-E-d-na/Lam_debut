@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
-
+using UnityEngine.AI;
 public class SoulThrower : MonoBehaviour
 {
     [SerializeField] private float flightDuration = 2f;
@@ -13,6 +13,7 @@ public class SoulThrower : MonoBehaviour
         if(soul == null) return;
         soul.isThrown = true;
         soul.GetComponent<SoulMovement>().enabled = false;
+        if (soul.TryGetComponent(out NavMeshAgent agent)) agent.enabled = false;
         StartCoroutine(Fly(soul, start, end, apex)); 
     }
     IEnumerator Fly(SoulData soul, Vector3 start, Vector3 end, float apex)
