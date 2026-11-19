@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UI;
+using System;
+using System.Collections;
 
 public enum GateType
 {
@@ -16,11 +18,18 @@ public class Gate : MonoBehaviour
     [SerializeField] private GateType gateType;
     [SerializeField] private int capacity;
     [SerializeField] private int tolerance = 3;
+    [SerializeField] private float clearDelay = 3f;
+    [SerializeField] private ParticleSystem magCir;
+    [SerializeField] private ParticleSystem soulRise;
+
     private List<SoulData> sortedSouls = new List<SoulData>();
     private int currentLoad;
 
+    private bool isClearing;
     public bool CanClear => currentLoad >= capacity;
     public bool IsOverflow => currentLoad > capacity + tolerance;
+
+    public event Action<GateType, List<SortedSoul>,bool> OnCleared;
     private void Start()
     {
         currentLoadSlider.maxValue = capacity;
@@ -31,7 +40,37 @@ public class Gate : MonoBehaviour
         sortedSouls.Add(soul);
         currentLoad += soul.Karma;
         currentLoadSlider.value = currentLoad;
-        currentLoadText.text = $"{currentLoad}";
+        currentLoadText.text = currentLoad.ToString();
+        if (CanClear && !isClearing) StartCoroutine(ClearAfterDelay());
+    }
+
+    IEnumerator ClearAfterDelay()
+    {
+        isClearing = true;
+        magCir.gameObject.SetActive(true);
+        magCir.Play();
+        yield return new WaitForSeconds(clearDelay);
+
+        soulRise.gameObject.SetActive(true);
+        soulRise.Emit(sortedSouls.Count);
+        bool overflow = IsOverflow;
+        List<SortedSoul> sentSoul = new List<SortedSoul>();
+        foreach (var s in sortedSouls)
+        {
+            sentSoul.Add(s.Data);
+            Destroy(s.gameObject);
+        }
+        sortedSouls.Clear();
+        currentLoadSlider.value = currentLoad = 0;
+        currentLoadText.text = currentLoad.ToString();
+        Debug.Log($"{gateType} cleared {sentSoul.Count} souls, overflow={overflow}");
+        OnCleared?.Invoke(gateType,sentSoul,overflow);
+        isClearing = false;
+
+        magCir.Stop();
+        magCir.gameObject.SetActive(false);
+
+        soulRise.gameObject.SetActive(false);
     }
     public void TakeOut()
     {

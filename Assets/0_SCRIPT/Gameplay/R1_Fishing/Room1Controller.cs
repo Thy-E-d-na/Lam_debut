@@ -24,7 +24,8 @@ public class Room1Controller : MonoBehaviour, IRoomController
     [SerializeField] private GameObject reticle;
     [SerializeField] private float reticleStartDistance = 50f;
     [SerializeField] private GameObject crisisCam;
-    public GameObject aimingCam;
+    [SerializeField] private GameObject castingCam;
+    [SerializeField] private GameObject aimingCam;
 
     #region ||-------EVENTS------||
     public event Action OnCastStart;
@@ -69,11 +70,6 @@ public class Room1Controller : MonoBehaviour, IRoomController
             SetPhase(FishingPhase.Casting);
             OnCastStart?.Invoke();
         }
-        //if(aimingCam)
-        //{
-            
-        //    //ToDo cam moving when reticle move
-        //}
     }
 
     #region interface
@@ -105,6 +101,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
         Vector3 pos = player.transform.position + player.transform.forward * reticleStartDistance;
         pos.y = 105f;
         reticle.transform.position = pos;
+        castingCam.gameObject.SetActive(phase == FishingPhase.Casting); 
         crisisCam.gameObject.SetActive(phase == FishingPhase.Crisis); 
     }
   

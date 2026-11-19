@@ -20,11 +20,5 @@ public class Basket : MonoBehaviour
             
         }
     }
-    //private void OnTriggerExit(Collider other)
-    //{
-    //    if (other.gameObject.CompareTag("Soul"))
-    //    {
-    //       _gate.TakeOut();
-    //    }
-    //}
+  
 }

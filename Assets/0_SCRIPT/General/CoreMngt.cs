@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using UnityEditor.Overlays;
 using UnityEngine;
 
 public enum SoulType
@@ -65,8 +64,7 @@ public class CoreMngt : MonoBehaviour
 
     #region ===================== EVENTS =====================
 
-    public event Action BadEnd; // pass 7 days, < 3 interactions
-    public event Action TrueEnd;
+   
     public event Action OnFinalEvent; // interactionCount == 3
     public event Action NotEnoughCoins;
     public event Action<EndingType> OnGameOver;
@@ -199,7 +197,7 @@ public class CoreMngt : MonoBehaviour
     {
         if (isGameOver) return;
         EndGame();
-        TrueEnd?.Invoke();
+        OnGameOver?.Invoke(EndingType.TrueEnding);
     }
     public void CaughtByStaff()
     {
@@ -215,7 +213,7 @@ public class CoreMngt : MonoBehaviour
         {
 
             EndGame();
-            BadEnd?.Invoke();
+            OnGameOver?.Invoke(EndingType.BadEnding);
         }
     }
     public void EndGame() => isGameOver = true;
