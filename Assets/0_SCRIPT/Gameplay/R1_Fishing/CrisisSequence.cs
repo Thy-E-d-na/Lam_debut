@@ -61,7 +61,7 @@ public class CrisisSequence : MonoBehaviour
     bool finishSequence, isInActivator;
     int index = 0;
     public bool isRoundActive;
-    private bool waitingConfirm;  
+    private bool waitingConfirm;
 
     [SerializeField] private List<NoteData> noteData;
     [SerializeField] private Transform noteContainer;
@@ -93,7 +93,7 @@ public class CrisisSequence : MonoBehaviour
         baitCaster.OnBaitLand += HandleBaitLanded;
         room1.OnSessionEnd += AbortCrisis;
     }
-  
+
     private void Update()
     {
         if (isRoundActive)
@@ -101,13 +101,14 @@ public class CrisisSequence : MonoBehaviour
             NoteChecker();
             if (Input.GetKeyDown(KeyCode.Space))
             {
-               CrisisOutCome();
+                CrisisOutCome();
             }
         }
-        if(waitingConfirm && Input.GetKeyDown(KeyCode.Return))
+        if (waitingConfirm && Input.GetKeyDown(KeyCode.Return))
         {
             HideObtain();
             OnCrisisEnd?.Invoke();
+            GameMngt.gmInstance.SetDayTimerPaused(false);
             return;
         }
     }
@@ -126,7 +127,8 @@ public class CrisisSequence : MonoBehaviour
     void HandleBaitLanded(Vector3 p) => StartCrisis();
     private void StartCrisis()
     {
-        currentLevel = 1;     
+        GameMngt.gmInstance.SetDayTimerPaused(true);
+        currentLevel = 1;
         OnCrisisStart?.Invoke();
         StartCoroutine(Delay(crisisStartDelay));
     }
@@ -158,7 +160,7 @@ public class CrisisSequence : MonoBehaviour
     }
     void Spawner()
     {
-        if(noteContainer != null)
+        if (noteContainer != null)
         {
             foreach (Transform child in noteContainer)
             {
@@ -166,7 +168,7 @@ public class CrisisSequence : MonoBehaviour
             }
             buttons.Clear();
         }
-       
+
         foreach (var note in notes)
         {
             for (int i = 0; i < noteData.Count; i++)
@@ -185,7 +187,7 @@ public class CrisisSequence : MonoBehaviour
         ShowObtain();
         OnCatch?.Invoke();
     }
-  void ShowObtain()
+    void ShowObtain()
     {
         obtainedIndex = UnityEngine.Random.Range(0, soulObtain.Count);
         catchVfx.PlayVFX();
@@ -193,7 +195,7 @@ public class CrisisSequence : MonoBehaviour
         soulObtain[obtainedIndex].gameObject.SetActive(true);
         waitingConfirm = true;
     }
-  void HideObtain()
+    void HideObtain()
     {
         soulObtainPnl.SetActive(false);
         soulObtain[obtainedIndex].gameObject.SetActive(false);
@@ -214,6 +216,7 @@ public class CrisisSequence : MonoBehaviour
         StopAllCoroutines();
         CleanupCrisis();
         if (waitingConfirm) HideObtain();
+        GameMngt.gmInstance.SetDayTimerPaused(false);
     }
     #endregion
 
@@ -293,9 +296,9 @@ public class CrisisSequence : MonoBehaviour
                 CoreMngt.CoreInstance.BrokenRod();
                 CleanupCrisis();
                 OnCrisisEnd?.Invoke();
+                GameMngt.gmInstance.SetDayTimerPaused(false);
                 return;
             }
-            Debug.Log("FAILED, LEVEL: " + currentLevel);
             StartCoroutine(Delay(resolveDelay));
         }
     }
@@ -309,7 +312,7 @@ public class CrisisSequence : MonoBehaviour
         yield return new WaitForSeconds(t);
         StartNewRound();
     }
-   
+
     #endregion
 }
 

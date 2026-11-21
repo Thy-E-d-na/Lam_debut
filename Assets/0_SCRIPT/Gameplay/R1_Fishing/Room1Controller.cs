@@ -38,6 +38,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
     }
     private void OnDestroy()
     {
+        if (GameMngt.gmInstance != null) GameMngt.gmInstance.UnregisterRoom(this);
         crisis.OnCrisisStart -= HandleCrisisStart;
         crisis.OnCrisisEnd -= HandleCrisisEnd;
     }
@@ -48,6 +49,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
     public Transform Reticle => reticle.transform;
     private void Start()
     {
+        GameMngt.gmInstance.RegisterRoom(this);
         allCams = FindObjectsByType<CameraMngt>();
         cams.AddRange(allCams);
         player = GameObject.FindGameObjectWithTag("Player");
@@ -75,7 +77,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
     #region interface
     public void ResetRoom()
     {
-        Debug.Log("Room 1 has been reset.");
+
     }
     public void Freeze()
     {

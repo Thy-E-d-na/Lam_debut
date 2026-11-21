@@ -48,6 +48,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
 
     private void Start()
     {
+        GameMngt.gmInstance.RegisterRoom(this);
         allCams = FindObjectsByType<CameraMngt>();
         cams.AddRange(allCams);
         player = GameObject.FindGameObjectWithTag("Player");
@@ -167,6 +168,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
     private void OnDestroy()
     {
         thrower.OnSoulLanded -= HandleSoulLanded;
+        if(GameMngt.gmInstance != null)  GameMngt.gmInstance.UnregisterRoom(this);
     }
 
     #endregion

@@ -50,6 +50,5 @@ public class RhythmController : MonoBehaviour
     public void StopSequence()
     {
         isRunning = false;
-
     }
 }
