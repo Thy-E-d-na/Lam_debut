@@ -17,6 +17,7 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
 
     [Header("Interact Obj")]
     [SerializeField] private float interactRange = 1f ;
+    [SerializeField] private float promptHeight = 3f;
 
     private void Start()
     {       
@@ -52,21 +53,37 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
             room1.StopFishing();
         }
 
-        if(!room3.isInSortingSession)
+        if (!room3.isInSortingSession)
         {
             InteractableObject interactable = InteractCheckObj();
             DescribeToggle(!string.IsNullOrEmpty(interaction_text.text));
-            promptUI.E_useScale.SetActive(interactable != null);
-            if (room3.isInRoom3 && interactable != null && Input.GetKeyDown(KeyCode.E) && interactable.TryGetComponent(out KarmaScale scale))
+
+            bool isScale = interactable != null && interactable.TryGetComponent(out KarmaScale scale);
+            I_Interactable target = null;
+            if (interactable != null) interactable.TryGetComponent(out target);
+
+            promptUI.E_useScale.SetActive(isScale);
+            ShowWorldPrompt(target != null ? interactable.transform : null);
+
+            if (Input.GetKeyDown(KeyCode.E))
             {
-                promptUI.E_useScale.SetActive(false);
-                room3.StartSorting();
+                if (isScale && room3.isInRoom3)
+                {
+                    promptUI.E_useScale.SetActive(false);
+                    room3.StartSorting();
+                }
+                else if (target != null)
+                {
+                    target.Interact();
+                }
             }
         }
+
         if (room3.isInSortingSession && Input.GetKeyDown(KeyCode.X))
         {
             room3.StopSorting();
         }
+       
     }
     public InteractableObject RiverCheck()
     {
@@ -101,11 +118,14 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
                 return interact;
             }
         }
-        //interaction_text.text = null;
-        //promptUI.E_talk.SetActive(false);
         return null;
     }
-
+    private void ShowWorldPrompt(Transform t)
+    {
+        promptUI.E_teleport.SetActive(t != null);
+        if (t == null) return;
+        promptUI.E_teleport.transform.position = t.position + Vector3.up * promptHeight;
+    }
     public InteractableSoul InteractCheckSoul()
     {
         int mask = LayerMask.GetMask("CollectedSoul");
