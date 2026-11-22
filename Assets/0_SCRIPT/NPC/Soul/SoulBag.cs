@@ -17,4 +17,12 @@ public class SoulBag : MonoBehaviour
     {       
         souls.Add(soul);
     }
+    public void ClearBag()
+    {
+        foreach (var soul in souls)
+        {
+            if (soul != null) Destroy(soul.gameObject);
+        }
+        souls.Clear();
+    }
 }

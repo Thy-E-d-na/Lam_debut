@@ -266,10 +266,8 @@ public class CrisisSequence : MonoBehaviour
         if (currentLevel < 1)
         {
             EndCrisisUI();
-            Debug.Log("catch fish");
             return;
         }
-        Debug.Log("PASS, level:" + currentLevel);
         StartCoroutine(Delay(resolveDelay));
     }
 

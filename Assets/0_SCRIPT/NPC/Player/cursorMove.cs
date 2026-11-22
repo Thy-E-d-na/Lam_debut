@@ -13,6 +13,8 @@ public class cursorMove : MonoBehaviour
     private void Start()
     {
         _anim = GetComponent<Animator>();
+        Cursor.lockState = CursorLockMode.Confined;
+        Cursor.visible = false;
     }
     private void Update()
     {

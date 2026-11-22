@@ -25,15 +25,15 @@ public class MenuMngt : MonoBehaviour
            uiCanvas.SetActive(false);
            menuCanvas.SetActive(true);
             isMenuOpen = true;
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            
+            GameMngt.gmInstance.SetPaused(true);
+
         }
         else if (Input.GetKeyDown(KeyCode.Escape) && isMenuOpen)
         {
             uiCanvas.SetActive(true);
             menuCanvas.SetActive(false);
             isMenuOpen = false;
+            GameMngt.gmInstance.SetPaused(false);
         }
     }
 }

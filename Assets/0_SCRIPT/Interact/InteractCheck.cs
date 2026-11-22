@@ -63,9 +63,9 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
             if (interactable != null) interactable.TryGetComponent(out target);
 
             promptUI.E_useScale.SetActive(isScale);
-            ShowWorldPrompt(target != null ? interactable.transform : null);
+            ShowWorldPrompt(target != null ? this.transform : null);
 
-            if (Input.GetKeyDown(KeyCode.E))
+            if (Input.GetKeyDown(KeyCode.E))    
             {
                 if (isScale && room3.isInRoom3)
                 {
@@ -124,7 +124,7 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
     {
         promptUI.E_teleport.SetActive(t != null);
         if (t == null) return;
-        promptUI.E_teleport.transform.position = t.position + Vector3.up * promptHeight;
+        promptUI.E_teleport.transform.position = t.position + (Vector3.up  + Vector3.right) * promptHeight;
     }
     public InteractableSoul InteractCheckSoul()
     {

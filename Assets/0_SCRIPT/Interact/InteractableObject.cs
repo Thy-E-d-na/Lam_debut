@@ -8,7 +8,7 @@ public class InteractableObject : MonoBehaviour
     {
         return ItemName;
     }
-    public string GetDescription()
+    public virtual string GetDescription()
     {
         return Describe;
     }

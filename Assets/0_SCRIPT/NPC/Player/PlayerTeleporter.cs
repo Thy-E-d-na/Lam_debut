@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerTeleporter : MonoBehaviour
 {
     [SerializeField] private ScreenFader fader;
+    [SerializeField] private float blackHoldTime = 1f;
     private bool isTeleporting;
     public void TeleportTo(Transform target)
     {
@@ -19,7 +20,7 @@ public class PlayerTeleporter : MonoBehaviour
         if (cc != null) cc.enabled = true;
         transform.SetPositionAndRotation(target.position, target.rotation);
         Physics.SyncTransforms();
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(blackHoldTime);
         yield return fader.Fade(0f);
         isTeleporting = false;
     }

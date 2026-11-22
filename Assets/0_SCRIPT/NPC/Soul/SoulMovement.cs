@@ -19,7 +19,7 @@ public class SoulMovement : MonoBehaviour
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
-
+        player = GameObject.Find("Player");
         agent.speed = moveSpeed;
     }
     private void FixedUpdate()

@@ -32,7 +32,19 @@ public class Item
 public class CoreMngt : MonoBehaviour
 {
     public static CoreMngt CoreInstance { get; private set; }
-
+    private void Awake()
+    {
+        if (CoreInstance == null)
+        {
+            CoreInstance = this;
+            transform.SetParent(null);
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
     #region ===================== PROGRESS  =====================
     [Header("Progress variables")]
     [SerializeField] private int coins;
@@ -92,18 +104,7 @@ public class CoreMngt : MonoBehaviour
     [SerializeField] private List<Item> myItems = new List<Item>();
     #endregion
 
-    private void Awake()
-    {
-        if (CoreInstance == null)
-        {
-            CoreInstance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
+   
 
 
     /// <summary>

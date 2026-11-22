@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 
 public enum GameState
@@ -21,6 +23,7 @@ public class GameMngt : MonoBehaviour
         if (gmInstance == null)
         {
             gmInstance = this;
+            transform.SetParent(null);
             DontDestroyOnLoad(gameObject);
         }
         else
@@ -31,6 +34,11 @@ public class GameMngt : MonoBehaviour
 
     private List<IRoomController> rooms = new List<IRoomController>();
     public GameState currentState {  get; private set; } = GameState.Working;
+    public EndingType? PendingEnding { get; private set; }
+    public void ClearPendingEnding() => PendingEnding = null;
+
+    [SerializeField] private string menuSceneName = "Menu";
+    [SerializeField] private string newGameSceneName = "Pledge";
     public void ChangeState(GameState next)
     {
         if(currentState == GameState.Ending || currentState == next) return;
@@ -65,6 +73,13 @@ public class GameMngt : MonoBehaviour
         }
     }
 
+    public void StartNewGame()
+    {
+        CoreMngt.CoreInstance.ResetGame();
+        PendingEnding = null;
+        currentState = GameState.Working;
+        SceneManager.LoadScene(newGameSceneName);
+    }
     public void RegisterRoom(IRoomController room)
     {
         rooms.Add(room);
@@ -127,8 +142,9 @@ public class GameMngt : MonoBehaviour
 
     void GameOverHandler(EndingType reason)
     {
-        Debug.Log("Ending: " + reason);
+        PendingEnding = reason;
         ChangeState(GameState.Ending);
+        SceneManager.LoadScene(menuSceneName);
     }
     void FinalEncounter()
     {
@@ -136,8 +152,15 @@ public class GameMngt : MonoBehaviour
     }
 
 
-    [Header("Time Control")]
+    #region [-----------Time Control & Paused ----------] 
     private TimeController timeControl;
+    public bool IsPaused { get; private set; }
+    public event Action<bool> OnPauseChanged;
+    public void SetPaused(bool paused)
+    {
+        IsPaused = paused;
+        OnPauseChanged?.Invoke(paused);
+    }
     public void RegisterTimeControl(TimeController t)
     {
         timeControl = t;
@@ -151,4 +174,5 @@ public class GameMngt : MonoBehaviour
         if (timeControl != null) timeControl.SetPaused(paused);
         Debug.Log($"SetDayTimerPaused: {paused}");
     }
+    #endregion
 }
