@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class InteractCheck : MonoBehaviour //= class PlayerInteract 
 {
-   
+
     TMP_Text interaction_text;
     private Vector3 targetDir;
     [SerializeField] private float _r = 5f;
@@ -16,80 +16,95 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
     private basicMovement _movement;
 
     [Header("Interact Obj")]
-    [SerializeField] private float interactRange = 1f ;
+    [SerializeField] private float interactRange = 1f;
     [SerializeField] private float promptHeight = 3f;
 
     private void Start()
-    {       
+    {
         interaction_text = promptUI.interaction_Info_UI.GetComponent<TMP_Text>();
         _movement = GetComponent<basicMovement>();
     }
 
     void Update()
     {
-        if (!room1.isFishingSessionActive)
+        interaction_text.text = "";
+        bool fishing = room1 != null && room1.isFishingSessionActive;
+        bool sorting = room3 != null && room3.isInSortingSession;
+
+        // ----- Room 1: soul + river (only in Gameplay) -----
+
+        if (room1 != null)
         {
-            var soul = InteractCheckSoul();
-            if (soul != null && Input.GetKeyDown(KeyCode.E))
+            if (!fishing)
             {
-                promptUI.E_talk.SetActive(true);
-                _movement.SetState(PlayerState.Talking);
-
-                //TODO check then dialogue soul.Interact();
-            }
-            var obj = RiverCheck();
-            if (obj != null && Input.GetKeyDown(KeyCode.E))
-            {
-                room1.StartFishing();
-                interaction_text.text = "";
-                promptUI.E_fishing.SetActive(false);
-                promptUI.X_quitFishing.SetActive(true);
-            }
-        }
-        if (room1.isFishingSessionActive && Input.GetKeyDown(KeyCode.X))
-        {
-
-            promptUI.X_quitFishing.SetActive(false);
-            room1.StopFishing();
-        }
-
-        if (!room3.isInSortingSession)
-        {
-            InteractableObject interactable = InteractCheckObj();
-            DescribeToggle(!string.IsNullOrEmpty(interaction_text.text));
-
-            bool isScale = interactable != null && interactable.TryGetComponent(out KarmaScale scale);
-            I_Interactable target = null;
-            if (interactable != null) interactable.TryGetComponent(out target);
-
-            promptUI.E_useScale.SetActive(isScale);
-            ShowWorldPrompt(target != null ? this.transform : null);
-
-            if (Input.GetKeyDown(KeyCode.E))    
-            {
-                if (isScale && room3.isInRoom3)
+                var soul = InteractCheckSoul();
+                if (soul != null && Input.GetKeyDown(KeyCode.E))
                 {
-                    promptUI.E_useScale.SetActive(false);
-                    room3.StartSorting();
+                    promptUI.E_talk.SetActive(true);
+                    _movement.SetState(PlayerState.Talking);
+
+                    //TODO check then dialogue soul.Interact();
                 }
-                else if (target != null)
+                var obj = RiverCheck();
+                if (obj != null && Input.GetKeyDown(KeyCode.E))
                 {
-                    target.Interact();
+                    room1.StartFishing();
+                    interaction_text.text = "";
+                    promptUI.E_fishing.SetActive(false);
+                    promptUI.X_quitFishing.SetActive(true);
                 }
             }
+            if (fishing && Input.GetKeyDown(KeyCode.X))
+            {
+
+                promptUI.X_quitFishing.SetActive(false);
+                room1.StopFishing();
+            }
         }
 
-        if (room3.isInSortingSession && Input.GetKeyDown(KeyCode.X))
-        {
-            room3.StopSorting();
-        }
-       
+        // ----- Interactable objects: scale + I_Interactable (both scenes) -----
+        if (!sorting)
+            if (room3 != null)
+            {
+                if (!sorting)
+                {
+                    InteractableObject interactable = InteractCheckObj();
+                    DescribeToggle(!string.IsNullOrEmpty(interaction_text.text));
+
+                    bool isScale = interactable != null && interactable.TryGetComponent(out KarmaScale scale);
+                    I_Interactable target = null;
+                    if (interactable != null) interactable.TryGetComponent(out target);
+
+                    promptUI.E_useScale.SetActive(isScale && room3.isInRoom3);
+                    ShowWorldPrompt(target != null ? this.transform : null);
+
+                    if (Input.GetKeyDown(KeyCode.E))
+                    {
+                        if (isScale && room3.isInRoom3)
+                        {
+                            promptUI.E_useScale.SetActive(false);
+                            room3.StartSorting();
+                        }
+                        else if (target != null)
+                        {
+                            target.Interact();
+                        }
+                    }
+                }
+
+                if (sorting && Input.GetKeyDown(KeyCode.X)) room3.StopSorting();
+
+                DescribeToggle(!string.IsNullOrEmpty(interaction_text.text));
+            }
+
+
+
     }
     public InteractableObject RiverCheck()
     {
-       
+
         int mask = LayerMask.GetMask("River");
-        Collider[] arr = Physics.OverlapSphere(transform.position, riverRange,mask);
+        Collider[] arr = Physics.OverlapSphere(transform.position, riverRange, mask);
         foreach (Collider col in arr)
         {
             var _dir = col.transform.position - transform.position;
@@ -99,9 +114,9 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
                 promptUI.E_fishing.SetActive(true);
                 return i;
             }
-           
-        }        
-        promptUI.E_fishing.SetActive(false);        
+
+        }
+        promptUI.E_fishing.SetActive(false);
         return null;
     }
 
@@ -124,7 +139,7 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
     {
         promptUI.E_teleport.SetActive(t != null);
         if (t == null) return;
-        promptUI.E_teleport.transform.position = t.position + (Vector3.up  + Vector3.right) * promptHeight;
+        promptUI.E_teleport.transform.position = t.position + (Vector3.up + Vector3.right) * promptHeight;
     }
     public InteractableSoul InteractCheckSoul()
     {
@@ -133,20 +148,20 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
         foreach (Collider col in arr)
         {
             targetDir = col.transform.position - transform.position;
-            
-            if (Vector3.Angle(transform.forward,targetDir) <= 45f && col.TryGetComponent(out InteractableSoul interact) && col.TryGetComponent(out InteractableObject d))
+
+            if (Vector3.Angle(transform.forward, targetDir) <= 45f && col.TryGetComponent(out InteractableSoul interact) && col.TryGetComponent(out InteractableObject d))
             {
                 interaction_text.text = d.GetDescription();
-                return interact;               
+                return interact;
             }
         }
         interaction_text.text = null;
-        promptUI.E_talk.SetActive(false);  
+        promptUI.E_talk.SetActive(false);
         return null;
     }
 
     //--------UI---------
-  
+
 
     private void DescribeToggle(bool x)
     {

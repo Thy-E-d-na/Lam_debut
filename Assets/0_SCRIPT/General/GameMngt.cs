@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -57,20 +56,18 @@ public class GameMngt : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (gmInstance != this || CoreMngt.CoreInstance == null) return;
         CoreMngt.CoreInstance.OnFinalEvent -= FinalEncounter;
         CoreMngt.CoreInstance.OnGameOver -= GameOverHandler;
     }
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.K)) Sleep();
+
+#if UNITY_EDITOR
         if (Input.GetKeyDown(KeyCode.Keypad1)) EndDay();
-        if (Input.GetKeyDown(KeyCode.Keypad2)) ConfirmSummary();
-        if (Input.GetKeyDown(KeyCode.Keypad3)) LeaveShop();
-        if (Input.GetKeyDown(KeyCode.Keypad4))
-        {
-            CoreMngt.CoreInstance.SoulClassified();
-            Debug.Log($"Souls Sorted: {CoreMngt.CoreInstance.SoulsClassified}");
-        }
+        if (Input.GetKeyDown(KeyCode.Keypad2)) CoreMngt.CoreInstance.InteractionCount();
+        if (Input.GetKeyDown(KeyCode.Keypad4)) CoreMngt.CoreInstance.SoulClassified();
+#endif
     }
 
     public void StartNewGame()
@@ -78,11 +75,12 @@ public class GameMngt : MonoBehaviour
         CoreMngt.CoreInstance.ResetGame();
         PendingEnding = null;
         currentState = GameState.Working;
+        IsPaused = false;
         SceneManager.LoadScene(newGameSceneName);
     }
     public void RegisterRoom(IRoomController room)
     {
-        rooms.Add(room);
+        if (!rooms.Contains(room)) rooms.Add(room);
     }
 
     public void UnregisterRoom(IRoomController room)
@@ -146,10 +144,7 @@ public class GameMngt : MonoBehaviour
         ChangeState(GameState.Ending);
         SceneManager.LoadScene(menuSceneName);
     }
-    void FinalEncounter()
-    {
-        Debug.Log("Final Encounter");
-    }
+   
 
 
     #region [-----------Time Control & Paused ----------] 
@@ -172,7 +167,18 @@ public class GameMngt : MonoBehaviour
     public void SetDayTimerPaused(bool paused)
     {
         if (timeControl != null) timeControl.SetPaused(paused);
-        Debug.Log($"SetDayTimerPaused: {paused}");
     }
+    #endregion
+
+    #region[-----------Final Encounter----------] 
+
+    [SerializeField] private string finalSceneName = "FinalEncounter";
+    void FinalEncounter()
+    {
+        if (currentState != GameState.Working) return;
+        ChangeState(GameState.FinalEncounter);
+        SceneManager.LoadScene(finalSceneName);
+    }
+
     #endregion
 }
