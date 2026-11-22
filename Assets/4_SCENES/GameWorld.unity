@@ -887,6 +887,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameMngt
   menuSceneName: Menu
   newGameSceneName: Pledge
+  finalSceneName: FinalEncounter
 --- !u!1 &80597959
 GameObject:
   m_ObjectHideFlags: 0
@@ -2487,7 +2488,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 453281297072708834, guid: 55e8be1043acc234784ef440adff35ae, type: 3}
   m_PrefabInstance: {fileID: 521036745}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1705459774}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
@@ -3538,7 +3539,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3361353885813653444, guid: 55e8be1043acc234784ef440adff35ae, type: 3}
       propertyPath: m_Name
-      value: Slider 2 (Segments)
+      value: TimeHUD
       objectReference: {fileID: 0}
     - target: {fileID: 3361353885813653444, guid: 55e8be1043acc234784ef440adff35ae, type: 3}
       propertyPath: m_IsActive
@@ -3582,7 +3583,13 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3278065715713815553, guid: 55e8be1043acc234784ef440adff35ae, type: 3}
       insertIndex: 0
       addedObject: {fileID: 1958606004}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3361353885813653444, guid: 55e8be1043acc234784ef440adff35ae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1705459776}
+    - targetCorrespondingSourceObject: {fileID: 3361353885813653444, guid: 55e8be1043acc234784ef440adff35ae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1705459775}
   m_SourcePrefab: {fileID: 100100000, guid: 55e8be1043acc234784ef440adff35ae, type: 3}
 --- !u!1 &522051434
 GameObject:
@@ -9811,7 +9818,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5ee7f124919114459d062a8c15f9f04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeController
-  dayDuration: 60
+  dayDuration: 300
 --- !u!1 &1393207367
 GameObject:
   m_ObjectHideFlags: 0
@@ -12133,6 +12140,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1679184329}
   m_CullTransparentMesh: 1
+--- !u!1 &1705459774 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3361353885813653444, guid: 55e8be1043acc234784ef440adff35ae, type: 3}
+  m_PrefabInstance: {fileID: 521036745}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1705459775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1705459774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5a63f95b0eab7f44aeec8c70ecfc420, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  timeControl: {fileID: 1363075608}
+  slider: {fileID: 271942327}
+  group: {fileID: 1705459776}
+--- !u!225 &1705459776
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1705459774}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1713502230 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9211261690827104867, guid: 351b287fbc2d2824eab7b1191b2a4b24, type: 3}
@@ -14043,10 +14082,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1958606004}
   - component: {fileID: 1958606007}
-  - component: {fileID: 1958606005}
   - component: {fileID: 1958606008}
   m_Layer: 0
-  m_Name: TimerUI
+  m_Name: BG
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14071,20 +14109,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1120, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1958606005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1958606003}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5a63f95b0eab7f44aeec8c70ecfc420, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  timeControl: {fileID: 1363075608}
-  slider: {fileID: 271942327}
 --- !u!222 &1958606007
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -15916,6 +15940,10 @@ PrefabInstance:
       propertyPath: karmaCount
       value: 
       objectReference: {fileID: 948321493}
+    - target: {fileID: 3860393246409114252, guid: 9190f78bad44dad48a7c173a48531f63, type: 3}
+      propertyPath: fader
+      value: 
+      objectReference: {fileID: 522051436}
     - target: {fileID: 5964172682564177057, guid: 9190f78bad44dad48a7c173a48531f63, type: 3}
       propertyPath: currentLoadText
       value: 
@@ -15924,6 +15952,10 @@ PrefabInstance:
       propertyPath: currentLoadSlider
       value: 
       objectReference: {fileID: 825983286}
+    - target: {fileID: 6100823788154924183, guid: 9190f78bad44dad48a7c173a48531f63, type: 3}
+      propertyPath: m_Name
+      value: ChairHasScript
+      objectReference: {fileID: 0}
     - target: {fileID: 8005215643991462904, guid: 9190f78bad44dad48a7c173a48531f63, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

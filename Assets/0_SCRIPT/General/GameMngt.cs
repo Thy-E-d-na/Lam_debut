@@ -117,19 +117,22 @@ public class GameMngt : MonoBehaviour
         if (currentState != GameState.Shop) return;
         ChangeState(GameState.Bedroom);
     }
-    public void Sleep()
+    public bool Sleep()
     {
-        if (currentState != GameState.Bedroom) return;
+        if (currentState != GameState.Bedroom) return false;
 
         CoreMngt.CoreInstance.NextDay();
         CoreMngt.CoreInstance.ResetDailyVariable();
-        if (CoreMngt.CoreInstance.IsGameOver) return;
+        if (CoreMngt.CoreInstance.IsGameOver) return false;
 
-        foreach (var room in rooms)
-        {
-            room.ResetRoom();
-        }
+        foreach (var room in rooms) room.ResetRoom();
         if (timeControl != null) timeControl.ResetTimer();
+        return true;
+    }
+
+    public void BeginDay()
+    {
+        if (currentState != GameState.Bedroom) return;
         ChangeState(GameState.Working);
     }
 
