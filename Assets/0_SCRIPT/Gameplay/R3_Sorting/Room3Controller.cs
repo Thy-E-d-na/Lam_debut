@@ -25,7 +25,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
 
     public List<CameraMngt> cams = new List<CameraMngt>();
     CameraMngt[] allCams;
-
+    public bool HasSouls => bag != null && bag.Count > 0;
     public SortingPhase currentPhase { get; private set; } = SortingPhase.Free;
 
     GameObject player;

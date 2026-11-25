@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 
 public enum SoulType
@@ -23,7 +22,6 @@ public class Item
 {
     public int id;
     public string name;
-    //public GameObject itemModel; => save as Json file then no need to save model in the scriptable object
     public Item(int i)
     {
         this.id = i;
@@ -57,12 +55,13 @@ public class CoreMngt : MonoBehaviour
     [SerializeField] private int minRod = 0;
     [SerializeField] private int baseQuota = 3;
     [SerializeField] private int quotaStep = 1;
+    [SerializeField] private int fishingRodPriceStep = 1;
     [SerializeField] private int failLimit = 3;
     [SerializeField] private int interactionCount = 0;
     [SerializeField] private int interactionLimit = 3;
 
     private int passCount, failCount;
-    private int fuelCount, speedItemCount, daysWithoutFuel;
+    private int  speedItemCount, daysWithoutFuel;
     private bool usedFuelToday, usedSpeedItemToday;
 
     #endregion
@@ -73,7 +72,7 @@ public class CoreMngt : MonoBehaviour
     private int soulsClassified = 0; //R3
     private int dailyCoin = 0;
     private int deadlockCount = 0; //R3
-
+    private int dailyPenalty;
     public int DailyQuota => baseQuota + quotaStep * (cureentDay - 1);
     #endregion
 
@@ -82,8 +81,12 @@ public class CoreMngt : MonoBehaviour
     public int PassCount => passCount;
     public int FailCount => failCount;
     public int DailyCoin => dailyCoin;
-    #endregion
+    public int fuelCount;
+    public int Coins => coins;
 
+    #endregion
+    
+    
 
     #region ===================== EVENTS =====================
 
@@ -91,6 +94,8 @@ public class CoreMngt : MonoBehaviour
     public event Action OnFinalEvent; // interactionCount == 3
     public event Action NotEnoughCoins;
     public event Action<EndingType> OnGameOver;
+    public event Action OnInventoryChanged;
+
     // all fishing rod destroyed & not enough money to buy new one b4 new day
     // deadlockCount >= 3 
     // being catched by the staff at final encounter
@@ -103,26 +108,16 @@ public class CoreMngt : MonoBehaviour
 
     [SerializeField] private List<Item> myItems = new List<Item>();
     #endregion
-
    
-
-
-    /// <summary>
-    /// Check fishing rod after closed Shop UI, if fishing rod = 0, trigger GameOver1 event
-    /// </summary>
-    /// 
     public bool HasRod => fishingRod > 0;
     public void BrokenRod()
     {
         if (fishingRod <= 0) return;
         else fishingRod--;
+        OnInventoryChanged?.Invoke();
     }
     public void CollectSoul() => soulCollected++;
 
-
-    /// <summary>
-    /// Check if over intereaction limit, trigger Ending B event
-    /// </summary>
     public void InteractionCount()
     {
         if (isGameOver) return;
@@ -146,26 +141,12 @@ public class CoreMngt : MonoBehaviour
     }
     public int GetDailyWage()
     {
-        dailyCoin = soulPrice * soulsClassified;
-        return coins += dailyCoin;
-    }
-
-    public int Buying(int idItem, int pricetag)
-    {
-
-        if (coins < pricetag)
-        {
-            NotEnoughCoins?.Invoke();
-        }
-        else
-        {
-            myItems.Add(new Item(idItem));
-            coins -= pricetag;
-        }
+        dailyCoin = soulPrice * (soulsClassified - deadlockCount);
+        coins = Mathf.Max(0, coins + dailyCoin);
         return coins;
     }
-    public int SoulClassified() => soulsClassified++;
 
+    public int SoulClassified() => soulsClassified++;
     public void ResetDailyVariable()
     {
         if (isGameOver) return;
@@ -270,9 +251,43 @@ public class CoreMngt : MonoBehaviour
     }
     #endregion
 
+    #region[===================== INVENTORY & SHOP =====================]
+
+    [SerializeField] private ItemData testItem;
+    [ContextMenu("Test Buy")]
+    private void TestBuy()
+    {
+        TryBuy(testItem);
+    }
+
+    public int GetPrice(ItemData item)
+    {
+        if (item.type == ItemType.FishingRod) return fishingRodPrice;
+        else return item.price;
+    
+    }
+    public bool CanAfford(ItemData item)
+    {
+        return coins >= GetPrice(item);
+    }
+    public bool TryBuy(ItemData item)
+    {
+        if(item == null) return false;
+        var price = GetPrice(item);
+        if(coins < price) return false;
+        else coins -= price;
+        switch(item.type)
+        {
+            case ItemType.FishingRod: fishingRod++; fishingRodPrice += fishingRodPriceStep; break;
+            case ItemType.Fuel: fuelCount++; break;
+        }
+        OnInventoryChanged?.Invoke();
+        return true;
+    }
+
+    #endregion
 }
 
-#region
-
+#region 
 
 #endregion

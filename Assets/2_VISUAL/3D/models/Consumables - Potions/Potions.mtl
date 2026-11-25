@@ -1,0 +1,43 @@
+# Blender 5.0.1 MTL File: 'None'
+# www.blender.org
+
+newmtl Consumable_PotionLiquid_Grey_Mat
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.5 0.5 0.5
+Ke 1.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Bump -bm 1.000000 Plastic_Norm.png
+
+newmtl Consumable_Potion_Pirate1_Mat
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.5 0.5 0.5
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 2
+map_Kd Quest_Goblin2_Potion_Fire_Tex.png
+
+newmtl Potion_Fire_Mat
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.5 0.5 0.5
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Quest_Goblin2_Potion_Fire_Tex.png
+
+newmtl Potion_Glass_Mat
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Plastic_Tex.png
+map_Ks Plastic_Spec.png
+map_Bump -bm 1.000000 Plastic_Norm.png

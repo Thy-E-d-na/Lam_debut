@@ -67,15 +67,18 @@ public class GameMngt : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Keypad1)) EndDay();
         if (Input.GetKeyDown(KeyCode.Keypad2)) CoreMngt.CoreInstance.InteractionCount();
         if (Input.GetKeyDown(KeyCode.Keypad4)) CoreMngt.CoreInstance.SoulClassified();
+
 #endif
     }
 
     public void StartNewGame()
     {
+        
         CoreMngt.CoreInstance.ResetGame();
         PendingEnding = null;
         currentState = GameState.Working;
         IsPaused = false;
+        IsInteractMenuOpen = false;
         SceneManager.LoadScene(newGameSceneName);
     }
     public void RegisterRoom(IRoomController room)
@@ -147,10 +150,26 @@ public class GameMngt : MonoBehaviour
         ChangeState(GameState.Ending);
         SceneManager.LoadScene(menuSceneName);
     }
-   
+
+    #region[-----------Interact Menu----------] 
+
+    public bool IsInteractMenuOpen { get; private set; }
+    public event Action<bool> OnInteractMenuChanged;
+    public void SetInteractMenuOpen(bool open)
+    {
+        if (!open) return;
+        else
+        {
+            IsInteractMenuOpen = open;
+            OnInteractMenuChanged?.Invoke(open);
+        }
+    }
+
+    #endregion
 
 
     #region [-----------Time Control & Paused ----------] 
+
     private TimeController timeControl;
     public bool IsPaused { get; private set; }
     public event Action<bool> OnPauseChanged;

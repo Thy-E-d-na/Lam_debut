@@ -7,6 +7,7 @@ public class Bed : MonoBehaviour, I_Interactable
     [SerializeField] private float fadeTime = 1.2f;
     [SerializeField] private float holdTime = 2f;
     private bool isSleeping;
+    public bool CanInteract => GameMngt.gmInstance.currentState == GameState.Bedroom && !isSleeping;
     public void Interact()
     {
         if(isSleeping || GameMngt.gmInstance.currentState != GameState.Bedroom) return;

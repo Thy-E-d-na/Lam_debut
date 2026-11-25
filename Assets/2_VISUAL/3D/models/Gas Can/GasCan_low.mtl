@@ -1,0 +1,16 @@
+# Blender MTL File: 'None'
+# Material Count: 1
+
+newmtl Gascan2_Inst
+Ns 250.000000
+Ka 0.100000 0.100000 0.100000
+Kd 0.300000 0.300000 0.300000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Bump Gascan_2_N.png
+map_Kd Gascan_2_Tex.png
+map_Ns Gascan_2_ARM_g.png
+refl Gascan_2_ARM_b.png

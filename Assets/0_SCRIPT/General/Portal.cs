@@ -8,6 +8,7 @@ public class Portal : InteractableObject, I_Interactable
     [SerializeField] private Transform testDestination;
     [SerializeField] private string blockedDescription;
     private bool IsBlocked => bag != null && bag.Count > 0;
+    public bool CanInteract => !IsBlocked;
     private void Start()
     {
         player = GameObject.Find("Player");

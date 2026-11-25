@@ -4,6 +4,8 @@ public class FlowTeleporter : MonoBehaviour
 {
     [SerializeField] private Transform shopSpawn;
     [SerializeField] private Transform bedroomSpawn;
+    [SerializeField] private float dayFlowFadeTime = 1f;
+    [SerializeField] private float dayFlowHoldTime = 1.5f;
     private PlayerTeleporter tele;
     private void Start()
     {
@@ -14,11 +16,11 @@ public class FlowTeleporter : MonoBehaviour
     {
         if(state == GameState.Shop)
         {
-            tele.TeleportTo(shopSpawn);
+            tele.TeleportTo(shopSpawn, dayFlowFadeTime, dayFlowHoldTime);
         }
         if(state == GameState.Bedroom)
         {
-            tele.TeleportTo(bedroomSpawn);
+            tele.TeleportTo(bedroomSpawn, dayFlowFadeTime, dayFlowHoldTime);
         }
     }
     private void OnDestroy()

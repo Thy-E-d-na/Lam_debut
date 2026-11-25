@@ -63,7 +63,9 @@ public class Gate : MonoBehaviour
         sortedSouls.Clear();
         currentLoadSlider.value = currentLoad = 0;
         currentLoadText.text = currentLoad.ToString();
+
         Debug.Log($"{gateType} cleared {sentSoul.Count} souls, overflow={overflow}");
+
         OnCleared?.Invoke(gateType,sentSoul,overflow);
         isClearing = false;
 

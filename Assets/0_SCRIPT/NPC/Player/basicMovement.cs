@@ -42,6 +42,7 @@ public class basicMovement : MonoBehaviour
     }
     private void Update() 
     {
+        if(GameMngt.gmInstance.IsInteractMenuOpen) return;
         Move();
         if(DialogueMngt.DiaInstance.isInDialogue)
         {

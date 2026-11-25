@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class InteractableSoul : MonoBehaviour, I_Interactable
 {
+    public bool CanInteract => dialogueData != null;
     public void Interact()
     {
         Talk();

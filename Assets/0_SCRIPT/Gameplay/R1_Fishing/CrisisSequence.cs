@@ -70,7 +70,8 @@ public class CrisisSequence : MonoBehaviour
     [SerializeField] private ParticleSystemSCript passVfx;
     [SerializeField] private ParticleSystemSCript failedVfx;
     [SerializeField] private ParticleSystemSCript catchVfx;
-    [SerializeField] private GameObject soulObtainPnl;
+    [SerializeField] protected GameObject soulObtainPnl;
+    public bool ObtainPnl => soulObtainPnl.activeInHierarchy;
     private RhythmController rhythmController;
     private BaitCaster baitCaster;
     private Room1Controller room1;
