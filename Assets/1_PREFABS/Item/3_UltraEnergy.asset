@@ -9,14 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e76f0160a92d2049b5f8bd5974e7163, type: 3}
-  m_Name: UltraEnergy
-  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  m_Script: {fileID: 11500000, guid: 99c031fa2ca89094ea5cb7894d5bc77b, type: 3}
+  m_Name: 3_UltraEnergy
+  m_EditorClassIdentifier: Assembly-CSharp::SpeedItemData
   id: 3
   itemName: Ultra Energy Drink
   description: Thy body is imbued with hasty speed, yet only for a brief span.
-  icon: {fileID: 0}
+  icon: {fileID: -446866634, guid: 4133f989823665d468584f92682890c3, type: 3}
   stackable: 1
   maxStack: 0
   price: 25
   type: 1
+  speedBonus: 2.5
+  effectDuration: 30

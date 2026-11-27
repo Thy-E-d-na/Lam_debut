@@ -37,20 +37,23 @@ public class CoreMngt : MonoBehaviour
             CoreInstance = this;
             transform.SetParent(null);
             DontDestroyOnLoad(gameObject);
+            ResetInventory();
         }
         else
         {
             Destroy(gameObject);
         }
     }
+
+
     #region ===================== PROGRESS  =====================
     [Header("Progress variables")]
     [SerializeField] private int coins;
     [SerializeField] private int cureentDay = 1;
-    [SerializeField] private int fishingRod = 2;
+    [SerializeField] private int startRods = 2;
     [SerializeField] private int fishingRodPrice = 11; // rise price after each purchase
 
-    
+
     [SerializeField] private int limitDay = 7;
     [SerializeField] private int minRod = 0;
     [SerializeField] private int baseQuota = 3;
@@ -61,8 +64,8 @@ public class CoreMngt : MonoBehaviour
     [SerializeField] private int interactionLimit = 3;
 
     private int passCount, failCount;
-    private int  speedItemCount, daysWithoutFuel;
-    private bool usedFuelToday, usedSpeedItemToday;
+    private int speedItemCount, daysWithoutFuel;
+    private bool usedFuelToday;
 
     #endregion
 
@@ -81,24 +84,20 @@ public class CoreMngt : MonoBehaviour
     public int PassCount => passCount;
     public int FailCount => failCount;
     public int DailyCoin => dailyCoin;
-    public int fuelCount;
+    public bool HasRod => TotalRods > 0;
     public int Coins => coins;
-
+    public int SoulClassified() => soulsClassified++;
+    
+    public int TotalRods => CountItem(rodItem) + (rodInHand ? 1 : 0);
     #endregion
-    
-    
-
+  
     #region ===================== EVENTS =====================
 
-
-    public event Action OnFinalEvent; // interactionCount == 3
+    public event Action OnFinalEvent; 
     public event Action NotEnoughCoins;
     public event Action<EndingType> OnGameOver;
     public event Action OnInventoryChanged;
 
-    // all fishing rod destroyed & not enough money to buy new one b4 new day
-    // deadlockCount >= 3 
-    // being catched by the staff at final encounter
     #endregion
 
     #region ===================== GENERAL =====================
@@ -108,12 +107,16 @@ public class CoreMngt : MonoBehaviour
 
     [SerializeField] private List<Item> myItems = new List<Item>();
     #endregion
-   
-    public bool HasRod => fishingRod > 0;
+
+    
     public void BrokenRod()
     {
-        if (fishingRod <= 0) return;
-        else fishingRod--;
+        if (!rodInHand) return;
+        else
+        {
+            rodInHand = false;
+            
+        }
         OnInventoryChanged?.Invoke();
     }
     public void CollectSoul() => soulCollected++;
@@ -128,16 +131,13 @@ public class CoreMngt : MonoBehaviour
         }
     }
 
-    // ===================== DAILY CHECK =====================
-
-    //daily sum: calculate coins > shop > finish day > reset daily variable
+    #region ===================== DAILY CHECK =====================
 
     public void EvaluateQuota()
     {
-        if(isGameOver) return;
+        if (isGameOver) return;
         if (soulsClassified >= DailyQuota) passCount++;
         else failCount++;
-        Debug.Log($"Day {cureentDay}: {soulsClassified}/{DailyQuota} | pass {passCount} fail {failCount}");
     }
     public int GetDailyWage()
     {
@@ -146,44 +146,56 @@ public class CoreMngt : MonoBehaviour
         return coins;
     }
 
-    public int SoulClassified() => soulsClassified++;
     public void ResetDailyVariable()
     {
         if (isGameOver) return;
+        ReturnRodToBag();
         soulCollected = 0;
         soulsClassified = 0;
         dailyCoin = 0;
         deadlockCount = 0;
-        if (fishingRod <= minRod && coins <= fishingRodPrice)
+        if (TotalRods <= minRod && coins <= fishingRodPrice)
         {
             EndGame();
             OnGameOver?.Invoke(EndingType.NoFishingRod);
         }
     }
-    public void ResetGame()
+    #endregion
+
+
+    #region ===================== GENERAL =====================
+
+  
+    public void NextDay()
     {
-        isGameOver = false;
-        coins = 0;
-        cureentDay = 1;
-        fishingRod = 2;
-        fishingRodPrice = 11;
-        minRod = 0;
-        interactionCount = 0;
-        soulCollected = 0;
-        soulsClassified = 0;
-        dailyCoin = 0;
-        deadlockCount = 0;
-        fuelCount = 0;
-        speedItemCount = 0;
-        daysWithoutFuel= 0;
-        usedFuelToday = false;
-        usedSpeedItemToday = false;
-        passCount = 0; 
-        failCount = 0;
+        if (isGameOver) return;
+        cureentDay++;
+        AdvanceFuelDay();
     }
-    // ===================== GENERAL =====================
+    
+    public void CheckQuotaEnding()
+    {
+        if (isGameOver) return;
+        if (failCount >= failLimit)
+        {
+            EndGame();
+            OnGameOver?.Invoke(EndingType.MissedQuota);
+            return;
+        }
+        if (cureentDay >= limitDay)
+        {
+            EndGame();
+            OnGameOver?.Invoke(EndingType.BadEnding);
+        }
+    }
 
-
+    public void EndGame() => isGameOver = true;
+    public void CaughtByStaff()
+    {
+        if (isGameOver) return;
+        EndGame();
+        OnGameOver?.Invoke(EndingType.CaughtByStaff);
+    }
     public void Deadlock()
     {
         deadlockCount++;
@@ -199,72 +211,135 @@ public class CoreMngt : MonoBehaviour
         EndGame();
         OnGameOver?.Invoke(EndingType.TrueEnding);
     }
-    public void CaughtByStaff()
+
+    public void ResetGame()
     {
-        if (isGameOver) return;
-        EndGame();
-        OnGameOver?.Invoke(EndingType.CaughtByStaff);
+        isGameOver = false;
+        coins = 0;
+        cureentDay = 1;
+        ResetInventory();
+        fishingRodPrice = 11;
+        minRod = 0;
+        interactionCount = 0;
+        soulCollected = 0;
+        soulsClassified = 0;
+        dailyCoin = 0;
+        deadlockCount = 0;
+        speedItemCount = 0;
+        daysWithoutFuel = 0;
+        usedFuelToday = false;
+        passCount = 0;
+        failCount = 0;
+
     }
-    public void NextDay()
-    {
-        if (isGameOver) return;
-        cureentDay++;
-    }
-    public void EndGame() => isGameOver = true;
-    public void CheckQuotaEnding()
-    {
-        if (isGameOver) return;
-        if (failCount >= failLimit)
-        {
-            EndGame();
-            OnGameOver?.Invoke(EndingType.MissedQuota);
-            return;
-        }
-        if(cureentDay >= limitDay)
-        {
-            EndGame();
-            OnGameOver?.Invoke(EndingType.BadEnding);
-        }
-    }
-    #region PackData
+
+    #endregion
+
+
+    #region [===================== PackData =====================]
 
     public void ExportState(SaveData data)
     {
-       data._coins = coins;
-       data._curentDay = cureentDay;
-       data._fishingRod = fishingRod;
-       data._fishingRodPrice = fishingRodPrice;
-       data._interactionCount = interactionCount;
+        data._coins = coins;
+        data._curentDay = cureentDay;
+        // TODO Save: item list
+        data._fishingRodPrice = fishingRodPrice;
+        data._interactionCount = interactionCount;
     }
 
     public void ImportState(SaveData source)
     {
-        if(source == null) return;
-       coins = source._coins;
-       cureentDay = source._curentDay;
-       fishingRod = source._fishingRod;
-       fishingRodPrice = source._fishingRodPrice;
-       interactionCount = source._interactionCount;
+        if (source == null) return;
+        coins = source._coins;
+        cureentDay = source._curentDay;
+        // TODO Save: item list
+        fishingRodPrice = source._fishingRodPrice;
+        interactionCount = source._interactionCount;
 
 
-       ResetDailyVariable();
+        ResetDailyVariable();
     }
     #endregion
 
+
+
     #region[===================== INVENTORY & SHOP =====================]
 
-    [SerializeField] private ItemData testItem;
-    [ContextMenu("Test Buy")]
-    private void TestBuy()
+    [ContextMenu("Log Inventory")]
+    private void LogInventory()
     {
-        TryBuy(testItem);
+        Debug.Log($"fuelUsed {usedFuelToday} | daysNoFuel {daysWithoutFuel} | fuelMult {FuelMultiplier:F2}");
+    }
+    public event Action<ItemData> OnItemUsed;
+    private ItemData[] inventory;
+    public int InventorySize => inventory.Length;
+    public bool HasSpace => TotalItems < inventoryCapacity;
+    public ItemData GetSlot(int index) => inventory[index];
+
+    [SerializeField] private int inventoryCapacity = 6;
+    [SerializeField] private ItemData rodItem;
+    private bool rodInHand;
+    public bool RodInHand => rodInHand;
+    public int TotalItems
+    {
+        get
+        {
+            int total = 0;
+            for (int i = 0; i < inventory.Length; i++)
+            {
+                if (inventory[i] != null) total++;
+            }
+            return total;
+        }
     }
 
+    public bool UseSlot(int index)
+    {
+        if (index < 0 || index >= inventory.Length) return false;
+        ItemData item = inventory[index];
+        if (item == null) return false;
+
+        switch (item.type)
+        {
+            case ItemType.Fuel: usedFuelToday = true; break;
+            case ItemType.SpeedItem: break;
+            case ItemType.FishingRod: 
+                if(rodInHand) return false; 
+                else rodInHand = true; 
+                break;
+            default: return false; 
+        }
+        inventory[index] = null;        // take the item out of its slot
+        OnInventoryChanged?.Invoke();   // hotbar redraws
+        OnItemUsed?.Invoke(item);
+        return true;
+
+    }
+
+    public bool EquipRodFromBag()
+    {
+        if (rodInHand) return true;
+        if (!RemoveItem(rodItem)) return false;
+        else
+        {
+            rodInHand = true;
+            return true;
+        }
+    }
+    private void ReturnRodToBag()
+    {
+        if(!rodInHand || !HasSpace) return;
+        if (rodInHand && HasSpace)
+        {
+            rodInHand = false;
+            AddItem(rodItem);
+        }
+    }
     public int GetPrice(ItemData item)
     {
         if (item.type == ItemType.FishingRod) return fishingRodPrice;
         else return item.price;
-    
+
     }
     public bool CanAfford(ItemData item)
     {
@@ -272,19 +347,89 @@ public class CoreMngt : MonoBehaviour
     }
     public bool TryBuy(ItemData item)
     {
-        if(item == null) return false;
+
+        if (item == null || item.type == ItemType.Decor || !HasSpace || !CanAfford(item)) return false;
         var price = GetPrice(item);
-        if(coins < price) return false;
+        if (coins < price) return false;
         else coins -= price;
-        switch(item.type)
+        AddItem(item);
+        if (item.type == ItemType.FishingRod) fishingRodPrice += fishingRodPriceStep;
+
+        return true;
+    }
+    public int CountItem(ItemData item)
+    {
+        int count = 0;
+        for (int i = 0; i < inventory.Length; i++)
         {
-            case ItemType.FishingRod: fishingRod++; fishingRodPrice += fishingRodPriceStep; break;
-            case ItemType.Fuel: fuelCount++; break;
+            if (inventory[i] == item) count++;
+        }
+        return count;
+    }
+    public void AddItem(ItemData item, int amount = 1)
+    {
+        int added = 0;
+
+        for (int i = 0; i < inventory.Length && added < amount; i++)
+        {
+            if (inventory[i] == null)
+            {
+                inventory[i] = item;
+                added++;
+            }
+        }
+        if (added > 0) OnInventoryChanged?.Invoke();
+    }
+    public bool RemoveItem(ItemData item, int amount = 1)
+    {
+        if (CountItem(item) < amount) return false;
+        int removed = 0;
+        for (int i = 0; i < inventory.Length && removed < amount; i++)
+        {
+            if (inventory[i] == item)
+            {
+                inventory[i] = null;
+                removed++;
+            }
         }
         OnInventoryChanged?.Invoke();
         return true;
     }
 
+    private void ResetInventory()
+    {
+        inventory = new ItemData[inventoryCapacity];
+        AddItem(rodItem, startRods);
+        rodInHand = false;
+    }
+    #endregion
+
+
+    #region [===================== Item boost =====================]
+    [SerializeField] private float fuelBoostMin = 0.05f;
+    [SerializeField] private float fuelBoostMax = 0.1f;
+    [SerializeField] private float fuelDebuffDay1 = 0.4f;
+    [SerializeField] private float fuelDebuffDay2 = 0.8f;
+    private float fuelBoostToday;
+    public float FuelMultiplier
+    {
+        get
+        {
+            if(usedFuelToday) return 1f + fuelBoostToday;
+            else if (daysWithoutFuel == 1) return 1f - fuelDebuffDay1;
+            else if (daysWithoutFuel == 2) return 1f - fuelDebuffDay2;
+            else return 1f;
+        }
+    }
+    private void AdvanceFuelDay()
+    {
+        if(usedFuelToday)
+        {
+            daysWithoutFuel = 0;
+        }
+        else daysWithoutFuel++;
+        usedFuelToday = false;
+    }
     #endregion
 }
 

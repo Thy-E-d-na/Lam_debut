@@ -29,5 +29,5 @@ public class ItemData : ScriptableObject
     public int price;
 
     public ItemType type;
-   
+
 }

@@ -32,7 +32,7 @@ public class GameMngt : MonoBehaviour
     }
 
     private List<IRoomController> rooms = new List<IRoomController>();
-    public GameState currentState {  get; private set; } = GameState.Working;
+    public GameState currentState { get; private set; } = GameState.Working;
     public EndingType? PendingEnding { get; private set; }
     public void ClearPendingEnding() => PendingEnding = null;
 
@@ -40,8 +40,8 @@ public class GameMngt : MonoBehaviour
     [SerializeField] private string newGameSceneName = "Pledge";
     public void ChangeState(GameState next)
     {
-        if(currentState == GameState.Ending || currentState == next) return;
-        Debug.Log($"State: {currentState} -> {next}");
+        if (currentState == GameState.Ending || currentState == next) return;
+        
         currentState = next;
         OnGameStateChanged?.Invoke(currentState);
     }
@@ -66,14 +66,14 @@ public class GameMngt : MonoBehaviour
 #if UNITY_EDITOR
         if (Input.GetKeyDown(KeyCode.Keypad1)) EndDay();
         if (Input.GetKeyDown(KeyCode.Keypad2)) CoreMngt.CoreInstance.InteractionCount();
-        if (Input.GetKeyDown(KeyCode.Keypad4)) CoreMngt.CoreInstance.SoulClassified();
+        if (Input.GetKeyDown(KeyCode.Keypad3)) CoreMngt.CoreInstance.SoulClassified();
 
 #endif
     }
 
     public void StartNewGame()
     {
-        
+
         CoreMngt.CoreInstance.ResetGame();
         PendingEnding = null;
         currentState = GameState.Working;
@@ -157,12 +157,11 @@ public class GameMngt : MonoBehaviour
     public event Action<bool> OnInteractMenuChanged;
     public void SetInteractMenuOpen(bool open)
     {
-        if (!open) return;
-        else
-        {
-            IsInteractMenuOpen = open;
-            OnInteractMenuChanged?.Invoke(open);
-        }
+        if (open == IsInteractMenuOpen) return;
+
+        IsInteractMenuOpen = open;
+        OnInteractMenuChanged?.Invoke(open);
+
     }
 
     #endregion
@@ -184,7 +183,7 @@ public class GameMngt : MonoBehaviour
     }
     public void UnregisterTimeControl(TimeController t)
     {
-        if(timeControl == t) timeControl = null;
+        if (timeControl == t) timeControl = null;
     }
     public void SetDayTimerPaused(bool paused)
     {

@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8e76f0160a92d2049b5f8bd5974e7163, type: 3}
-  m_Name: Item_FishingRod
+  m_Name: 0_FishingRod
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  id: 1
+  id: 0
   itemName: Fishing Rod
   description: "This fishing rod is thy very livelihood. \nAh classic: to pay for
     thy own gear to serve thy agent."
-  icon: {fileID: 0}
+  icon: {fileID: -1866183040, guid: 8ba827818e3dce042a3f2f16b14e3849, type: 3}
   stackable: 1
   maxStack: 0
   price: 0

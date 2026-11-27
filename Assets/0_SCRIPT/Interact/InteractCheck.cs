@@ -43,6 +43,7 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
 
         if (room1 != null)
         {
+            promptUI.X_quitFishing.SetActive(fishing);
             if (!fishing)
             {
                 var soul = InteractCheckSoul();
@@ -59,20 +60,16 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
                     if (Input.GetKeyDown(KeyCode.E))
                     {
                         room1.StartFishing();
-                        promptUI.X_quitFishing.SetActive(true);
                     }
                 }
                
             }
             if (fishing && Input.GetKeyDown(KeyCode.X))
             {
-
-                promptUI.X_quitFishing.SetActive(false);
                 room1.StopFishing();
             }
         }
 
-        // ----- Interactable objects: scale + I_Interactable (both scenes) -----
         if (!sorting)
         {
             InteractableObject interactable = InteractCheckObj();            
@@ -82,20 +79,15 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
                 if (target != null && target.CanInteract) showPrompt = true;
                 if (Input.GetKeyDown(KeyCode.E) && target != null && target.CanInteract)
                     target.Interact();
-
             }
-
 
         }
 
 
         if (sorting && Input.GetKeyDown(KeyCode.X)) room3.StopSorting();
-
         ShowWorldPrompt(showPrompt ? transform : null);
         DescribeToggle(!string.IsNullOrEmpty(interaction_text.text));
         
-
-
     }
     public InteractableObject RiverCheck()
     {
@@ -122,7 +114,7 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
         foreach (Collider col in arr)
         {
             targetDir = col.transform.position - transform.position;
-            if (Vector3.Angle(transform.forward, targetDir) <= 45f && col.TryGetComponent(out InteractableObject interact))
+            if (Vector3.Angle(transform.forward, targetDir) <= 60f && col.TryGetComponent(out InteractableObject interact))
             {
                 interaction_text.text = interact.GetDescription();
                 return interact;

@@ -11,12 +11,12 @@ public class Bed : MonoBehaviour, I_Interactable
     public void Interact()
     {
         if(isSleeping || GameMngt.gmInstance.currentState != GameState.Bedroom) return;
-        else StartCoroutine(SleepRoutine());
-        GameMngt.gmInstance.Sleep();
+        isSleeping = true;
+        StartCoroutine(SleepRoutine());
     }
     private IEnumerator SleepRoutine()
     {
-        isSleeping = true;
+        
         yield return fader.Fade(1f, fadeTime);
         yield return new WaitForSeconds(holdTime);
 

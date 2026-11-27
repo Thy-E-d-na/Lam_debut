@@ -15,7 +15,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
     #region ||-------INTERFACE------||
     public void ResetRoom()
     {
-        Debug.Log("Room 3 has been reset.");
+        bag.ClearBag();
     }
     public void Freeze()
     {

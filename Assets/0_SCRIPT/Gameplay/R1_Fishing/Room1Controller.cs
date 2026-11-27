@@ -28,12 +28,14 @@ public class Room1Controller : MonoBehaviour, IRoomController
     [SerializeField] private GameObject aimingCam;
 
     #region ||-------EVENTS------||
+
     public event Action OnCastStart;
     public event Action OnSessionEnd;
     private void HandleCrisisStart() => SetPhase(FishingPhase.Crisis); //what happen as crisis flag from CrisisSequence call
     private void HandleCrisisEnd()
     {
-        if (CoreMngt.CoreInstance.HasRod) SetPhase(FishingPhase.Aiming);
+
+        if (CoreMngt.CoreInstance.EquipRodFromBag()) SetPhase(FishingPhase.Aiming);
         else StopFishing();
     }
     private void OnDestroy()
@@ -74,7 +76,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
         }
     }
 
-    #region interface
+    #region ||-------interface------||
     public void ResetRoom()
     {
 
@@ -107,15 +109,17 @@ public class Room1Controller : MonoBehaviour, IRoomController
         crisisCam.gameObject.SetActive(phase == FishingPhase.Crisis); 
     }
   
-    public void StartFishing()
+    public bool StartFishing()
     {
+        if(!CoreMngt.CoreInstance.EquipRodFromBag()) return false;
+
         foreach (var cam in cams)
         {
             if (cam.isCamActive) cam.DisableCam();
         }
         isFishingSessionActive = true;
         SetPhase(FishingPhase.Ready);
-
+        return true;
     }
     public void StopFishing()
     {

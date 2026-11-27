@@ -9,14 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e76f0160a92d2049b5f8bd5974e7163, type: 3}
-  m_Name: EnergyDrink
-  m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  id: 4
+  m_Script: {fileID: 11500000, guid: 99c031fa2ca89094ea5cb7894d5bc77b, type: 3}
+  m_Name: 2_EnergyDrink
+  m_EditorClassIdentifier: Assembly-CSharp::SpeedItemData
+  id: 2
   itemName: Energy Drink
   description: Imbues thy limbs with a gentle haste for a fleeting moment!
-  icon: {fileID: 0}
+  icon: {fileID: -1530570753, guid: 073e7ec7d197ffa458eadb91c28280b5, type: 3}
   stackable: 1
   maxStack: 0
   price: 10
   type: 1
+  speedBonus: 1.8
+  effectDuration: 20

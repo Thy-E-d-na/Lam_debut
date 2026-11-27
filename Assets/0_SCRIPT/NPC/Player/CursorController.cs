@@ -2,10 +2,12 @@ using UnityEngine;
 
 public class CursorController : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private Texture2D cursorTexture;
+    [SerializeField] private Vector2 hotspot;
     void Start()
     {
         GameMngt.gmInstance.OnGameStateChanged += Apply;
+        Cursor.SetCursor(cursorTexture, hotspot, CursorMode.Auto);
         Apply(GameMngt.gmInstance.currentState);
         GameMngt.gmInstance.OnPauseChanged += _  => Apply(GameMngt.gmInstance.currentState);
         GameMngt.gmInstance.OnInteractMenuChanged += HandleInteractMenu;
@@ -14,11 +16,7 @@ public class CursorController : MonoBehaviour
     {
         Apply(GameMngt.gmInstance.currentState);
     }
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+   
     private void Apply(GameState state)
     {
         bool showCursor = state == GameState.DaySummary || GameMngt.gmInstance.IsPaused || GameMngt.gmInstance.IsInteractMenuOpen;

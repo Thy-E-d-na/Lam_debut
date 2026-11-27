@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
 public enum PlayerState
 {
     Normal,
@@ -22,15 +21,19 @@ public class basicMovement : MonoBehaviour
     [SerializeField] private float rotateForce;
     private InputAction moveAction;
     [SerializeField] private InputActionReference jumpAction;
+
+
     Vector3 velocity;
     bool blockMove, blockRotate, blockJump;
+    private SpeedModifier speedMod;
 
     private void Start()
     {
         charCtrl = GetComponent<CharacterController>();
         moveAction = InputSystem.actions["Move"];
         SetState(PlayerState.Normal);
-       
+        speedMod = GetComponent<SpeedModifier>();
+
     }
 
     public void SetState(PlayerState state)
@@ -53,6 +56,7 @@ public class basicMovement : MonoBehaviour
 
     void Move()
     {
+        float mult = speedMod != null ? speedMod.Multiplier : 1f;
         velocity.y += gravity * Time.deltaTime;
         var input = moveAction.ReadValue<Vector2>();
 
@@ -66,7 +70,7 @@ public class basicMovement : MonoBehaviour
         {
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(rot), rotateForce * Time.deltaTime);
         }
-        charCtrl.Move((dir * speed + velocity) * Time.deltaTime);
+        charCtrl.Move((dir * speed * mult + velocity) * Time.deltaTime);
     }
 }
 
