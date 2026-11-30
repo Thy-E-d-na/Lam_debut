@@ -18,7 +18,6 @@ public class SoulCollector : MonoBehaviour
         Vector3 pos = transform.position + transform.forward * spawnDist;
         var soul = Instantiate(collectedSoulPrefab,pos,Quaternion.identity);
         bag.ReturnBag(soul);
-        Debug.Log(bag.souls.Count);
     }
     private void OnDestroy()
     {

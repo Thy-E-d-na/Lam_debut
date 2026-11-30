@@ -14,7 +14,6 @@ public class EndingUI : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         var gm = GameMngt.gmInstance;
-        Debug.Log($"EndingUI | gm null: {gm == null} | pending: {(gm != null ? gm.PendingEnding.ToString() : "-")}");
         if (gm == null || !gm.PendingEnding.HasValue)
         {
             panel.SetActive(false);

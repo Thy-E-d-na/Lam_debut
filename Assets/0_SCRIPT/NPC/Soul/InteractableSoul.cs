@@ -4,30 +4,33 @@ using UnityEngine;
 
 public class InteractableSoul : MonoBehaviour, I_Interactable
 {
-    public bool CanInteract => dialogueData != null;
+    public bool CanInteract => CoreMngt.CoreInstance.Interactions < dialogues.Length;
     public void Interact()
     {
         Talk();
     }
 
-    public DialogueData dialogueData;
+    [SerializeField] private DialogueData[] dialogues;
+    private DialogueData dialogueData;
 
     private int dialogueIndex, LamLineIndex;
     private bool isTyping;
-
+    private basicMovement movement;
 
     private void Start()
     {
+        movement = FindAnyObjectByType<basicMovement>();
     }
 
     public void Talk() // trigger Dialogue chain, if pressed E multiple times while talking, it won't reset the dialogue chain
     {
-        if (dialogueData == null) return;
         if (DialogueMngt.DiaInstance.isInDialogue) NextLine();
         else StartDialogue();
     }
     void StartDialogue()
     {
+        dialogueData = dialogues[CoreMngt.CoreInstance.Interactions];
+        if (movement != null) movement.SetState(PlayerState.Talking);
         DialogueMngt.DiaInstance.isInDialogue = true;
         dialogueIndex = 0;
         LamLineIndex = 0;
@@ -49,8 +52,8 @@ public class InteractableSoul : MonoBehaviour, I_Interactable
         }
         else if (++dialogueIndex < dialogueData.lines.Length) //check if next line is not out of Dialogue length, then typeLine, else end dialogue
         {
-            if (!dialogueData.autoNext[x--]) DialogueMngt.DiaInstance.SetText("");
-            if (dialogueIndex == dialogueData.LamResponses[LamLineIndex])
+            if (x < dialogueData.autoNext.Length && !dialogueData.autoNext[x]) DialogueMngt.DiaInstance.SetText("");
+            if(LamLineIndex < dialogueData.LamResponses.Length && dialogueIndex == dialogueData.LamResponses[LamLineIndex])
             {
                 DialogueMngt.DiaInstance.SetLamInfo("Lam", dialogueData.LamAvt);
                 LamLineIndex++;
@@ -107,6 +110,8 @@ public class InteractableSoul : MonoBehaviour, I_Interactable
         DialogueMngt.DiaInstance.ShowDialogue(false);
         //only interact once
         Destroy(GetComponent<SphereCollider>());
+        if (movement != null) movement.SetState(PlayerState.Normal);
+        CoreMngt.CoreInstance.InteractionCount();
     }
 
     

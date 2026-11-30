@@ -18,7 +18,7 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
     [Header("Interact Obj")]
     [SerializeField] private float interactRange = 1f;
     [SerializeField] private float promptHeight = 3f;
-
+    private InteractableSoul activeSoul;
     private void Start()
     {
         interaction_text = promptUI.describeText.GetComponent<TMP_Text>();
@@ -28,7 +28,15 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
     void Update()
     {
         interaction_text.text = "";
-
+        bool talking = DialogueMngt.DiaInstance != null && DialogueMngt.DiaInstance.isInDialogue;
+        if (talking)
+        {
+            if (activeSoul != null && AdvancePressed()) activeSoul.Interact();
+            ShowWorldPrompt(null);
+            DescribeToggle(false);
+            return;
+        }
+        bool soulTakesE = false;
         if (GameMngt.gmInstance != null && GameMngt.gmInstance.IsInteractMenuOpen)
         {
             ShowWorldPrompt(null);
@@ -46,23 +54,31 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
             promptUI.X_quitFishing.SetActive(fishing);
             if (!fishing)
             {
+               
+
                 var soul = InteractCheckSoul();
-                if (soul != null && Input.GetKeyDown(KeyCode.E))
+                if (soul != null && soul.CanInteract)
                 {
+                    soulTakesE = true;
                     showPrompt = true;
-                   // _movement.SetState(PlayerState.Talking);
-                    //TODO check then dialogue soul.Interact();
+                    if (Input.GetKeyDown(KeyCode.E))
+                    {
+                        activeSoul = soul;
+                        soul.Interact();
+                    }
                 }
+
                 var river = RiverCheck();
-                if(river != null)
+                if (river != null && !talking && soul == null)
                 {
                     showPrompt = true;
                     if (Input.GetKeyDown(KeyCode.E))
                     {
                         room1.StartFishing();
+                        promptUI.X_quitFishing.SetActive(true);
                     }
                 }
-               
+
             }
             if (fishing && Input.GetKeyDown(KeyCode.X))
             {
@@ -70,7 +86,7 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
             }
         }
 
-        if (!sorting)
+        if (!sorting && !talking && !soulTakesE)
         {
             InteractableObject interactable = InteractCheckObj();            
             if (interactable != null)
@@ -147,7 +163,14 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
         return null;
     }
 
-    //--------UI---------
+    private bool AdvancePressed()
+    {
+        return Input.GetKeyDown(KeyCode.E) 
+            || Input.GetKeyDown(KeyCode.Return) 
+            || Input.GetKeyDown(KeyCode.KeypadEnter) 
+            || Input.GetKeyDown(KeyCode.Space) 
+            || Input.GetMouseButtonDown(0);
+    }
 
 
     private void DescribeToggle(bool x)

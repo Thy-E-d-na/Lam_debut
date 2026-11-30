@@ -10,8 +10,10 @@ public enum PlayerState
     Talking,
     Paused
 }
-public class basicMovement : MonoBehaviour
+[DefaultExecutionOrder(-10)]
+public class basicMovement : MonoBehaviour 
 {
+
     public PlayerState currentState { get; private set; } = PlayerState.Normal;
 
     private CharacterController charCtrl;
@@ -41,16 +43,12 @@ public class basicMovement : MonoBehaviour
         currentState = state;
         blockMove = currentState == PlayerState.Move_Locked || currentState == PlayerState.Talking || currentState == PlayerState.Move_Rotate_Locked;
         blockRotate = currentState == PlayerState.Talking || currentState == PlayerState.Move_Rotate_Locked;
-        blockJump = currentState == PlayerState.Jump_Locked || currentState == PlayerState.Move_Rotate_Locked; 
+        blockJump = currentState == PlayerState.Jump_Locked || currentState == PlayerState.Move_Rotate_Locked || currentState == PlayerState.Talking;
     }
     private void Update() 
     {
         if(GameMngt.gmInstance.IsInteractMenuOpen) return;
-        Move();
-        if(DialogueMngt.DiaInstance.isInDialogue)
-        {
-            SetState(PlayerState.Talking);
-        }
+        Move();      
        
     }
 

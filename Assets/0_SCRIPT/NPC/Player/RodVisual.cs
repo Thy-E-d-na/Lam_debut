@@ -14,7 +14,6 @@ public class RodVisual : MonoBehaviour
     private void Handle(bool inHand)
     {
         rodModel.SetActive(inHand);
-        Debug.Log($"[RodVisual] inHand {inHand}, model {rodModel.name}");
     }
 
     private void OnDestroy()

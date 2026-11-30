@@ -60,24 +60,14 @@ public class GameMngt : MonoBehaviour
         CoreMngt.CoreInstance.OnFinalEvent -= FinalEncounter;
         CoreMngt.CoreInstance.OnGameOver -= GameOverHandler;
     }
-    private void Update()
-    {
 
-#if UNITY_EDITOR
-        if (Input.GetKeyDown(KeyCode.Keypad1)) EndDay();
-        if (Input.GetKeyDown(KeyCode.Keypad2)) CoreMngt.CoreInstance.InteractionCount();
-        if (Input.GetKeyDown(KeyCode.Keypad3)) CoreMngt.CoreInstance.SoulClassified();
-
-#endif
-    }
 
     public void StartNewGame()
     {
-
+        IsPaused = false;
         CoreMngt.CoreInstance.ResetGame();
         PendingEnding = null;
         currentState = GameState.Working;
-        IsPaused = false;
         IsInteractMenuOpen = false;
         SceneManager.LoadScene(newGameSceneName);
     }

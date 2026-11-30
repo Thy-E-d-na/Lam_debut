@@ -10,7 +10,6 @@ public class PlayerTeleporter : MonoBehaviour
     {
         if (target == null)
         {
-            Debug.LogWarning("TeleportTo: target is not assigned");
             return;
         }
         if (isTeleporting) return;

@@ -64,7 +64,7 @@ public class Gate : MonoBehaviour
         currentLoadSlider.value = currentLoad = 0;
         currentLoadText.text = currentLoad.ToString();
 
-        Debug.Log($"{gateType} cleared {sentSoul.Count} souls, overflow={overflow}");
+     
 
         OnCleared?.Invoke(gateType,sentSoul,overflow);
         isClearing = false;
@@ -85,6 +85,19 @@ public class Gate : MonoBehaviour
             currentLoadSlider.value = currentLoad;
             currentLoadText.text = $"{currentLoad}";
         }
+
+    }
+    public void ResetGate()
+    {
+        StopAllCoroutines();
+        isClearing = false;
+        foreach (var s in sortedSouls)
+        {
+            if(soulRise != null) Destroy(s.gameObject);
+        }
+        sortedSouls.Clear();
+        currentLoad = 0;
+        ClearAfterDelay();
 
     }
 }

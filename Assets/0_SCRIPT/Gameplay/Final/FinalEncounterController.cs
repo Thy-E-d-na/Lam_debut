@@ -21,7 +21,6 @@ public class FinalEncounterController : MonoBehaviour
     {
         timeLeft = escapeDuration;
         phase = FinalPhase.Escape;
-        Debug.Log(phase);
     }
     private void Update()
     {
@@ -36,7 +35,6 @@ public class FinalEncounterController : MonoBehaviour
     void Finish(bool escaped)
     {
         phase = FinalPhase.Done;
-        Debug.Log(phase);
         if (escaped) CoreMngt.CoreInstance.TrueEnding();
         else CoreMngt.CoreInstance.CaughtByStaff();
     }
@@ -44,6 +42,5 @@ public class FinalEncounterController : MonoBehaviour
     {
         if (phase != FinalPhase.Escape) return;
         Finish(true);
-        Debug.Log(phase);
     }
 }

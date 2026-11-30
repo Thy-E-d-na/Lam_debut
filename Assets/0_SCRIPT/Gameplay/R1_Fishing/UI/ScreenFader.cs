@@ -1,11 +1,12 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class ScreenFader : MonoBehaviour
 {
     [SerializeField] private CanvasGroup group;
     [SerializeField] private float duration = 0.4f;
-    
+    [SerializeField] private TMP_Text message;
     public IEnumerator Fade(float target, float customDuration = -1f)
     {
         float d = customDuration > 0 ? customDuration : duration;
@@ -21,5 +22,11 @@ public class ScreenFader : MonoBehaviour
         
         group.alpha = target;
         group.blocksRaycasts = target > 0;
+    }
+    public void SetMessage(string text)
+    {
+        if (message == null) return;
+        message.text = text;
+        message.gameObject.SetActive(!string.IsNullOrEmpty(text));
     }
 }

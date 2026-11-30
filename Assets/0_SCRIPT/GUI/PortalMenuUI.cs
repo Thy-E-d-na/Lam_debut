@@ -23,7 +23,6 @@ public class PortalMenuUI : MonoBehaviour
 
     public void Open(Portal[] destinations)
     {
-        Debug.Log($"Open: {destinations.Length} destinations | container: {container.name}");
         foreach (Transform child in container) Destroy(child.gameObject);
 
         foreach (var dest in destinations)

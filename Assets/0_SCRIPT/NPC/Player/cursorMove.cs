@@ -8,7 +8,7 @@ public class cursorMove : MonoBehaviour
     bool endorse = false;
     Vector3 screenPos, mousePos;
     [SerializeField] private GameObject endorseStamp;
-    [SerializeField] private Button nextBtn;
+    [SerializeField] private GameObject nextBtn;
 
     private void Start()
     {
@@ -30,7 +30,7 @@ public class cursorMove : MonoBehaviour
         }
         if (endorse)
         {
-            nextBtn.gameObject.SetActive(true);
+            nextBtn.SetActive(true);
         }
     }
     void Move()

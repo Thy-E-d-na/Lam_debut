@@ -16,10 +16,13 @@ public class Room3Controller : MonoBehaviour, IRoomController
     public void ResetRoom()
     {
         bag.ClearBag();
+        if(currentSoul != null) Destroy(currentSoul.gameObject);
+        currentSoul = null;
+        scale.ClearDisplay();
     }
     public void Freeze()
     {
-        Debug.Log("Room 3 has been frozen.");
+        foreach (var g in gates) if (g != null) g.ResetGate();
     }
     #endregion
 
@@ -40,9 +43,6 @@ public class Room3Controller : MonoBehaviour, IRoomController
     public bool isInSortingSession;
 
 
-    [Header("Throw")]
-    [SerializeField] private SoulThrower thrower;
-    [SerializeField] private SortingAimController aim;
     private SoulBag bag => player.GetComponent<SoulBag>();
     private SoulData currentSoul;
 
@@ -54,6 +54,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
         player = GameObject.FindGameObjectWithTag("Player");
         isInSortingSession = false;
         thrower.OnSoulLanded += HandleSoulLanded;
+        foreach (var g in gates) g.OnCleared += HandleCleared;
     }
     private void Update()
     {
@@ -72,7 +73,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
                 if (currentSoul != null) bag.ReturnBag(currentSoul);
                 currentSoul = bag.TakeNext();
                 scale.Weigh(currentSoul);
-                Debug.Log(bag.Count);
+                
             }
         }
         else if (currentPhase == SortingPhase.SortAiming)
@@ -105,7 +106,6 @@ public class Room3Controller : MonoBehaviour, IRoomController
         {
             player.GetComponent<basicMovement>().SetState(PlayerState.Move_Rotate_Locked);
             aimingCam.SetActive(true);
-            Debug.Log($"throw {bag.souls.Count}");
         }
         else if (phase == SortingPhase.Weigh)
         {
@@ -156,8 +156,34 @@ public class Room3Controller : MonoBehaviour, IRoomController
     #endregion
 
 
+    #region||-------SUMMARY------||
+    [SerializeField] private Gate[] gates;
+
+    void HandleCleared(GateType gate, List<SortedSoul> souls, bool overflow)
+    {
+        var core = CoreMngt.CoreInstance;
+        foreach (var soul in souls)
+        {
+            if (soul != null && Matches(soul.tag, gate)) core.SoulClassified();
+            else core.Deadlock();
+        }
+    }
+
+    private bool Matches(SoulTag tag, GateType gate)
+    {
+        return (tag == SoulTag.Good && gate == GateType.Good)
+        || (tag == SoulTag.Mid && gate == GateType.Mid)
+        || (tag == SoulTag.Special && gate == GateType.Mid)
+        || (tag == SoulTag.Bad && gate == GateType.Bad);
+       
+       
+    }
+    #endregion
     #region||-------THROW------||
 
+    [Header("Throw")]
+    [SerializeField] private SoulThrower thrower;
+    [SerializeField] private SortingAimController aim;
     void HandleSoulLanded(SoulData s)
     {
         if(bag.Count == 0) StopSorting();
@@ -169,6 +195,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
     {
         thrower.OnSoulLanded -= HandleSoulLanded;
         if(GameMngt.gmInstance != null)  GameMngt.gmInstance.UnregisterRoom(this);
+        foreach (var g in gates) if (g != null) g.OnCleared -= HandleCleared;
     }
 
     #endregion

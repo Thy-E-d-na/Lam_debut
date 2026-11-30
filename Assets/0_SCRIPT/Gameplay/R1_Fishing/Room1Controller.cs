@@ -83,7 +83,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
     }
     public void Freeze()
     {
-        Debug.Log("Room 1 has been frozen.");
+
     }
     #endregion
 

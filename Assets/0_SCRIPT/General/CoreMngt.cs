@@ -49,7 +49,7 @@ public class CoreMngt : MonoBehaviour
     #region ===================== PROGRESS  =====================
     [Header("Progress variables")]
     [SerializeField] private int coins;
-    [SerializeField] private int cureentDay = 1;
+    [SerializeField] private int curentDay = 1;
     [SerializeField] private int startRods = 2;
     [SerializeField] private int fishingRodPrice = 11; // rise price after each purchase
 
@@ -64,7 +64,7 @@ public class CoreMngt : MonoBehaviour
     [SerializeField] private int interactionLimit = 3;
 
     private int passCount, failCount;
-    private int speedItemCount, daysWithoutFuel;
+    private int daysWithoutFuel;
     private bool usedFuelToday;
 
     #endregion
@@ -76,7 +76,7 @@ public class CoreMngt : MonoBehaviour
     private int dailyCoin = 0;
     private int deadlockCount = 0; //R3
     private int dailyPenalty;
-    public int DailyQuota => baseQuota + quotaStep * (cureentDay - 1);
+    public int DailyQuota => baseQuota + quotaStep * (curentDay - 1);
     #endregion
 
     #region ===================== PUBLIC =====================
@@ -87,7 +87,7 @@ public class CoreMngt : MonoBehaviour
     public bool HasRod => TotalRods > 0;
     public int Coins => coins;
     public int SoulClassified() => soulsClassified++;
-    
+    public int CurrentDay => curentDay;
     public int TotalRods => CountItem(rodItem) + (rodInHand ? 1 : 0);
     #endregion
   
@@ -105,7 +105,7 @@ public class CoreMngt : MonoBehaviour
     public bool IsGameOver => isGameOver;
     [SerializeField] private int soulPrice = 10;
 
-    [SerializeField] private List<Item> myItems = new List<Item>();
+
     #endregion
     public void SetRodInHand(bool value)
     {
@@ -121,7 +121,6 @@ public class CoreMngt : MonoBehaviour
         else
         {
             SetRodInHand(false);
-
 
         }
         OnInventoryChanged?.Invoke();
@@ -176,7 +175,7 @@ public class CoreMngt : MonoBehaviour
     public void NextDay()
     {
         if (isGameOver) return;
-        cureentDay++;
+        curentDay++;
         AdvanceFuelDay();
     }
     
@@ -189,7 +188,7 @@ public class CoreMngt : MonoBehaviour
             OnGameOver?.Invoke(EndingType.MissedQuota);
             return;
         }
-        if (cureentDay >= limitDay)
+        if (curentDay >= limitDay)
         {
             EndGame();
             OnGameOver?.Invoke(EndingType.BadEnding);
@@ -205,6 +204,7 @@ public class CoreMngt : MonoBehaviour
     }
     public void Deadlock()
     {
+        if (isGameOver) return;
         deadlockCount++;
         if (deadlockCount >= 3)
         {
@@ -223,7 +223,7 @@ public class CoreMngt : MonoBehaviour
     {
         isGameOver = false;
         coins = 0;
-        cureentDay = 1;
+        curentDay = 1;
         ResetInventory();
         fishingRodPrice = 11;
         minRod = 0;
@@ -232,7 +232,6 @@ public class CoreMngt : MonoBehaviour
         soulsClassified = 0;
         dailyCoin = 0;
         deadlockCount = 0;
-        speedItemCount = 0;
         daysWithoutFuel = 0;
         usedFuelToday = false;
         passCount = 0;
@@ -248,7 +247,7 @@ public class CoreMngt : MonoBehaviour
     public void ExportState(SaveData data)
     {
         data._coins = coins;
-        data._curentDay = cureentDay;
+        data._curentDay = curentDay;
         // TODO Save: item list
         data._fishingRodPrice = fishingRodPrice;
         data._interactionCount = interactionCount;
@@ -258,7 +257,7 @@ public class CoreMngt : MonoBehaviour
     {
         if (source == null) return;
         coins = source._coins;
-        cureentDay = source._curentDay;
+        curentDay = source._curentDay;
         // TODO Save: item list
         fishingRodPrice = source._fishingRodPrice;
         interactionCount = source._interactionCount;
@@ -455,6 +454,3 @@ public class CoreMngt : MonoBehaviour
     #endregion
 }
 
-#region 
-
-#endregion

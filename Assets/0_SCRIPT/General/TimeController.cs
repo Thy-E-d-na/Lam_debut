@@ -24,7 +24,6 @@ public class TimeController : MonoBehaviour
         if (TimeLeft < 0)
         {
             TimeLeft = 0;
-            Debug.Log("Time up");
             GameMngt.gmInstance.EndDay();
         }
     }
@@ -36,7 +35,6 @@ public class TimeController : MonoBehaviour
     public void SetPaused(bool paused)
     {
         isPaused = paused;
-        Debug.Log("Day timer paused: " + paused);
     }
     private void OnDestroy()
     {

@@ -129,7 +129,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a1b45efa6c4c4945bfdd997698cc43e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableSoul
-  dialogueData: {fileID: 11400000, guid: f9de6fa3fa174d144ae6a74fbe893f57, type: 2}
+  dialogues:
+  - {fileID: 11400000, guid: 61a22eda3891e0e46b3f30f5197cb55a, type: 2}
+  - {fileID: 11400000, guid: 8813487e764770041b06e2d4836fefa8, type: 2}
+  - {fileID: 11400000, guid: f9de6fa3fa174d144ae6a74fbe893f57, type: 2}
 --- !u!114 &8162875706622292804
 MonoBehaviour:
   m_ObjectHideFlags: 0

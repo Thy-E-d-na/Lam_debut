@@ -35,13 +35,30 @@ public struct NoteData
 [RequireComponent(typeof(RhythmController))]
 public class CrisisSequence : MonoBehaviour
 {
+    //private readonly LevelData[] levelData =
+    //{
+    //    new LevelData { lv = 1, speedMulti = 1f,   notesCount = 1 }, //5f
+    //    new LevelData { lv = 2, speedMulti = 0.8f, notesCount = 2 }, //4.5f
+    //    new LevelData { lv = 3, speedMulti = 0.6f,   notesCount = 3 }, //4f
+    //    new LevelData { lv = 4, speedMulti = 0.4f,   notesCount = 4 }, //3f
+    //    new LevelData { lv = 5, speedMulti = 0.2f, notesCount = 5 }, //2.5f
+    //};
+
+    //private readonly LevelData[] levelData =
+    //{
+    //    new LevelData { lv = 1, speedMulti = 0.8f,   notesCount = 1 }, //5f
+    //    new LevelData { lv = 2, speedMulti = 0.75f, notesCount = 2 }, //4.5f
+    //    new LevelData { lv = 3, speedMulti = 0.7f,   notesCount = 3 }, //4f
+    //    new LevelData { lv = 4, speedMulti = 0.65f,   notesCount = 4 }, //3f
+    //    new LevelData { lv = 5, speedMulti = 0.5f, notesCount = 5 }, //2.5f
+    //};
     private readonly LevelData[] levelData =
     {
-        new LevelData { lv = 1, speedMulti = 1f,   notesCount = 1 }, //5f
-        new LevelData { lv = 2, speedMulti = 0.8f, notesCount = 2 }, //4.5f
-        new LevelData { lv = 3, speedMulti = 0.6f,   notesCount = 3 }, //4f
-        new LevelData { lv = 4, speedMulti = 0.4f,   notesCount = 4 }, //3f
-        new LevelData { lv = 5, speedMulti = 0.2f, notesCount = 5 }, //2.5f
+        new LevelData { lv = 1, speedMulti = 1.5f,   notesCount = 1 }, //5f
+        new LevelData { lv = 2, speedMulti = 1.2f, notesCount = 2 }, //4.5f
+        new LevelData { lv = 3, speedMulti = 1f,   notesCount = 3 }, //4f
+        new LevelData { lv = 4, speedMulti = 0.8f,   notesCount = 4 }, //3f
+        new LevelData { lv = 5, speedMulti = 0.6f, notesCount = 5 }, //2.5f
     };
 
     private static readonly Dictionary<int, KeyCode> Note = new Dictionary<int, KeyCode>

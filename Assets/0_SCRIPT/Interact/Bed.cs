@@ -6,6 +6,7 @@ public class Bed : MonoBehaviour, I_Interactable
     [SerializeField] private ScreenFader fader;
     [SerializeField] private float fadeTime = 1.2f;
     [SerializeField] private float holdTime = 2f;
+    [SerializeField] private float dayTextTime = 1.5f;
     private bool isSleeping;
     public bool CanInteract => GameMngt.gmInstance.currentState == GameState.Bedroom && !isSleeping;
     public void Interact()
@@ -21,8 +22,10 @@ public class Bed : MonoBehaviour, I_Interactable
         yield return new WaitForSeconds(holdTime);
 
         if (!GameMngt.gmInstance.Sleep()) yield break;   // game over ? Menu is loading
-
+        fader.SetMessage($"Day {CoreMngt.CoreInstance.CurrentDay}");
+        yield return new WaitForSeconds(dayTextTime);
         yield return fader.Fade(0f, fadeTime);
+        fader.SetMessage("");
         GameMngt.gmInstance.BeginDay();
         isSleeping = false;
     }
