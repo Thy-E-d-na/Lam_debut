@@ -2,30 +2,24 @@ using UnityEngine;
 
 public class CursorController : MonoBehaviour
 {
+    private PortalMenuUI portalMenu;
     [SerializeField] private Texture2D cursorTexture;
     [SerializeField] private Vector2 hotspot;
     void Start()
     {
-        GameMngt.gmInstance.OnGameStateChanged += Apply;
         Cursor.SetCursor(cursorTexture, hotspot, CursorMode.Auto);
-        Apply(GameMngt.gmInstance.currentState);
-        GameMngt.gmInstance.OnPauseChanged += _  => Apply(GameMngt.gmInstance.currentState);
-        GameMngt.gmInstance.OnInteractMenuChanged += HandleInteractMenu;
+        portalMenu = FindAnyObjectByType<PortalMenuUI>();
+
     }
-    private void HandleInteractMenu(bool open)
+    private void Update()
     {
-        Apply(GameMngt.gmInstance.currentState);
+        var gm = GameMngt.gmInstance;
+        bool show = gm.currentState == GameState.DaySummary
+                    || gm.IsPaused
+                    || (portalMenu != null && portalMenu.IsOpen);
+        Cursor.lockState = show ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = show;
     }
+    
    
-    private void Apply(GameState state)
-    {
-        bool showCursor = state == GameState.DaySummary || GameMngt.gmInstance.IsPaused || GameMngt.gmInstance.IsInteractMenuOpen;
-        Cursor.lockState = showCursor ? CursorLockMode.None : CursorLockMode.Locked;
-        Cursor.visible = showCursor;
-    }
-    private void OnDestroy()
-    {
-        GameMngt.gmInstance.OnGameStateChanged -= Apply;
-        GameMngt.gmInstance.OnInteractMenuChanged -= HandleInteractMenu;
-    }
 }

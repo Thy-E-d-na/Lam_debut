@@ -97,7 +97,7 @@ public class CoreMngt : MonoBehaviour
     public event Action NotEnoughCoins;
     public event Action<EndingType> OnGameOver;
     public event Action OnInventoryChanged;
-
+    public event Action <bool> OnRodInHand;
     #endregion
 
     #region ===================== GENERAL =====================
@@ -107,15 +107,22 @@ public class CoreMngt : MonoBehaviour
 
     [SerializeField] private List<Item> myItems = new List<Item>();
     #endregion
+    public void SetRodInHand(bool value)
+    {
+        if(rodInHand == value) return;
+        rodInHand = value;
+        OnRodInHand?.Invoke(value);
+    }
 
-    
+
     public void BrokenRod()
     {
         if (!rodInHand) return;
         else
         {
-            rodInHand = false;
-            
+            SetRodInHand(false);
+
+
         }
         OnInventoryChanged?.Invoke();
     }
@@ -263,13 +270,15 @@ public class CoreMngt : MonoBehaviour
 
 
 
+    #region[===================== DIALOGUE =====================]
+    public int Interactions => interactionCount;
+
+
+    #endregion
+
     #region[===================== INVENTORY & SHOP =====================]
 
-    [ContextMenu("Log Inventory")]
-    private void LogInventory()
-    {
-        Debug.Log($"fuelUsed {usedFuelToday} | daysNoFuel {daysWithoutFuel} | fuelMult {FuelMultiplier:F2}");
-    }
+
     public event Action<ItemData> OnItemUsed;
     private ItemData[] inventory;
     public int InventorySize => inventory.Length;
@@ -301,11 +310,14 @@ public class CoreMngt : MonoBehaviour
 
         switch (item.type)
         {
-            case ItemType.Fuel: usedFuelToday = true; break;
+            case ItemType.Fuel:
+                if (!usedFuelToday) fuelBoostToday = UnityEngine.Random.Range(fuelBoostMin, fuelBoostMax);
+                usedFuelToday = true;
+                break;
             case ItemType.SpeedItem: break;
             case ItemType.FishingRod: 
                 if(rodInHand) return false; 
-                else rodInHand = true; 
+                else SetRodInHand(true); 
                 break;
             default: return false; 
         }
@@ -322,7 +334,7 @@ public class CoreMngt : MonoBehaviour
         if (!RemoveItem(rodItem)) return false;
         else
         {
-            rodInHand = true;
+            SetRodInHand(true);
             return true;
         }
     }
@@ -331,7 +343,7 @@ public class CoreMngt : MonoBehaviour
         if(!rodInHand || !HasSpace) return;
         if (rodInHand && HasSpace)
         {
-            rodInHand = false;
+            SetRodInHand(false);
             AddItem(rodItem);
         }
     }
@@ -400,7 +412,7 @@ public class CoreMngt : MonoBehaviour
     {
         inventory = new ItemData[inventoryCapacity];
         AddItem(rodItem, startRods);
-        rodInHand = false;
+        SetRodInHand(false);
     }
     #endregion
 
@@ -419,6 +431,16 @@ public class CoreMngt : MonoBehaviour
             else if (daysWithoutFuel == 1) return 1f - fuelDebuffDay1;
             else if (daysWithoutFuel == 2) return 1f - fuelDebuffDay2;
             else return 1f;
+        }
+    }
+    public int DebuffLevel
+    {
+        get
+        {
+            if (usedFuelToday) return 0;
+            else if (daysWithoutFuel == 1) return 1;
+            else if (daysWithoutFuel == 2) return 2;
+            else return 0;
         }
     }
     private void AdvanceFuelDay()
