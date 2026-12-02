@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class InteractableSoul : MonoBehaviour, I_Interactable
 {
-    public bool CanInteract => CoreMngt.CoreInstance.Interactions < dialogues.Length;
+    public bool CanInteract => !CoreMngt.CoreInstance.TalkedToday && CoreMngt.CoreInstance.Interactions < dialogues.Length;
     public void Interact()
     {
         Talk();

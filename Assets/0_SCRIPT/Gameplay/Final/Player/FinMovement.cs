@@ -14,6 +14,7 @@ public class FinMovement : MonoBehaviour
     Vector3 velocity;
     bool canMove = true;
     private SpeedModifier speedMod;
+    public bool HasMoved { get; private set; }
     public void SetCanMove(bool value)
     {
         this.canMove = value;
@@ -27,6 +28,8 @@ public class FinMovement : MonoBehaviour
     }
     private void Update()
     {
+        if (!canMove) return;
+        if (GameMngt.gmInstance != null && GameMngt.gmInstance.IsInteractMenuOpen) return;
         Move();
     }
     void Move()
@@ -34,7 +37,7 @@ public class FinMovement : MonoBehaviour
         float mult = speedMod != null ? speedMod.Multiplier : 1f;
         velocity.y += gravity * Time.deltaTime;
         var input = moveAction.ReadValue<Vector2>();
-
+        if (input != Vector2.zero) HasMoved = true;
         var dir = transform.forward * input.y;
         var rot = (transform.right * input.x).normalized;
         if ( charCtrl.isGrounded && jumpAction.action.WasPressedThisFrame())

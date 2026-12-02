@@ -3,12 +3,16 @@ using UnityEngine;
 public class MenuMngt : MonoBehaviour
 {
     public GameObject menuCanvas;
-    public GameObject uiCanvas;
-    public bool isMenuOpen = true;
-   
+    public GameObject uiCanvas; 
+    private bool isMenuOpen;
+    private void Start()
+    {
+        menuCanvas.SetActive(false);
+        uiCanvas.SetActive(true);
+    }
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape) && !isMenuOpen)
+        if (Input.GetKeyDown(KeyCode.Escape) && !isMenuOpen && GameMngt.gmInstance.currentState != GameState.Shop)
         {
            uiCanvas.SetActive(false);
            menuCanvas.SetActive(true);
@@ -25,4 +29,8 @@ public class MenuMngt : MonoBehaviour
         }
     }
 
+    public void Exit()
+    {
+        Application.Quit();
+    }
 }

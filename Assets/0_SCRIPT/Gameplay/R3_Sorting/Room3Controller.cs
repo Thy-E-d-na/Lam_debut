@@ -15,14 +15,15 @@ public class Room3Controller : MonoBehaviour, IRoomController
     #region ||-------INTERFACE------||
     public void ResetRoom()
     {
-        bag.ClearBag();
-        if(currentSoul != null) Destroy(currentSoul.gameObject);
-        currentSoul = null;
+        ClearSoul();
         scale.ClearDisplay();
     }
     public void Freeze()
     {
-        foreach (var g in gates) if (g != null) g.ResetGate();
+        StopSorting();
+        ClearSoul();
+        scale.ClearDisplay();
+        //foreach (var g in gates) if (g != null) g.ResetGate();
     }
     #endregion
 
@@ -178,7 +179,16 @@ public class Room3Controller : MonoBehaviour, IRoomController
        
        
     }
+
+    void ClearSoul()
+    {
+        bag.ClearBag();
+        if(currentSoul != null) Destroy(currentSoul.gameObject);
+        currentSoul = null;
+    }
+
     #endregion
+
     #region||-------THROW------||
 
     [Header("Throw")]

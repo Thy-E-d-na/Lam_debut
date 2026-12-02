@@ -76,6 +76,7 @@ public class CoreMngt : MonoBehaviour
     private int dailyCoin = 0;
     private int deadlockCount = 0; //R3
     private int dailyPenalty;
+    private bool talkedToday;
     public int DailyQuota => baseQuota + quotaStep * (curentDay - 1);
     #endregion
 
@@ -89,8 +90,10 @@ public class CoreMngt : MonoBehaviour
     public int SoulClassified() => soulsClassified++;
     public int CurrentDay => curentDay;
     public int TotalRods => CountItem(rodItem) + (rodInHand ? 1 : 0);
+    public bool TalkedToday => talkedToday;
+
     #endregion
-  
+
     #region ===================== EVENTS =====================
 
     public event Action OnFinalEvent; 
@@ -130,6 +133,7 @@ public class CoreMngt : MonoBehaviour
     public void InteractionCount()
     {
         if (isGameOver) return;
+        talkedToday = true;
         interactionCount++;
         if (interactionCount >= interactionLimit)
         {
@@ -142,6 +146,7 @@ public class CoreMngt : MonoBehaviour
     public void EvaluateQuota()
     {
         if (isGameOver) return;
+
         if (soulsClassified >= DailyQuota) passCount++;
         else failCount++;
     }
@@ -160,6 +165,7 @@ public class CoreMngt : MonoBehaviour
         soulsClassified = 0;
         dailyCoin = 0;
         deadlockCount = 0;
+        talkedToday = false;
         if (TotalRods <= minRod && coins <= fishingRodPrice)
         {
             EndGame();
@@ -236,7 +242,7 @@ public class CoreMngt : MonoBehaviour
         usedFuelToday = false;
         passCount = 0;
         failCount = 0;
-
+        talkedToday = false;
     }
 
     #endregion
@@ -326,7 +332,17 @@ public class CoreMngt : MonoBehaviour
         return true;
 
     }
+    public bool RestoreRod(int index)
+    {
+        if (!rodInHand) return false;
+        if (index < 0 || index >= inventory.Length) return false;
+        if (inventory[index] != null) return false;
 
+        inventory[index] = rodItem;
+        SetRodInHand(false);
+        OnInventoryChanged?.Invoke();
+        return true;
+    }
     public bool EquipRodFromBag()
     {
         if (rodInHand) return true;

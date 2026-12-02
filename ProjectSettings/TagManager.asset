@@ -15,6 +15,7 @@ TagManager:
   - FishPool
   - Merchant
   - ItemPreview
+  - Staff
   layers:
   - Default
   - TransparentFX

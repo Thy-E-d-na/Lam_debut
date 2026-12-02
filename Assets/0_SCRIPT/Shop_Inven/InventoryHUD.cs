@@ -4,24 +4,31 @@ public class InventoryHUD : MonoBehaviour
 {
     [SerializeField] private InventorySlotUI[] slots;
     [SerializeField] private GameObject pnl;
+    Room1Controller room1;
 
     private void Start()
     {
         pnl.SetActive(true);
         CoreMngt.CoreInstance.OnInventoryChanged += RefreshAll;
         GameMngt.gmInstance.OnGameStateChanged += pnlToggle;
+        room1 = FindAnyObjectByType<Room1Controller>();
         RefreshAll();
     }
     private void Update()
     {
 
         var gm = GameMngt.gmInstance;
+        if (gm.currentState == GameState.DaySummary || gm.IsInteractMenuOpen || gm.IsPaused) return;
         for (int i = 0; i < slots.Length; i++)
         {
             if (!Input.GetKeyDown(KeyCode.Alpha1 + i)) continue;
 
-            if (gm.currentState == GameState.DaySummary || gm.IsInteractMenuOpen || gm.IsPaused) return;            
-            CoreMngt.CoreInstance.UseSlot(i);
+            CoreMngt core = CoreMngt.CoreInstance;
+            if (core.GetSlot(i) == null)
+            {
+                if (!room1.isFishingSessionActive) core.RestoreRod(i);
+            }
+            else core.UseSlot(i);          
             return;
         }
     }

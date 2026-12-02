@@ -14,11 +14,17 @@ public class FinCheck : MonoBehaviour
     }
     private void Update()
     {
+        if (GameMngt.gmInstance != null && GameMngt.gmInstance.IsInteractMenuOpen)
+        {
+            pnl.SetActive(false);
+            E_interact.SetActive(false);
+            return;
+        }
         var obj = InteractCheckObj();
         if(obj != null)
         {
             pnl.SetActive(true);
-            if(Input.GetKeyUp(KeyCode.E) && obj.TryGetComponent(out I_Interactable target) && target.CanInteract)
+            if(Input.GetKeyDown(KeyCode.E) && obj.TryGetComponent(out I_Interactable target) && target.CanInteract)
             {
                 target.Interact();
             }
@@ -36,7 +42,8 @@ public class FinCheck : MonoBehaviour
         Collider[] arr = Physics.OverlapSphere(transform.position, _r, mask);
         foreach (Collider col in arr)
         {
-            targetDir = col.transform.position - transform.position;
+            targetDir = col.bounds.center - transform.position;
+            targetDir.y = 0;
             if (Vector3.Angle(transform.forward, targetDir) <= 60f && col.TryGetComponent(out InteractableObject interact))
             {
                 interaction_text.text = interact.GetDescription();

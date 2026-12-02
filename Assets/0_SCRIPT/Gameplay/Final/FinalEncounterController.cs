@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 public enum FinalPhase 
 { 
@@ -9,22 +10,35 @@ public class FinalEncounterController : MonoBehaviour
 {
     [SerializeField] float escapeDuration = 180f;
     [SerializeField] float timeLeft;
-
+    [SerializeField] GameObject staff;
+    [SerializeField] float staffDelay = 4f;
     FinalPhase phase;
+    FinMovement player;
+    float staffTimer;
     public FinalPhase Phase => phase;
+    public event Action<FinalPhase> OnPhaseChanged;
+
+    void SetPhase(FinalPhase next)
+    {
+        phase = next;
+        OnPhaseChanged?.Invoke(next);
+    }
     public float TimeLeft => timeLeft;
     private void Start()
     {
+        player = FindAnyObjectByType<FinMovement>();
         StartEscape();
     }
     void StartEscape()
     {
         timeLeft = escapeDuration;
-        phase = FinalPhase.Escape;
+        SetPhase(FinalPhase.Escape);
     }
     private void Update()
     {
         if (phase != FinalPhase.Escape) return;
+        if (!staff.activeSelf && player.HasMoved) staffTimer += Time.deltaTime;
+        if(staffTimer >= staffDelay) staff.SetActive(true);
         timeLeft -= Time.deltaTime;
         if (timeLeft <= 0)
         {
@@ -34,7 +48,7 @@ public class FinalEncounterController : MonoBehaviour
     }
     void Finish(bool escaped)
     {
-        phase = FinalPhase.Done;
+        SetPhase(FinalPhase.Done);
         if (escaped) CoreMngt.CoreInstance.TrueEnding();
         else CoreMngt.CoreInstance.CaughtByStaff();
     }
@@ -42,5 +56,10 @@ public class FinalEncounterController : MonoBehaviour
     {
         if (phase != FinalPhase.Escape) return;
         Finish(true);
+    }
+    public void Caught()
+    {
+        if (phase != FinalPhase.Escape) return;
+        Finish(false);
     }
 }

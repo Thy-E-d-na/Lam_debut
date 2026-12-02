@@ -165,6 +165,7 @@ public class GameMngt : MonoBehaviour
     public void SetPaused(bool paused)
     {
         IsPaused = paused;
+        Time.timeScale = paused ? 0f : 1f;
         OnPauseChanged?.Invoke(paused);
     }
     public void RegisterTimeControl(TimeController t)

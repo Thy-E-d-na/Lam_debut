@@ -129,12 +129,13 @@ public class Room1Controller : MonoBehaviour, IRoomController
                 cam.EnableCam();
         }
         isFishingSessionActive = false;
-        player.GetComponent<basicMovement>().SetState(PlayerState.Normal);
-        reticle.SetActive(false);
         currentPhase = FishingPhase.Ready;
-        OnSessionEnd?.Invoke();
-        crisisCam.gameObject.SetActive(false);
+        reticle.SetActive(false);
+        castingCam.SetActive(false);
+        crisisCam.SetActive(false);
         aimingCam.SetActive(false);
+        player.GetComponent<basicMovement>().SetState(PlayerState.Normal);
+        OnSessionEnd?.Invoke();
 
     }
 
