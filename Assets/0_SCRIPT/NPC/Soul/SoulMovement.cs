@@ -30,6 +30,7 @@ public class SoulMovement : MonoBehaviour
 
     void Move()
     {
+        if (!agent.enabled || !agent.isOnNavMesh) return;
         Vector3 direction = player.transform.position + (-player.transform.forward * distanceMove);
         agent.SetDestination(direction);
 

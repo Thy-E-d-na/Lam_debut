@@ -14,7 +14,7 @@ public class BaitFloating : MonoBehaviour
         baseLocalY = transform.localPosition.y;
         phase = Random.Range(0f, 6.28f);
         speed = Random.Range(5, speedMul);//1,2f
-        Debug.Log(speed);
+        
     }
     private void Update()
     {

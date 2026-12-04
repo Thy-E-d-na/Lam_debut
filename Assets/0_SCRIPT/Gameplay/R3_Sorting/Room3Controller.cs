@@ -1,7 +1,8 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
-
+using UnityEngine.AI;
 
 public enum SortingPhase
 {
@@ -39,11 +40,13 @@ public class Room3Controller : MonoBehaviour, IRoomController
     [SerializeField] private float reticleHeight = 115f;
     [SerializeField] private CameraMngt roomZone;
     [SerializeField] private GameObject aimingCam;
+    [SerializeField] private GameObject readyCam;
     [SerializeField] private KarmaScale scale;
+    [SerializeField] private Transform plate;
     public bool isInRoom3;
     public bool isInSortingSession;
 
-
+    public event Action OnWeigh;
     private SoulBag bag => player.GetComponent<SoulBag>();
     private SoulData currentSoul;
 
@@ -67,21 +70,29 @@ public class Room3Controller : MonoBehaviour, IRoomController
 
             if (Input.GetKeyDown(KeyCode.Space))
             {
+                if (placing) return;
                 SetPhase(SortingPhase.SortAiming);
             }
             if (Input.GetKeyDown(KeyCode.Return))
             {
+                if (placing) return;
+                SetSoulHeld(currentSoul, false);
                 if (currentSoul != null) bag.ReturnBag(currentSoul);
                 currentSoul = bag.TakeNext();
                 scale.Weigh(currentSoul);
-                
+                if (currentSoul != null)
+                {
+                    FaceScale();
+                    StartCoroutine(PlaceSoulRoutine(currentSoul));
+                    OnWeigh?.Invoke();
+                }
             }
         }
         else if (currentPhase == SortingPhase.SortAiming)
         {
             if (Input.GetKeyDown(KeyCode.Space))
             {
-                if(currentSoul == null) currentSoul = bag.TakeNext();
+                if (currentSoul == null) currentSoul = bag.TakeNext();
                 if (currentSoul == null) return;
 
                 thrower.Throw(currentSoul, aim.StartPoint, reticle3.transform.position, aim.currentApex);
@@ -94,7 +105,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
                 SetPhase(SortingPhase.Weigh);
             }
         }
-      
+
     }
 
 
@@ -128,7 +139,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
         {
             if (cam.isCamActive) cam.DisableCam();
         }
-       
+        readyCam.SetActive(isInRoom3);
         isInSortingSession = true;
         SetPhase(SortingPhase.Weigh);
 
@@ -147,15 +158,53 @@ public class Room3Controller : MonoBehaviour, IRoomController
         reticle3.SetActive(false);
         currentPhase = SortingPhase.Free;
         aimingCam.SetActive(false);
+        readyCam.SetActive(false);
         if (currentSoul != null)
         {
             bag.ReturnBag(currentSoul);
+            SetSoulHeld(currentSoul, false);
             scale.ClearDisplay();
             currentSoul = null;
         }
     }
     #endregion
 
+
+    #region||-------SCALE------||
+    [SerializeField] private Transform soulHoldPoint;
+    [SerializeField] private float releaseDelay = 0.8f;
+    bool placing;
+    void SetSoulHeld(SoulData soul, bool held)
+    {
+        if (soul == null) return;
+        if (soul.TryGetComponent(out NavMeshAgent agent))
+        {
+            agent.enabled = !held;
+            if (!held && NavMesh.SamplePosition(soul.transform.position, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+                agent.Warp(hit.position);
+        }
+        if (soul.TryGetComponent(out Rigidbody rb)) rb.isKinematic = held;
+    }
+
+    void FaceScale()
+    {
+        Vector3 dir = plate.position - player.transform.position;
+        dir.y = 0f;
+        if (dir.sqrMagnitude < 0.001f) return;
+        player.transform.rotation = Quaternion.LookRotation(dir);
+    }
+    IEnumerator PlaceSoulRoutine(SoulData soul)
+    {
+        placing = true;
+        SetSoulHeld(soul, true);
+        soul.transform.SetParent(soulHoldPoint);
+        soul.transform.localPosition = Vector3.zero;
+        yield return new WaitForSeconds(releaseDelay);
+        soul.transform.SetParent(null);
+        soul.transform.position = plate.position;
+        placing = false;
+    }
+    #endregion
 
     #region||-------SUMMARY------||
     [SerializeField] private Gate[] gates;
@@ -176,14 +225,14 @@ public class Room3Controller : MonoBehaviour, IRoomController
         || (tag == SoulTag.Mid && gate == GateType.Mid)
         || (tag == SoulTag.Special && gate == GateType.Mid)
         || (tag == SoulTag.Bad && gate == GateType.Bad);
-       
-       
+
+
     }
 
     void ClearSoul()
     {
         bag.ClearBag();
-        if(currentSoul != null) Destroy(currentSoul.gameObject);
+        if (currentSoul != null) Destroy(currentSoul.gameObject);
         currentSoul = null;
     }
 
@@ -196,15 +245,17 @@ public class Room3Controller : MonoBehaviour, IRoomController
     [SerializeField] private SortingAimController aim;
     void HandleSoulLanded(SoulData s)
     {
-        if(bag.Count == 0) StopSorting();
+        if (bag.Count == 0) StopSorting();
         else SetPhase(SortingPhase.SortAiming);
-        
+
     }
+
+
 
     private void OnDestroy()
     {
         thrower.OnSoulLanded -= HandleSoulLanded;
-        if(GameMngt.gmInstance != null)  GameMngt.gmInstance.UnregisterRoom(this);
+        if (GameMngt.gmInstance != null) GameMngt.gmInstance.UnregisterRoom(this);
         foreach (var g in gates) if (g != null) g.OnCleared -= HandleCleared;
     }
 

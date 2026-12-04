@@ -99,6 +99,8 @@ public class CrisisSequence : MonoBehaviour
     public event Action<bool> PassOrFail;
     public event Action OnCrisisEnd;
     public event Action OnCatch;
+    public event Action<KeyCode> OnArrowCorrect;
+    public event Action OnReelPass;
     #endregion
 
     private void Start()
@@ -262,7 +264,7 @@ public class CrisisSequence : MonoBehaviour
         {
             buttons[index].SetSuccess(true);
             index++;
-
+            OnArrowCorrect?.Invoke(Note[pressedKey]);
         }
         else
         {
@@ -296,6 +298,7 @@ public class CrisisSequence : MonoBehaviour
         if (rhythmController.isInZone && finishSequence)
         {
             passVfx.PlayVFX();
+            OnReelPass?.Invoke();
             Pass();
         }
         else //branch FAIL

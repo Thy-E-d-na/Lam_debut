@@ -26,6 +26,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
     [SerializeField] private GameObject crisisCam;
     [SerializeField] private GameObject castingCam;
     [SerializeField] private GameObject aimingCam;
+    [SerializeField] private GameObject readyCam;
 
     #region ||-------EVENTS------||
 
@@ -95,6 +96,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
         if (phase == FishingPhase.Ready)
         {
             player.GetComponent<basicMovement>().SetState(PlayerState.Move_Locked);
+            readyCam.SetActive(phase == FishingPhase.Ready);
         }
         else
         {
@@ -134,6 +136,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
         castingCam.SetActive(false);
         crisisCam.SetActive(false);
         aimingCam.SetActive(false);
+        readyCam.SetActive(false);
         player.GetComponent<basicMovement>().SetState(PlayerState.Normal);
         OnSessionEnd?.Invoke();
 
