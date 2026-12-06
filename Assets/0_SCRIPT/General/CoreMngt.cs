@@ -101,6 +101,7 @@ public class CoreMngt : MonoBehaviour
     public event Action<EndingType> OnGameOver;
     public event Action OnInventoryChanged;
     public event Action <bool> OnRodInHand;
+    public event Action <int> OnSoulTalked;
     #endregion
 
     #region ===================== GENERAL =====================
@@ -135,10 +136,7 @@ public class CoreMngt : MonoBehaviour
         if (isGameOver) return;
         talkedToday = true;
         interactionCount++;
-        if (interactionCount >= interactionLimit)
-        {
-            OnFinalEvent?.Invoke();
-        }
+        OnSoulTalked?.Invoke(interactionCount);
     }
 
     #region ===================== DAILY CHECK =====================
@@ -224,7 +222,11 @@ public class CoreMngt : MonoBehaviour
         EndGame();
         OnGameOver?.Invoke(EndingType.TrueEnding);
     }
-
+    public void TryTriggerFinalEvent()
+    {
+        if (isGameOver || interactionCount < interactionLimit) return;
+        OnFinalEvent?.Invoke();
+    }
     public void ResetGame()
     {
         isGameOver = false;

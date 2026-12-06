@@ -29,16 +29,19 @@ public class PlayerAnimation : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         lastYaw = transform.eulerAngles.y;
-        crisis = FindAnyObjectByType<CrisisSequence>();
+       
     }
     private void Start()
     {
-        room1 = FindAnyObjectByType<Room1Controller>();
-        room3 = FindAnyObjectByType<Room3Controller>();
-        if ( room1 != null) room1.OnCastStart += HandleCastStart;
-        crisis.OnCrisisStart += HandleCrisisStart;
-        crisis.OnCrisisEnd += HandleCrisisEnd;
-        if (room3 != null) room3.OnWeigh += HandleWeigh;
+        if ((room1 = FindAnyObjectByType<Room1Controller>()) != null) room1.OnCastStart += HandleCastStart;
+        if ((room3 = FindAnyObjectByType<Room3Controller>()) != null) room3.OnWeigh += HandleWeigh;
+        if ((crisis = FindAnyObjectByType<CrisisSequence>()) != null)
+        {
+
+            crisis.OnCrisisStart += HandleCrisisStart;
+            crisis.OnCrisisEnd += HandleCrisisEnd;
+        }
+        
     }
 
     void HandleCastStart() => Play(PlayerAnim.Cast);

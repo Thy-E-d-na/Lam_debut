@@ -53,6 +53,15 @@ public class GameMngt : MonoBehaviour
         CoreMngt.CoreInstance.OnGameOver += GameOverHandler;
 
     }
+    private void Update()
+    {
+#if UNITY_EDITOR
+        if (Input.GetKeyDown(KeyCode.Keypad1))
+        {
+            CoreMngt.CoreInstance.InteractionCount();
+        }
+#endif
+    }
 
     private void OnDestroy()
     {
