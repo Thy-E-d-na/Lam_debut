@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6380541095075492174
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1809049722714615807}
+  - component: {fileID: 7943127001554690212}
+  m_Layer: 0
+  m_Name: SoundMngt
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1809049722714615807
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6380541095075492174}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.19999, y: 1.53583, z: 4.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7943127001554690212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6380541095075492174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d09fe939bfd9fbc4183d3958e664715f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundMngt
+  categoryRoutes:
+  - category: 0
+    mixerGroup: {fileID: 6656324703743285741, guid: 114377988287b7b4ab2a7ae5761a050e, type: 2}
+  - category: 1
+    mixerGroup: {fileID: 9080733479326957501, guid: 114377988287b7b4ab2a7ae5761a050e, type: 2}
+  - category: 2
+    mixerGroup: {fileID: -4737140508242779001, guid: 114377988287b7b4ab2a7ae5761a050e, type: 2}
+  - category: 3
+    mixerGroup: {fileID: 257058617422357795, guid: 114377988287b7b4ab2a7ae5761a050e, type: 2}
+  - category: 4
+    mixerGroup: {fileID: -7057093017045865132, guid: 114377988287b7b4ab2a7ae5761a050e, type: 2}
+  testSound: {fileID: 11400000, guid: 682414e650c35ba4e8e5c8ea5b2a506f, type: 2}

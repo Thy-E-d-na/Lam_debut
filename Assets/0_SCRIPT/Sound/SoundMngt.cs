@@ -62,7 +62,7 @@ public class SoundMngt : MonoBehaviour
         }
         if (!SoundInstance.sources.TryGetValue(data.Category, out AudioSource source))
         {
-            Debug.LogError($"SoundData Clip is null." + data.name);
+            Debug.LogError($"NO route" + data.Category + data.name);
             return;
         }
         source.PlayOneShot(data.Clip, data.Volume);
