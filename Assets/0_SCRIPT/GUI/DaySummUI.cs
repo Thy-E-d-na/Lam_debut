@@ -10,6 +10,7 @@ public class DaySummUI : MonoBehaviour
     [SerializeField] private Slider slider;
     [SerializeField] private TMP_Text coinText;
     [SerializeField] private TMP_Text sorted;
+    [SerializeField] private SoundData confirmSound;
     private void Start()
     {
         pnl.SetActive(false);
@@ -38,6 +39,7 @@ public class DaySummUI : MonoBehaviour
     }
     public void Confirm()
     {
+        SoundMngt.Play(confirmSound);
         GameMngt.gmInstance.ConfirmSummary();
     }
     private void OnDestroy()

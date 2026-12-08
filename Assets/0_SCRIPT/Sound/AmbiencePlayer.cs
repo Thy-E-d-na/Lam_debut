@@ -24,7 +24,7 @@ public class AmbiencePlayer : MonoBehaviour
             source.minDistance = audioSource.minDistance;
             source.maxDistance = audioSource.maxDistance;
             source.rolloffMode = audioSource.rolloffMode;
-
+            source.dopplerLevel = audioSource.dopplerLevel;
 
             // Per-layer values come from the cue.
             source.clip = sound.Clip;

@@ -15,7 +15,8 @@ public enum EndingType
     NoFishingRod,
     Deadlock,
     CaughtByStaff,
-    MissedQuota
+    MissedQuota,
+    Drowned,
 }
 [Serializable]
 public class Item

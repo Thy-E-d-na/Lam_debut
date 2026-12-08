@@ -1,5 +1,4 @@
 using System.Collections;
-
 using UnityEngine;
 
 public class InteractableSoul : MonoBehaviour, I_Interactable
@@ -15,6 +14,7 @@ public class InteractableSoul : MonoBehaviour, I_Interactable
 
     private int dialogueIndex, LamLineIndex;
     private bool isTyping;
+    private bool isLamSpeaking; // true while the current line is Lam's
     private basicMovement movement;
 
     private void Start()
@@ -22,47 +22,51 @@ public class InteractableSoul : MonoBehaviour, I_Interactable
         movement = FindAnyObjectByType<basicMovement>();
     }
 
-    public void Talk() // trigger Dialogue chain, if pressed E multiple times while talking, it won't reset the dialogue chain
+    public void Talk() // E while talking = next line, otherwise start the dialogue
     {
         if (DialogueMngt.DiaInstance.isInDialogue) NextLine();
         else StartDialogue();
     }
+
     void StartDialogue()
     {
         dialogueData = dialogues[CoreMngt.CoreInstance.Interactions];
         if (movement != null) movement.SetState(PlayerState.Talking);
-        DialogueMngt.DiaInstance.isInDialogue = true;
+        DialogueMngt.DiaInstance.ShowDialogue(true); // also turns isInDialogue on
+        DialogueMngt.DiaInstance.ShowPortrait(CoreMngt.CoreInstance.Interactions);
         dialogueIndex = 0;
         LamLineIndex = 0;
-        DialogueMngt.DiaInstance.SetNPCInfo(dialogueData.npcName, dialogueData.soulAvt);
-        DialogueMngt.DiaInstance.ShowDialogue(true);
+        isLamSpeaking = false; // the first line is always the NPC
+        DialogueMngt.DiaInstance.SetNPCInfo(dialogueData.npcName);
 
-        StartCoroutine(TypeLine()); //first line so go str8 to typeLine
+        StartCoroutine(TypeLine());
     }
-
 
     void NextLine()
     {
         var x = dialogueIndex;
         if (isTyping)
         {
+            // Skip typing: show the whole line now
             StopAllCoroutines();
+            StopTypingIfSpeakerChanges(); // CHANGED: was StopTyping()
             DialogueMngt.DiaInstance.SetText(dialogueData.lines[dialogueIndex]);
             isTyping = false;
         }
-        else if (++dialogueIndex < dialogueData.lines.Length) //check if next line is not out of Dialogue length, then typeLine, else end dialogue
+        else if (++dialogueIndex < dialogueData.lines.Length)
         {
             if (x < dialogueData.autoNext.Length && !dialogueData.autoNext[x]) DialogueMngt.DiaInstance.SetText("");
-            if(LamLineIndex < dialogueData.LamResponses.Length && dialogueIndex == dialogueData.LamResponses[LamLineIndex])
+
+            if (LamLineIndex < dialogueData.LamResponses.Length && dialogueIndex == dialogueData.LamResponses[LamLineIndex])
             {
-                DialogueMngt.DiaInstance.SetLamInfo("Lam", dialogueData.LamAvt);
+                DialogueMngt.DiaInstance.SetLamInfo("Neither Husk");
                 LamLineIndex++;
-
+                isLamSpeaking = true;  // this line is Lam's
             }
-
             else
             {
-                DialogueMngt.DiaInstance.SetNPCInfo(dialogueData.npcName, dialogueData.soulAvt);
+                DialogueMngt.DiaInstance.SetNPCInfo(dialogueData.npcName);
+                isLamSpeaking = false; // this line is the NPC's
             }
             StartCoroutine(TypeLine());
         }
@@ -71,49 +75,59 @@ public class InteractableSoul : MonoBehaviour, I_Interactable
             EndDialogue();
         }
     }
+    // Is the line after the current one spoken by Lam?
+    private bool NextLineIsLam()
+    {
+        return LamLineIndex < dialogueData.LamResponses.Length
+            && dialogueIndex + 1 == dialogueData.LamResponses[LamLineIndex];
+    }
 
-    IEnumerator TypeLine() //what happen in 1 line, run 1 by 1 letter, if player press E while typing, it will skip to the end of the line
+    // Stop the typing sound unless the next line is spoken by the same person.
+    private void StopTypingIfSpeakerChanges()
+    {
+        bool hasNextLine = dialogueIndex + 1 < dialogueData.lines.Length;
+        bool sameSpeaker = hasNextLine && NextLineIsLam() == isLamSpeaking;
+        if (!sameSpeaker) DialogueMngt.DiaInstance.StopTyping();
+    }
+
+    IEnumerator TypeLine() // type the line letter by letter
     {
         isTyping = true;
-        //hide next button while typing
         DialogueMngt.DiaInstance.showNext(false);
 
-        //clear past line
+        // Use the voice of whoever speaks this line.
+        if (isLamSpeaking) DialogueMngt.DiaInstance.StartLamTyping();
+        else DialogueMngt.DiaInstance.StartTyping(dialogueData.typingSound, dialogueData.voicePitch);
 
-        foreach (char letter in dialogueData.lines[dialogueIndex]) //type letter by letter
+        foreach (char letter in dialogueData.lines[dialogueIndex])
         {
             DialogueMngt.DiaInstance.SetText(DialogueMngt.DiaInstance.dialogueText.text + letter);
-            //SoundMngt.PlayVoice();
-            yield return new WaitForSeconds(dialogueData.typingSpeed); //typing speed
+            yield return new WaitForSeconds(dialogueData.typingSpeed);
         }
-        isTyping = false; //typing finish, can move to next line
+        StopTypingIfSpeakerChanges();
+        isTyping = false;
 
-        //check if autoNext else need press E to move to next line
         if (dialogueData.autoNext.Length > dialogueIndex && dialogueData.autoNext[dialogueIndex])
         {
-            DialogueMngt.DiaInstance.showNext(false); //hide next button if autoNext, show if not autoNext
-            yield return new WaitForSeconds(dialogueData.autoNextDelay); //wait for a moment before next line
+            DialogueMngt.DiaInstance.showNext(false);
+            yield return new WaitForSeconds(dialogueData.autoNextDelay);
             NextLine();
         }
         else
         {
-            DialogueMngt.DiaInstance.showNext(true); //show next button if not autoNext
+            DialogueMngt.DiaInstance.showNext(true);
         }
     }
-
 
     void EndDialogue()
     {
         StopAllCoroutines();
-        DialogueMngt.DiaInstance.isInDialogue = false;
+        DialogueMngt.DiaInstance.StopTyping();
         DialogueMngt.DiaInstance.SetText("");
-        DialogueMngt.DiaInstance.ShowDialogue(false);
-        //only interact once
+        DialogueMngt.DiaInstance.ShowDialogue(false); // also turns isInDialogue off and hides portraits
+        // only interact once
         Destroy(GetComponent<SphereCollider>());
         if (movement != null) movement.SetState(PlayerState.Normal);
         CoreMngt.CoreInstance.InteractionCount();
     }
-
-    
 }
-

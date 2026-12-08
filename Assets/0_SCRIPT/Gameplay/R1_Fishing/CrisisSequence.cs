@@ -101,6 +101,8 @@ public class CrisisSequence : MonoBehaviour
     public event Action OnCatch;
     public event Action<KeyCode> OnArrowCorrect;
     public event Action OnReelPass;
+    public event Action OnArrowWrong;
+    public event Action OnReelFail;
     #endregion
 
     private void Start()
@@ -273,6 +275,7 @@ public class CrisisSequence : MonoBehaviour
                 buttons[i].SetSuccess(false);
             }
             index = 0;
+            OnArrowWrong?.Invoke();
         }
         if (index >= notes.Count)
         {
@@ -304,6 +307,7 @@ public class CrisisSequence : MonoBehaviour
         else //branch FAIL
         {
             failedVfx.PlayVFX();
+            OnReelFail?.Invoke();
             foreach (Transform child in noteContainer)
             {
                 Destroy(child.gameObject);

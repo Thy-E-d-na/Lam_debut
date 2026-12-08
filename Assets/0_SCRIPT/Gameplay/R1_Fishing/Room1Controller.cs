@@ -32,6 +32,7 @@ public class Room1Controller : MonoBehaviour, IRoomController
 
     public event Action OnCastStart;
     public event Action OnSessionEnd;
+    public event Action<FishingPhase> OnPhaseChanged;
     private void HandleCrisisStart() => SetPhase(FishingPhase.Crisis); //what happen as crisis flag from CrisisSequence call
     private void HandleCrisisEnd()
     {
@@ -108,7 +109,8 @@ public class Room1Controller : MonoBehaviour, IRoomController
         pos.y = 105f;
         reticle.transform.position = pos;
         castingCam.gameObject.SetActive(phase == FishingPhase.Casting); 
-        crisisCam.gameObject.SetActive(phase == FishingPhase.Crisis); 
+        crisisCam.gameObject.SetActive(phase == FishingPhase.Crisis);
+        OnPhaseChanged?.Invoke(phase);
     }
   
     public bool StartFishing()

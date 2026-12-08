@@ -17,7 +17,7 @@ public class FishingAimController : MonoBehaviour
     [SerializeField] private float farApex = 4f; //min height
     [SerializeField] private float maxAimDistance = 100f;
     public float currentApex { get; private set; }
-
+    public bool IsAdjusting { get; private set; }
     public Vector3 StartPoint => lineStart.position;
     private void Start()
     {
@@ -30,10 +30,15 @@ public class FishingAimController : MonoBehaviour
     {
         bool aiming = room1.currentPhase == FishingPhase.Aiming;
         aimLine.enabled = aiming;
-        if (!aiming) return;
+        if (!aiming)
+        {
+            IsAdjusting = false;
+            return;
+        }
         float dist = Vector3.Distance(lineStart.position, reticle.position);
         float apex = Mathf.Lerp(nearApex, farApex, Mathf.Clamp01(dist/maxAimDistance));
         currentApex = apex;
+
         for(int i = 0; i < segments; i++)
         {
             float t = i / (segments - 1f);
@@ -41,6 +46,7 @@ public class FishingAimController : MonoBehaviour
         }
         float h = Input.GetAxisRaw("Horizontal");
         float v = Input.GetAxisRaw("Vertical");
+        IsAdjusting = h != 0f || v != 0f;
         Vector3 dir = player.right * h + player.forward * v;
         Vector3 next = reticle.position + dir * moveSpeed * Time.deltaTime;
         int mask = 1 << NavMesh.GetAreaFromName("River");

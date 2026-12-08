@@ -10,7 +10,7 @@ public class DialogueData : ScriptableObject //NPCDialogue ONLY SPECIAL NPC
 
     public float autoNextDelay = 1.5f;
     public float typingSpeed = 0.05f;
-    public AudioClip voiceSound;
+    public SoundData typingSound;
     public float voicePitch = 1f;
 
     public Sprite LamAvt;

@@ -8,6 +8,7 @@ public class PortalMenuUI : MonoBehaviour
     [SerializeField] private GameObject panel;
     [SerializeField] private Transform container;
     [SerializeField] private Button buttonPrefab;
+    [SerializeField] private SoundData teleportSound;
 
     private Action chosenCallback;
     private PlayerTeleporter teleporter;
@@ -54,6 +55,7 @@ public class PortalMenuUI : MonoBehaviour
     private void Choose(Portal dest)
     {
         Close();
+        SoundMngt.Play(teleportSound);
         teleporter.TeleportTo(dest.ArrivalPoint);
         chosenCallback?.Invoke();
     }

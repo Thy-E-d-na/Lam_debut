@@ -94,7 +94,11 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
                 interactable.TryGetComponent(out I_Interactable target);
                 if (target != null && target.CanInteract) showPrompt = true;
                 if (Input.GetKeyDown(KeyCode.E) && target != null && target.CanInteract)
+                {
                     target.Interact();
+                    if(interactable.InteractSound != null) SoundMngt.Play(interactable.InteractSound);
+                }
+                    
             }
 
         }

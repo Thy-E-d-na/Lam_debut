@@ -94,7 +94,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
             {
                 if (currentSoul == null) currentSoul = bag.TakeNext();
                 if (currentSoul == null) return;
-
+                
                 thrower.Throw(currentSoul, aim.StartPoint, reticle3.transform.position, aim.currentApex);
                 currentSoul = null;
                 scale.ClearDisplay();
@@ -177,6 +177,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
     void SetSoulHeld(SoulData soul, bool held)
     {
         if (soul == null) return;
+      
         if (soul.TryGetComponent(out NavMeshAgent agent))
         {
             agent.enabled = !held;

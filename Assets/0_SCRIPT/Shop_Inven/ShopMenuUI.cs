@@ -28,6 +28,11 @@ public class ShopMenuUI : MonoBehaviour
     [SerializeField] private TMP_Text coinsText;
     [SerializeField] private int minBuy = 1;
     [SerializeField] private int maxBuy = 5;
+
+    [SerializeField] private SoundData buySound;
+    [SerializeField] private SoundData failSound;
+    [SerializeField] private SoundData selectSound;
+   
     private int targetBuy;
     private int buyCount;
     private bool hasSpoken;
@@ -62,7 +67,7 @@ public class ShopMenuUI : MonoBehaviour
         if (entries.Length > 0)
         {
             previewCam.enabled = true;
-            Select(0);
+            Select(0,false);
         }
     }
     public void Close()
@@ -81,8 +86,11 @@ public class ShopMenuUI : MonoBehaviour
             buttons.Add(btn);
         }
     }
-    public void Select(int index)
+    public void Select(int index, bool playSound = true)
     {
+        // Only tick when the selection actually changes (not when re-clicking the same item).
+        bool changed = index != selectedIndex;
+
         selectedIndex = index;
         ShowPreview(index);
         for (int i = 0; i < buttons.Count; i++)
@@ -90,6 +98,8 @@ public class ShopMenuUI : MonoBehaviour
             buttons[i].SetSelected(i == index);
         }
         RefreshInfo();
+
+        if (playSound && changed) SoundMngt.Play(selectSound);
     }
     private void RefreshInfo()
     {
@@ -122,8 +132,15 @@ public class ShopMenuUI : MonoBehaviour
         if (selectedIndex < 0) return;
         var k = CoreMngt.CoreInstance.TryBuy(entries[selectedIndex].item);
         RefreshInfo();
-        if (k) buyCount++;
-
+        if (k)
+        {
+            buyCount++;
+            SoundMngt.Play(buySound);
+        }
+        if(!k)
+        {
+            SoundMngt.Play(failSound);
+        }
     }
 
     private void ShowPreview(int index)

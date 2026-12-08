@@ -43,7 +43,10 @@ public class basicMovement : MonoBehaviour
         currentState = state;
         blockMove = currentState == PlayerState.Move_Locked || currentState == PlayerState.Talking || currentState == PlayerState.Move_Rotate_Locked;
         blockRotate = currentState == PlayerState.Talking || currentState == PlayerState.Move_Rotate_Locked;
-        blockJump = currentState == PlayerState.Jump_Locked || currentState == PlayerState.Move_Rotate_Locked || currentState == PlayerState.Talking;
+        blockJump = currentState == PlayerState.Jump_Locked
+         || currentState == PlayerState.Move_Locked
+         || currentState == PlayerState.Move_Rotate_Locked
+         || currentState == PlayerState.Talking;
     }
     private void Update() 
     {
