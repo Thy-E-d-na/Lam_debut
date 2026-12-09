@@ -20,3 +20,4 @@ MonoBehaviour:
   maxStack: 0
   price: 15
   type: 2
+  useSound: {fileID: 11400000, guid: 61009d1f51b420041abcc4aac0f7c88b, type: 2}

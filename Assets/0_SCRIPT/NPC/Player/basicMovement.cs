@@ -11,8 +11,9 @@ public enum PlayerState
     Paused
 }
 [DefaultExecutionOrder(-10)]
-public class basicMovement : MonoBehaviour 
+public class basicMovement : MonoBehaviour, IMovementState
 {
+    public bool IsTurning { get; private set; }
 
     public PlayerState currentState { get; private set; } = PlayerState.Normal;
 
@@ -50,7 +51,11 @@ public class basicMovement : MonoBehaviour
     }
     private void Update() 
     {
-        if(GameMngt.gmInstance.IsInteractMenuOpen) return;
+        if (GameMngt.gmInstance.IsInteractMenuOpen)
+        {
+            IsTurning = false; // NEW: menu open = not turning
+            return;
+        }
         Move();      
        
     }
@@ -63,6 +68,9 @@ public class basicMovement : MonoBehaviour
 
         var dir = blockMove ? Vector3.zero : (transform.forward * input.y);
         var rot = blockRotate ? Vector3.zero : (transform.right * input.x).normalized;
+
+        IsTurning = rot != Vector3.zero && dir == Vector3.zero;
+
         if (!blockJump && charCtrl.isGrounded && jumpAction.action.WasPressedThisFrame())
         {
             velocity.y = Mathf.Sqrt(jumpForce * -2f * gravity);

@@ -7,6 +7,7 @@ public class ScreenFader : MonoBehaviour
     [SerializeField] private CanvasGroup group;
     [SerializeField] private float duration = 0.4f;
     [SerializeField] private TMP_Text message;
+    [SerializeField] private SoundData messageSound;
     public IEnumerator Fade(float target, float customDuration = -1f)
     {
         float d = customDuration > 0 ? customDuration : duration;
@@ -28,5 +29,8 @@ public class ScreenFader : MonoBehaviour
         if (message == null) return;
         message.text = text;
         message.gameObject.SetActive(!string.IsNullOrEmpty(text));
+
+        // NEW: sound only when a real message is shown, not when it is cleared
+        if (!string.IsNullOrEmpty(text) && messageSound != null) SoundMngt.Play(messageSound);
     }
 }

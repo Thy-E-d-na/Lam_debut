@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.AI;
 public class SoulThrower : MonoBehaviour
 {
+    public event Action<SoulData> OnSoulThrown;
     [SerializeField] private float flightDuration = 2f;
 
     public event Action<SoulData> OnSoulLanded;
@@ -14,6 +15,7 @@ public class SoulThrower : MonoBehaviour
         soul.isThrown = true;
         soul.GetComponent<SoulMovement>().enabled = false;
         if (soul.TryGetComponent(out NavMeshAgent agent)) agent.enabled = false;
+        OnSoulThrown?.Invoke(soul);
         StartCoroutine(Fly(soul, start, end, apex));
     }
     IEnumerator Fly(SoulData soul, Vector3 start, Vector3 end, float apex)

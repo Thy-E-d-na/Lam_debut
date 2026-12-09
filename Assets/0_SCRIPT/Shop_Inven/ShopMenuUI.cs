@@ -103,27 +103,26 @@ public class ShopMenuUI : MonoBehaviour
     }
     private void RefreshInfo()
     {
-        coinsText.text = CoreMngt.CoreInstance.Coins.ToString();
+        var core = CoreMngt.CoreInstance;
+        coinsText.text = core.Coins.ToString();
+
         if (selectedIndex < 0)
         {
             describeText.text = "";
             priceText.text = "";
+            fullText.gameObject.SetActive(false);
+            poorText.gameObject.SetActive(false);
             return;
         }
-        if (!CoreMngt.CoreInstance.HasSpace)
-        {
-            fullText.text = fullMsg;
-            fullText.gameObject.SetActive(true);
-        }
+
         var entry = entries[selectedIndex];
         describeText.text = entry.item.description;
-        priceText.text = CoreMngt.CoreInstance.GetPrice(entry.item).ToString();
-        if (!CoreMngt.CoreInstance.CanAfford(entry.item))
-        {
+        priceText.text = core.GetPrice(entry.item).ToString();
 
-            poorText.gameObject.SetActive(true);
-            poorText.text = poorMsg;
-        }
+        bool full = !core.HasSpace;
+        bool poor = !core.CanAfford(entry.item);
+        fullText.gameObject.SetActive(full);
+        poorText.gameObject.SetActive(!full && poor);
     }
 
     public void BuyCurrent()

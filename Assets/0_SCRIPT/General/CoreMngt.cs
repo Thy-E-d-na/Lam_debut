@@ -327,6 +327,7 @@ public class CoreMngt : MonoBehaviour
                 if(rodInHand) return false; 
                 else SetRodInHand(true); 
                 break;
+            case ItemType.Bubble: break;
             default: return false; 
         }
         inventory[index] = null;        // take the item out of its slot

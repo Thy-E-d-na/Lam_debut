@@ -20,5 +20,6 @@ MonoBehaviour:
   maxStack: 0
   price: 25
   type: 1
+  useSound: {fileID: 11400000, guid: 46811fa95fa64fe4790c24ef33f79ba6, type: 2}
   speedBonus: 2.5
   effectDuration: 30

@@ -17,7 +17,7 @@ public class SortingAimController : MonoBehaviour
     [SerializeField] private float farApex = 4f; //min height
     [SerializeField] private float maxAimDistance = 100f;
     public float currentApex { get; private set; }
-
+    public bool IsAdjusting { get; private set; }
     public Vector3 StartPoint => lineStart.position;
     private void Start()
     {
@@ -30,7 +30,11 @@ public class SortingAimController : MonoBehaviour
     {
         bool aiming = room3.currentPhase == SortingPhase.SortAiming;
         aimLine.enabled = aiming;
-        if (!aiming) return;
+        if (!aiming)
+        {
+            IsAdjusting = false;
+            return;
+        }
         float dist = Vector3.Distance(lineStart.position, reticle.position);
         float apex = Mathf.Lerp(nearApex, farApex, Mathf.Clamp01(dist / maxAimDistance));
         currentApex = apex;
@@ -41,6 +45,8 @@ public class SortingAimController : MonoBehaviour
         }
         float h = Input.GetAxisRaw("Horizontal");
         float v = Input.GetAxisRaw("Vertical");
+        IsAdjusting = h != 0f || v != 0f;
+
         Vector3 dir = player.right * h + player.forward * v;
         Vector3 next = reticle.position + dir * moveSpeed * Time.deltaTime;
         if(aimArea.bounds.Contains(next))

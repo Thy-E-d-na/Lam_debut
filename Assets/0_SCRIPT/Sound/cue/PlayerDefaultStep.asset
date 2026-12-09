@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d5a06efb1f3d3640a62b52ea82f3bd7, type: 3}
+  m_Name: PlayerDefaultStep
+  m_EditorClassIdentifier: Assembly-CSharp::SoundGroup
+  clips:
+  - {fileID: 8300000, guid: 60ee06a9b3764ed47bac428c6319c27c, type: 3}
+  - {fileID: 8300000, guid: 99f0789bab6a1d643b51b514e3fb027e, type: 3}
+  - {fileID: 8300000, guid: ec1c4bf35f556074a933f18c1dd9f7cd, type: 3}
+  - {fileID: 8300000, guid: 6493010c2e2215042aa6aaa543715c6b, type: 3}
+  - {fileID: 8300000, guid: f228bf8aa8daeb445893b9ffd5792bdb, type: 3}
+  - {fileID: 8300000, guid: ed3d321ca84cd754d8d258a6bc470613, type: 3}
+  - {fileID: 8300000, guid: a4b572c7ddd10e444803c2399118234c, type: 3}
+  - {fileID: 8300000, guid: 4b078c9bfb209564299cd389aff991c3, type: 3}
+  volume: 1
+  category: 0

@@ -2,8 +2,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class FinMovement : MonoBehaviour
+public class FinMovement : MonoBehaviour, IMovementState
 {
+    public bool IsTurning { get; private set; }
+
     private CharacterController charCtrl;
     private float gravity = -9.81f;
     [SerializeField] private float speed = 5f;
@@ -28,9 +30,12 @@ public class FinMovement : MonoBehaviour
     }
     private void Update()
     {
-        if (!canMove) return;
-        if (GameMngt.gmInstance != null && GameMngt.gmInstance.IsInteractMenuOpen) return;
-        Move();
+        if (GameMngt.gmInstance.IsInteractMenuOpen)
+        {
+            IsTurning = false; // NEW: menu open = not turning
+            return;
+        }
+        Move();   
     }
     void Move()
     {
@@ -40,6 +45,7 @@ public class FinMovement : MonoBehaviour
         if (input != Vector2.zero) HasMoved = true;
         var dir = transform.forward * input.y;
         var rot = (transform.right * input.x).normalized;
+        IsTurning = rot != Vector3.zero && dir == Vector3.zero;
         if ( charCtrl.isGrounded && jumpAction.action.WasPressedThisFrame())
         {
             velocity.y = Mathf.Sqrt(jumpForce * -2f * gravity);

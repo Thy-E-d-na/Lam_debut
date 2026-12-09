@@ -2,24 +2,27 @@ using UnityEngine;
 
 public class TimeController : MonoBehaviour
 {
- 
 
+    [SerializeField] private float dayDuration = 800f;
     public float DayDuration => dayDuration;
-
-    [SerializeField] private float dayDuration = 300f;
     public float TimeLeft { get; private set; }
     public bool isTimeOff => TimeLeft <= 0;
-    private bool isPaused;
+
+    private bool isPaused;        // set by Crisis through GameMngt.SetDayTimerPaused
+    private bool dialoguePaused;
 
     private void Start()
     {
         TimeLeft = dayDuration;
         GameMngt.gmInstance.RegisterTimeControl(this);
+        if (DialogueMngt.DiaInstance != null)
+            DialogueMngt.DiaInstance.OnDialogueChanged += HandleDialogueChanged;
     }
     private void Update()
     {
-        if (isPaused) return;
         if (GameMngt.gmInstance.currentState != GameState.Working) return;
+        if (isPaused || dialoguePaused) return;
+
         TimeLeft -= Time.deltaTime;
         if (TimeLeft < 0)
         {
@@ -36,8 +39,15 @@ public class TimeController : MonoBehaviour
     {
         isPaused = paused;
     }
+    private void HandleDialogueChanged(bool inDialogue)
+    {
+        dialoguePaused = inDialogue;
+    }
     private void OnDestroy()
     {
-        GameMngt.gmInstance.UnregisterTimeControl(this);
+        if (GameMngt.gmInstance != null)
+            GameMngt.gmInstance.UnregisterTimeControl(this);
+        if (DialogueMngt.DiaInstance != null)
+            DialogueMngt.DiaInstance.OnDialogueChanged -= HandleDialogueChanged;
     }
 }

@@ -4,7 +4,8 @@ public enum ItemType
     Decor, 
     SpeedItem, 
     Fuel,
-    FishingRod
+    FishingRod,
+    Bubble,
 }
 
 [CreateAssetMenu(fileName = "New Item",
@@ -29,5 +30,8 @@ public class ItemData : ScriptableObject
     public int price;
 
     public ItemType type;
+
+    [Header("Sound")]
+    public SoundData useSound;
 
 }

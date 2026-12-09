@@ -44,28 +44,44 @@ public class SoundMngt : MonoBehaviour
 
     public static void Play(SoundData data)
     {
-       
+        if (data == null)
+        {
+            Debug.LogError("SoundData is null.");
+            return;
+        }
+        PlayClip(data.Clip, data.Volume, data.Category, data.name);
+    }
+
+    // Same as Play(SoundData), but picks one random clip from the group.
+    public static void Play(SoundGroup group)
+    {
+        if (group == null)
+        {
+            Debug.LogError("SoundGroup is null.");
+            return;
+        }
+        PlayClip(group.PickClip(), group.Volume, group.Category, group.name);
+    }
+
+    // Shared by both Play methods: send the clip to its category's AudioSource.
+    private static void PlayClip(AudioClip clip, float volume, SoundCategory category, string cueName)
+    {
         if (SoundInstance == null)
         {
             Debug.LogError("SoundMngt instance is not initialized.");
             return;
         }
-        if(data == null )
+        if (clip == null)
         {
-            Debug.LogError($"SoundData is null." );
+            Debug.LogError("No clip in " + cueName);
             return;
         }
-        if(data.Clip == null)
+        if (!SoundInstance.sources.TryGetValue(category, out AudioSource source))
         {
-            Debug.LogError($"SoundData Clip is null." + data.name);
+            Debug.LogError("No route for category " + category + " (cue: " + cueName + ")");
             return;
         }
-        if (!SoundInstance.sources.TryGetValue(data.Category, out AudioSource source))
-        {
-            Debug.LogError($"NO route" + data.Category + data.name);
-            return;
-        }
-        source.PlayOneShot(data.Clip, data.Volume);
+        source.PlayOneShot(clip, volume);
     }
 
     public static AudioMixerGroup GetMixerGroup(SoundCategory category)

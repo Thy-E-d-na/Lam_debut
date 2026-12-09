@@ -30,6 +30,8 @@ public class Gate : MonoBehaviour
     public bool IsOverflow => currentLoad > capacity + tolerance;
 
     public event Action<GateType, List<SortedSoul>,bool> OnCleared;
+    public event Action<GateType> OnSoulPlaced;
+    public event Action<GateType> OnClearStarted;
     private void Start()
     {
         currentLoadSlider.maxValue = capacity;
@@ -41,11 +43,13 @@ public class Gate : MonoBehaviour
         currentLoad += soul.Karma;
         currentLoadSlider.value = currentLoad;
         currentLoadText.text = currentLoad.ToString();
+        OnSoulPlaced?.Invoke(gateType);
         if (CanClear && !isClearing) StartCoroutine(ClearAfterDelay());
     }
 
     IEnumerator ClearAfterDelay()
     {
+        OnClearStarted?.Invoke(gateType);
         isClearing = true;
         magCir.gameObject.SetActive(true);
         magCir.Play();
@@ -63,8 +67,6 @@ public class Gate : MonoBehaviour
         sortedSouls.Clear();
         currentLoadSlider.value = currentLoad = 0;
         currentLoadText.text = currentLoad.ToString();
-
-     
 
         OnCleared?.Invoke(gateType,sentSoul,overflow);
         isClearing = false;

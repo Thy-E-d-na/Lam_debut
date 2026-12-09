@@ -11,6 +11,7 @@ public class DaySummUI : MonoBehaviour
     [SerializeField] private TMP_Text coinText;
     [SerializeField] private TMP_Text sorted;
     [SerializeField] private SoundData confirmSound;
+    [SerializeField] private float showDelay = 1.5f;
     private void Start()
     {
         pnl.SetActive(false);
@@ -19,11 +20,28 @@ public class DaySummUI : MonoBehaviour
 
     private void HandleChanged(GameState state)
     {
-        if (state != GameState.DaySummary)
+        if (state == GameState.DaySummary)
         {
-            pnl.SetActive(false);
-            return;
+            Invoke(nameof(ShowSummary), showDelay); // show the panel a bit later
         }
+        else
+        {
+            CancelInvoke(nameof(ShowSummary));     // left DaySummary before the panel showed: don't show it
+            pnl.SetActive(false);
+        }
+        
+    }
+    public void Confirm()
+    {
+        SoundMngt.Play(confirmSound);
+        GameMngt.gmInstance.ConfirmSummary();
+    }
+    private void OnDestroy()
+    {
+        GameMngt.gmInstance.OnGameStateChanged -= HandleChanged;
+    }
+    private void ShowSummary()
+    {
         var core = CoreMngt.CoreInstance;
         sorted.text = core.SoulsClassified.ToString();
         slider.maxValue = core.DailyQuota;
@@ -37,14 +55,4 @@ public class DaySummUI : MonoBehaviour
         coinText.text = core.DailyCoin.ToString();
         pnl.SetActive(true);
     }
-    public void Confirm()
-    {
-        SoundMngt.Play(confirmSound);
-        GameMngt.gmInstance.ConfirmSummary();
-    }
-    private void OnDestroy()
-    {
-        GameMngt.gmInstance.OnGameStateChanged -= HandleChanged;
-    }
-
 }
