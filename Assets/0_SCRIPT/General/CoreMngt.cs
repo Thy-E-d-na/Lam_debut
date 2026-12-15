@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 public enum SoulType
@@ -17,6 +16,7 @@ public enum EndingType
     CaughtByStaff,
     MissedQuota,
     Drowned,
+    Burned
 }
 [Serializable]
 public class Item
@@ -92,6 +92,7 @@ public class CoreMngt : MonoBehaviour
     public int CurrentDay => curentDay;
     public int TotalRods => CountItem(rodItem) + (rodInHand ? 1 : 0);
     public bool TalkedToday => talkedToday;
+    public bool FinalPending => interactionCount >= interactionLimit;
 
     #endregion
 
@@ -138,6 +139,12 @@ public class CoreMngt : MonoBehaviour
         talkedToday = true;
         interactionCount++;
         OnSoulTalked?.Invoke(interactionCount);
+    }
+    public void HazardDeath(EndingType reason)
+    {
+        if (isGameOver) return;
+        EndGame();
+        OnGameOver?.Invoke(reason);
     }
 
     #region ===================== DAILY CHECK =====================
@@ -257,26 +264,56 @@ public class CoreMngt : MonoBehaviour
     {
         data._coins = coins;
         data._curentDay = curentDay;
-        // TODO Save: item list
         data._fishingRodPrice = fishingRodPrice;
         data._interactionCount = interactionCount;
+        data._passCount = passCount;
+        data._failCount = failCount;
+        data._daysWithoutFuel = daysWithoutFuel;
+        data._rodInHand = rodInHand;
+
+        data._bagIds = new int[inventory.Length];
+        for (int i = 0; i < inventory.Length; i++)
+        {
+            data._bagIds[i] = inventory[i] != null ? inventory[i].id : -1;
+        }
+
+        data._soulCollected = soulCollected;
+        data._soulsClassified = soulsClassified;
+        data._deadlockCount = deadlockCount;
+        data._dailyCoin = dailyCoin;
+        data._talkedToday = talkedToday;
+        data._usedFuelToday = usedFuelToday;
+        data._fuelBoostToday = fuelBoostToday;
     }
 
     public void ImportState(SaveData source)
     {
         if (source == null) return;
+        ResetGame();
+
         coins = source._coins;
         curentDay = source._curentDay;
-        // TODO Save: item list
         fishingRodPrice = source._fishingRodPrice;
         interactionCount = source._interactionCount;
-
-
-        ResetDailyVariable();
+        passCount = source._passCount;
+        failCount = source._failCount;
+        daysWithoutFuel = source._daysWithoutFuel;
+        soulCollected = source._soulCollected;
+        soulsClassified = source._soulsClassified;
+        deadlockCount = source._deadlockCount;
+        dailyCoin = source._dailyCoin;
+        talkedToday = source._talkedToday;
+        usedFuelToday = source._usedFuelToday;
+        fuelBoostToday = source._fuelBoostToday;
+        for (int i = 0; i < inventory.Length && i < source._bagIds.Length; i++)
+        {
+            inventory[i] = FindItem(source._bagIds[i]);
+        }
+        SetRodInHand(source._rodInHand);
+        OnInventoryChanged?.Invoke();
     }
+
     #endregion
-
-
 
     #region[===================== DIALOGUE =====================]
     public int Interactions => interactionCount;
@@ -295,6 +332,16 @@ public class CoreMngt : MonoBehaviour
 
     [SerializeField] private int inventoryCapacity = 6;
     [SerializeField] private ItemData rodItem;
+    [SerializeField] private ItemData[] allItems;
+
+    private ItemData FindItem(int id)
+    {
+        foreach (ItemData item in allItems)
+        {
+            if (item != null && item.id == id) return item;
+        }
+        return null;
+    }
     private bool rodInHand;
     public bool RodInHand => rodInHand;
     public int TotalItems
@@ -433,6 +480,7 @@ public class CoreMngt : MonoBehaviour
         AddItem(rodItem, startRods);
         SetRodInHand(false);
     }
+
     #endregion
 
 

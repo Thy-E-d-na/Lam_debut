@@ -3,27 +3,26 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    private GameObject loadingBtn;
+    [SerializeField] private GameObject loadGameBtn;
+
     private void Start()
     {
-        loadingBtn = GameObject.Find("MenuCanvas/MenuOptions/continueBtn");
-        
+        bool hasRun = SaveMngt.SaveInstance != null && SaveMngt.SaveInstance.HasRun;
+        loadGameBtn.SetActive(hasRun);
     }
+
     public void NewGame()
     {
         GameMngt.gmInstance.StartNewGame();
     }
+
+    public void LoadGame()
+    {
+        GameMngt.gmInstance.ContinueGame();
+    }
+
     public void ExitGame()
     {
         Application.Quit();
-    }
-    void Update()
-    {
-        //TODO: check if there are save file and enable load button
-        //loadingBtn.SetActive(true);
-    }
-    public void LoadGame()
-    {
-
     }
 }

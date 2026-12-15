@@ -35,6 +35,7 @@ public class GameMngt : MonoBehaviour
     public GameState currentState { get; private set; } = GameState.Working;
     public EndingType? PendingEnding { get; private set; }
     public void ClearPendingEnding() => PendingEnding = null;
+    public bool IsChangingDay { get; private set; }
 
     [SerializeField] private string menuSceneName = "Menu";
     [SerializeField] private string newGameSceneName = "Pledge";
@@ -74,12 +75,31 @@ public class GameMngt : MonoBehaviour
     public void StartNewGame()
     {
         IsPaused = false;
+        IsChangingDay = false;
         CoreMngt.CoreInstance.ResetGame();
         PendingEnding = null;
         currentState = GameState.Working;
         IsInteractMenuOpen = false;
+        if (SaveMngt.SaveInstance != null) SaveMngt.SaveInstance.SaveProgress();
         SceneManager.LoadScene(newGameSceneName);
     }
+
+    [SerializeField] private int gameplaySceneIndex = 2;
+
+    [ContextMenu("Continue Game")]
+    public void ContinueGame()
+    {
+        if (SaveMngt.SaveInstance == null || !SaveMngt.SaveInstance.HasRun) return;
+
+        SetPaused(false);
+        IsChangingDay = false;
+        SaveMngt.SaveInstance.LoadProgress();
+        PendingEnding = null;
+        currentState = SaveMngt.SaveInstance.SavedState == GameState.Bedroom ? GameState.Bedroom : GameState.Working;
+        IsInteractMenuOpen = false;
+        SceneManager.LoadScene(gameplaySceneIndex);
+    }
+
     public void RegisterRoom(IRoomController room)
     {
         if (!rooms.Contains(room)) rooms.Add(room);
@@ -129,13 +149,16 @@ public class GameMngt : MonoBehaviour
 
         foreach (var room in rooms) room.ResetRoom();
         if (timeControl != null) timeControl.ResetTimer();
+        IsChangingDay = true;
         return true;
     }
 
     public void BeginDay()
     {
         if (currentState != GameState.Bedroom) return;
+        IsChangingDay = false;
         ChangeState(GameState.Working);
+        if (SaveMngt.SaveInstance != null) SaveMngt.SaveInstance.SaveProgress();
     }
 
     #endregion
@@ -147,6 +170,7 @@ public class GameMngt : MonoBehaviour
     {
         PendingEnding = reason;
         ChangeState(GameState.Ending);
+        if (SaveMngt.SaveInstance != null) SaveMngt.SaveInstance.EndRun(reason);
         SceneManager.LoadScene(menuSceneName);
     }
 
@@ -169,6 +193,7 @@ public class GameMngt : MonoBehaviour
     #region [-----------Time Control & Paused ----------] 
 
     private TimeController timeControl;
+    public float DayTimeLeft => timeControl != null ? timeControl.TimeLeft : 0f;
     public bool IsPaused { get; private set; }
     public event Action<bool> OnPauseChanged;
     public void SetPaused(bool paused)

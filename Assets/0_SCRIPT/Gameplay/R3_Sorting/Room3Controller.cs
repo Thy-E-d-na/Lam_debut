@@ -49,6 +49,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
     public event Action OnWeigh;
     private SoulBag bag => player.GetComponent<SoulBag>();
     private SoulData currentSoul;
+    [SerializeField] private SoulData soulPrefab;
 
     private void Start()
     {
@@ -59,6 +60,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
         isInSortingSession = false;
         thrower.OnSoulLanded += HandleSoulLanded;
         foreach (var g in gates) g.OnCleared += HandleCleared;
+        RestoreGates();
     }
     private void Update()
     {
@@ -205,6 +207,23 @@ public class Room3Controller : MonoBehaviour, IRoomController
         soul.transform.position = plate.position;
         placing = false;
     }
+
+    private void RestoreGates()
+    {
+        if (SaveMngt.SaveInstance == null) return;
+
+        foreach (SavedSoul s in SaveMngt.SaveInstance.TakePendingGateSouls())
+        {
+            if (s.gate < 0 || s.gate >= gates.Length) continue;
+
+            SoulData soul = Instantiate(soulPrefab, s.pos, Quaternion.identity);
+            if (s.weighed) soul.SetData(new SortedSoul(s.tag, s.karma));
+            soul.isThrown = true;
+            soul.GetComponent<SoulMovement>().enabled = false;
+            if (soul.TryGetComponent(out NavMeshAgent agent)) agent.enabled = false;
+            gates[s.gate].RestoreSoul(soul);
+        }
+    }
     #endregion
 
     #region||-------SUMMARY------||
@@ -261,6 +280,15 @@ public class Room3Controller : MonoBehaviour, IRoomController
     }
 
     #endregion
+
+
+    public void ExportGates(List<SavedSoul> list)
+    {
+        for (int i = 0; i < gates.Length; i++)
+        {
+            gates[i].ExportTo(list, i);
+        }
+    }
 }
 
 

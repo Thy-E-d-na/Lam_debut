@@ -6,6 +6,7 @@ public class PlayerTeleporter : MonoBehaviour
     [SerializeField] private ScreenFader fader;
     [SerializeField] private float blackHoldTime = 1f;
     private bool isTeleporting;
+    public bool IsTeleporting => isTeleporting;
     public void TeleportTo(Transform target, float fadeTime = -1f, float holdTime = -1f)
     {
         if (target == null)

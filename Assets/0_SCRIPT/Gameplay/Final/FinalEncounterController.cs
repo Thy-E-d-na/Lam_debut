@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using System.Collections;
 public enum FinalPhase 
 { 
     Cutscene, 
@@ -12,6 +13,9 @@ public class FinalEncounterController : MonoBehaviour
     [SerializeField] float timeLeft;
     [SerializeField] GameObject staff;
     [SerializeField] float staffDelay = 4f;
+    [SerializeField] GameObject caughtPnl;
+    [SerializeField] float caughtDelay = 2f;
+
     FinalPhase phase;
     FinMovement player;
     float staffTimer;
@@ -60,6 +64,14 @@ public class FinalEncounterController : MonoBehaviour
     public void Caught()
     {
         if (phase != FinalPhase.Escape) return;
-        Finish(false);
+        StartCoroutine(CaughtRoutine());
+    }
+
+    IEnumerator CaughtRoutine()
+    {
+        SetPhase(FinalPhase.Done);
+        caughtPnl.SetActive(true);
+        yield return new WaitForSeconds(caughtDelay);
+        CoreMngt.CoreInstance.CaughtByStaff();
     }
 }

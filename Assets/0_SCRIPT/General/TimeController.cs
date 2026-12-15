@@ -14,6 +14,12 @@ public class TimeController : MonoBehaviour
     private void Start()
     {
         TimeLeft = dayDuration;
+        if (SaveMngt.SaveInstance != null)
+        {
+            float saved = SaveMngt.SaveInstance.TakePendingTimeLeft();
+            if (saved > 0f) TimeLeft = saved;
+        }
+
         GameMngt.gmInstance.RegisterTimeControl(this);
         if (DialogueMngt.DiaInstance != null)
             DialogueMngt.DiaInstance.OnDialogueChanged += HandleDialogueChanged;

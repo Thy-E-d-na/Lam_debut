@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2085487781284580057}
   - component: {fileID: 1215246985094450558}
   - component: {fileID: 3003653979285351631}
+  - component: {fileID: 6059456234556895407}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -26,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8048422371407810925}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -58,9 +59,15 @@ MonoBehaviour:
   interactionCount: 0
   interactionLimit: 3
   soulPrice: 10
-  myItems: []
   inventoryCapacity: 6
   rodItem: {fileID: 11400000, guid: dbabfbfe8b7e90e42853d69f09361568, type: 2}
+  allItems:
+  - {fileID: 11400000, guid: dbabfbfe8b7e90e42853d69f09361568, type: 2}
+  - {fileID: 11400000, guid: 32600f773ef66e149a3e3b144f6672e9, type: 2}
+  - {fileID: 11400000, guid: a62e7422f54cdec46bd84b7b0ae4b101, type: 2}
+  - {fileID: 11400000, guid: d1869c35eac2fd14d86d5a36ece4fbc2, type: 2}
+  - {fileID: 11400000, guid: c4925423a66a51b4f91aa03fb664c21f, type: 2}
+  - {fileID: 11400000, guid: 71a6b1a77e7df9a458d57c7eedbeeeac, type: 2}
   fuelBoostMin: 0.05
   fuelBoostMax: 0.1
   fuelDebuffDay1: 0.4
@@ -80,3 +87,15 @@ MonoBehaviour:
   menuSceneName: Menu
   newGameSceneName: Pledge
   finalSceneName: FinalEncounter
+--- !u!114 &6059456234556895407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8048422371407810925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 275b8b35ad67ca04cbe2a86a2d61c218, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveMngt

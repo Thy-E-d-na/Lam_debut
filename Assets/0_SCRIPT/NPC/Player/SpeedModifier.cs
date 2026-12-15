@@ -11,6 +11,7 @@ public class SpeedModifier : MonoBehaviour
     private void Start()
     {
         CoreMngt.CoreInstance.OnItemUsed += HandleItemUsed;
+        if (SaveMngt.SaveInstance != null) SaveMngt.SaveInstance.ApplyPendingDrink(this);
     }
     private void Update()
     {
@@ -38,5 +39,16 @@ public class SpeedModifier : MonoBehaviour
 
             CoreMngt.CoreInstance.OnItemUsed -= HandleItemUsed;
         }
+    }
+    public void ExportTo(SaveData data)
+    {
+        data._drinkBonus = drinkTimeLeft > 0 ? drinkBonus : 0f;
+        data._drinkTimeLeft = Mathf.Max(0f, drinkTimeLeft);
+    }
+
+    public void SetDrink(float bonus, float timeLeft)
+    {
+        drinkBonus = bonus;
+        drinkTimeLeft = timeLeft;
     }
 }

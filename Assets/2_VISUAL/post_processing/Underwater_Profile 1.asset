@@ -156,7 +156,7 @@ MonoBehaviour:
     m_Value: 65472
   tint:
     m_OverrideState: 1
-    m_Value: {r: 0.36538804, g: 0.52402985, b: 0.6509434, a: 1}
+    m_Value: {r: 0.36470586, g: 0.7372549, b: 0.64544326, a: 1}
   highQualityFiltering:
     m_OverrideState: 0
     m_Value: 0
@@ -175,7 +175,7 @@ MonoBehaviour:
     dimension: 1
   dirtIntensity:
     m_OverrideState: 1
-    m_Value: 4.95
+    m_Value: 42.75
 --- !u!114 &5534676535513741251
 MonoBehaviour:
   m_ObjectHideFlags: 3

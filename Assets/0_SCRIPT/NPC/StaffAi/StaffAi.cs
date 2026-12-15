@@ -25,7 +25,13 @@ public class StaffAi : MonoBehaviour
 
     [SerializeField] float catchRange = 3f;
     [SerializeField] float loseSightRange = 60f;
+    [SerializeField] float rewarpRetryDelay = 1f;
+    [SerializeField] float dangerRange = 10f;
 
+    [SerializeField] private GameObject dangerPnl;
+    float rewarpTimer;
+
+    static readonly float[] behindAngles = { 180f, 150f, 210f, 120f, 240f, 90f, 270f };
     FinPortal pendingPortal;
     Transform player;
     NavMeshAgent agent;
@@ -57,17 +63,27 @@ public class StaffAi : MonoBehaviour
     }
     private void Update()
     {
-        if (final.Phase != FinalPhase.Escape) return;
+        if (final.Phase != FinalPhase.Escape)
+        {
+            dangerPnl.SetActive(false);
+            return;
+        }
 
-        if (Vector3.Distance(transform.position, player.position) <= catchRange)
+        float dist = Vector3.Distance(transform.position, player.position);
+        dangerPnl.SetActive(dist <= dangerRange);
+
+        if (dist <= catchRange)
         {
             final.Caught();
             return;
         }
+
         StaffState next = SelectState();
-        if(next != currentState) ChangeState(next);
+        if (next != currentState) ChangeState(next);
         TickState();
     }
+
+
     StaffState SelectState() //Selector in BT
     {
         if (final.TimeLeft <= huntTime) return StaffState.Hunt;
@@ -137,8 +153,11 @@ public class StaffAi : MonoBehaviour
                 if (Arrived()) WarpToRandomDestination();
                 break;
             case StaffState.Hunt:
-                if (Vector3.Distance(transform.position, player.position) > huntRewarpDistance)
-                    WarpBehindPlayer();
+                rewarpTimer -= Time.deltaTime;
+                if (rewarpTimer <= 0f && Vector3.Distance(transform.position, player.position) > huntRewarpDistance)
+                {
+                    if (!WarpBehindPlayer()) rewarpTimer = rewarpRetryDelay;
+                }
                 agent.SetDestination(player.position);
                 break;
         }
@@ -165,19 +184,23 @@ public class StaffAi : MonoBehaviour
 
         pendingPortal = null;
     }
-    void WarpBehindPlayer()
+    bool WarpBehindPlayer()
     {
-        Vector3 behind = player.position - player.forward * behindDistance;
+        foreach (float angle in behindAngles)
+        {
+            Vector3 dir = Quaternion.Euler(0f, angle, 0f) * player.forward;
+            Vector3 spot = player.position + dir * behindDistance;
 
-        if (NavMesh.SamplePosition(behind, out NavMeshHit hit, 10f, NavMesh.AllAreas)
-            && Vector3.Distance(hit.position, player.position) >= behindDistance * 0.5f)
-        {
-            agent.Warp(hit.position);
-            //TODO something to make it more obvious that the staff has warped behind the player
+            if (NavMesh.SamplePosition(spot, out NavMeshHit hit, 10f, NavMesh.AllAreas)
+                && Vector3.Distance(hit.position, player.position) >= behindDistance * 0.5f)
+            {
+                agent.Warp(hit.position);
+                Debug.Log($"[Staff] warped near player (angle {angle})");
+                return true;
+            }
         }
-        else
-        {
-            Debug.LogError("[Staff] no valid spot behind player");
-        }
+
+        Debug.LogWarning("[Staff] no valid spot near player");
+        return false;
     }
 }

@@ -109,6 +109,16 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
         DescribeToggle(!string.IsNullOrEmpty(interaction_text.text));
         
     }
+    public bool IsBusy
+    {
+        get
+        {
+            bool talking = DialogueMngt.DiaInstance != null && DialogueMngt.DiaInstance.isInDialogue;
+            bool fishing = room1 != null && room1.isFishingSessionActive;
+            bool sorting = room3 != null && room3.isInSortingSession;
+            return talking || fishing || sorting;
+        }
+    }
     public InteractableObject RiverCheck()
     {
 

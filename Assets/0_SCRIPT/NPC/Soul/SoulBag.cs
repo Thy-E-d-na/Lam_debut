@@ -25,4 +25,11 @@ public class SoulBag : MonoBehaviour
         }
         souls.Clear();
     }
+    public void ExportTo(List<SavedSoul> list)
+    {
+        foreach (SoulData soul in souls)
+        {
+            if (soul != null) list.Add(SavedSoul.From(soul));
+        }
+    }
 }

@@ -10,7 +10,9 @@ public enum PlayerAnim
     Cast,
     Reel,
     PlaceSoul,
-
+    Jump,
+    IdleUnderwater,
+    Swim,
 }
 public class PlayerAnimation : MonoBehaviour
 {
@@ -19,17 +21,20 @@ public class PlayerAnimation : MonoBehaviour
     [SerializeField] float turnThreshold = 10f;
     [SerializeField] float defaultFade = 0.15f;
     CharacterController controller;
+    [SerializeField] float airDelay = 0.1f;
+    float airTime;
     PlayerAnim current = PlayerAnim.Idle;
     float lastYaw;
     bool oneShotLock;
     Room1Controller room1;
     Room3Controller room3;
+    BubbleBarrier barrier;
     private CrisisSequence crisis;
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
         lastYaw = transform.eulerAngles.y;
-       
+        barrier = GetComponent<BubbleBarrier>();
     }
     private void Start()
     {
@@ -62,6 +67,8 @@ public class PlayerAnimation : MonoBehaviour
         velo.y = 0f;
         float turnSpeed = Mathf.DeltaAngle(lastYaw, transform.eulerAngles.y) / Time.deltaTime;
         lastYaw = transform.eulerAngles.y;
+        if (controller.isGrounded) airTime = 0f;
+        else airTime += Time.deltaTime;
         float forward = Vector3.Dot(velo, transform.forward);
         if (oneShotLock)
         {
@@ -77,15 +84,25 @@ public class PlayerAnimation : MonoBehaviour
                 Play(PlayerAnim.FishingIdle);
             return;
         }
-       
-
+        if (airTime > airDelay)
+        {
+            Play(PlayerAnim.Jump);
+            return;
+        }
+        bool inBubble = barrier != null && barrier.IsProtected;
+        if (inBubble)
+        {
+            if (Mathf.Abs(forward) > walkThreshold) Play(PlayerAnim.Swim);
+            else Play(PlayerAnim.IdleUnderwater);
+            return;
+        }
         if (forward > walkThreshold)
         {
             Play(PlayerAnim.Forward);
         }
-        else if(forward < -walkThreshold) Play(PlayerAnim.Backward);
-        else if(turnSpeed > turnThreshold) Play(PlayerAnim.TurnRight);
-        else if(turnSpeed < -turnThreshold) Play(PlayerAnim.TurnLeft);
+        else if (forward < -walkThreshold) Play(PlayerAnim.Backward);
+        else if (turnSpeed > turnThreshold) Play(PlayerAnim.TurnRight);
+        else if (turnSpeed < -turnThreshold) Play(PlayerAnim.TurnLeft);
         else
         {
             Play(PlayerAnim.Idle);

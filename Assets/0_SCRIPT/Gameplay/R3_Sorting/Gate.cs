@@ -32,6 +32,11 @@ public class Gate : MonoBehaviour
     public event Action<GateType, List<SortedSoul>,bool> OnCleared;
     public event Action<GateType> OnSoulPlaced;
     public event Action<GateType> OnClearStarted;
+
+    private void Awake()
+    {
+        currentLoadSlider.maxValue = capacity;
+    }
     private void Start()
     {
         currentLoadSlider.maxValue = capacity;
@@ -101,5 +106,24 @@ public class Gate : MonoBehaviour
         currentLoad = 0;
         ClearAfterDelay();
 
+    }
+    public void RestoreSoul(SoulData soul)
+    {
+        sortedSouls.Add(soul);
+        currentLoad += soul.Karma;
+        currentLoadSlider.value = currentLoad;
+        currentLoadText.text = currentLoad.ToString();
+        if (CanClear && !isClearing) StartCoroutine(ClearAfterDelay());
+    }
+    public void ExportTo(List<SavedSoul> list, int gateIndex)
+    {
+        foreach (SoulData soul in sortedSouls)
+        {
+            if (soul == null) continue;
+
+            SavedSoul s = SavedSoul.From(soul);
+            s.gate = gateIndex;
+            list.Add(s);
+        }
     }
 }
