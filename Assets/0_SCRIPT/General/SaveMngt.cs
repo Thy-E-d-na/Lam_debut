@@ -151,29 +151,31 @@ public class SaveMngt : MonoBehaviour
             data._state = GameMngt.gmInstance.currentState;
         }
 
-        data._hasPosition = player != null;
-        if (player != null)
-        {
-            data._playerPos = player.position;
-            data._playerRot = player.rotation;
-        }
-
+        data._hasPosition = false;
         data._bagSouls.Clear();
-        if (player != null && player.TryGetComponent(out SoulBag bag)) bag.ExportTo(data._bagSouls);
-
         data._gateSouls.Clear();
-        Room3Controller room3 = FindAnyObjectByType<Room3Controller>();
-        if (room3 != null) room3.ExportGates(data._gateSouls);
-
         data._drinkBonus = 0f;
         data._drinkTimeLeft = 0f;
-        if (player != null && player.TryGetComponent(out SpeedModifier speed)) speed.ExportTo(data);
+        if (data._state != GameState.FinalEncounter) ExportGameplayScene();
 
         data._hasRun = true;
         WriteToDisk();
-        Debug.Log("SaveMngt: saved day " + data._curentDay + ", state " + data._state + ", bag " + data._bagSouls.Count + ", gate souls " + data._gateSouls.Count + ", drink " + data._drinkTimeLeft);
     }
 
+    private void ExportGameplayScene()
+    {
+        if (player != null)
+        {
+            data._hasPosition = true;
+            data._playerPos = player.position;
+            data._playerRot = player.rotation;
+            if (player.TryGetComponent(out SoulBag bag)) bag.ExportTo(data._bagSouls);
+            if (player.TryGetComponent(out SpeedModifier speed)) speed.ExportTo(data);
+        }
+
+        Room3Controller room3 = FindAnyObjectByType<Room3Controller>();
+        if (room3 != null) room3.ExportGates(data._gateSouls);
+    }
 
     [ContextMenu("Load Now")]
     public void LoadProgress()
@@ -181,6 +183,9 @@ public class SaveMngt : MonoBehaviour
         if (CoreMngt.CoreInstance == null || !HasRun) return;
 
         CoreMngt.CoreInstance.ImportState(data);
+        ClearPending();
+        if (data._state == GameState.FinalEncounter) return;
+
         pendingTimeLeft = data._timeLeft;
         hasPendingPosition = data._hasPosition;
         pendingPosition = data._playerPos;
@@ -198,6 +203,15 @@ public class SaveMngt : MonoBehaviour
         data = new SaveData();
         if (File.Exists(SavePath)) File.Delete(SavePath);
         Debug.Log("SaveMngt: save deleted");
+    }
+
+    public void ClearPending()
+    {
+        pendingTimeLeft = 0f;
+        hasPendingPosition = false;
+        pendingSouls = new List<SavedSoul>();
+        pendingGateSouls = new List<SavedSoul>();
+        hasPendingDrink = false;
     }
     public float TakePendingTimeLeft()
     {

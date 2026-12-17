@@ -4,7 +4,7 @@ public class HazardZone : MonoBehaviour
 {
     [SerializeField] private EndingType deathReason = EndingType.Drowned;
     [SerializeField] private bool bubbleProtects = true;
-
+    public bool BubbleProtects => bubbleProtects;
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;

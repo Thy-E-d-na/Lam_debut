@@ -57,10 +57,11 @@ public class GameMngt : MonoBehaviour
     private void Update()
     {
 #if UNITY_EDITOR
-        if (Input.GetKeyDown(KeyCode.Keypad1))
-        {
-            CoreMngt.CoreInstance.InteractionCount();
-        }
+        
+            if (Input.GetKeyDown(KeyCode.Keypad1)) EndDay();
+            if (Input.GetKeyDown(KeyCode.Keypad2)) CoreMngt.CoreInstance.InteractionCount();
+            if (Input.GetKeyDown(KeyCode.Keypad4)) CoreMngt.CoreInstance.SoulClassified();
+        
 #endif
     }
 
@@ -80,7 +81,11 @@ public class GameMngt : MonoBehaviour
         PendingEnding = null;
         currentState = GameState.Working;
         IsInteractMenuOpen = false;
-        if (SaveMngt.SaveInstance != null) SaveMngt.SaveInstance.SaveProgress();
+        if (SaveMngt.SaveInstance != null)
+        {
+            SaveMngt.SaveInstance.ClearPending();
+            SaveMngt.SaveInstance.SaveProgress();
+        }
         SceneManager.LoadScene(newGameSceneName);
     }
 
@@ -95,8 +100,17 @@ public class GameMngt : MonoBehaviour
         IsChangingDay = false;
         SaveMngt.SaveInstance.LoadProgress();
         PendingEnding = null;
-        currentState = SaveMngt.SaveInstance.SavedState == GameState.Bedroom ? GameState.Bedroom : GameState.Working;
         IsInteractMenuOpen = false;
+
+        GameState saved = SaveMngt.SaveInstance.SavedState;
+        if (saved == GameState.FinalEncounter)
+        {
+            currentState = GameState.FinalEncounter;
+            SceneManager.LoadScene(finalSceneName);
+            return;
+        }
+
+        currentState = saved == GameState.Bedroom ? GameState.Bedroom : GameState.Working;
         SceneManager.LoadScene(gameplaySceneIndex);
     }
 
@@ -223,6 +237,7 @@ public class GameMngt : MonoBehaviour
     {
         if (currentState != GameState.Working) return;
         ChangeState(GameState.FinalEncounter);
+        if (SaveMngt.SaveInstance != null) SaveMngt.SaveInstance.SaveProgress();
         SceneManager.LoadScene(finalSceneName);
     }
 

@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class cursorMove : MonoBehaviour
 {
@@ -10,29 +9,41 @@ public class cursorMove : MonoBehaviour
     [SerializeField] private GameObject endorseStamp;
     [SerializeField] private GameObject nextBtn;
 
+    [Header("Sound")]
+    [SerializeField] private SoundData pressSound; // NEW: optional, right when clicking (lift the stamp)
+    [SerializeField] private SoundData stampSound; // NEW: stamp hits the paper (mark appears)
+
     private void Start()
     {
         _anim = GetComponent<Animator>();
         Cursor.lockState = CursorLockMode.Confined;
         Cursor.visible = false;
     }
+
     private void Update()
     {
         Move();
         if (!endorse)
         {
-            if(Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(0))
             {
-                _anim.SetTrigger("Stamp"); 
+                _anim.SetTrigger("Stamp");
                 endorse = true;
-                Invoke("Stamp",1f);
-            }           
+                if (pressSound != null) SoundMngt.Play(pressSound); // NEW
+                if (Input.GetMouseButtonDown(0))
+                {
+                    _anim.SetTrigger("Stamp");
+                    endorse = true;
+                    if (pressSound != null) SoundMngt.Play(pressSound);
+                }
+            }
         }
         if (endorse)
         {
             nextBtn.SetActive(true);
         }
     }
+
     void Move()
     {
         screenPos = Input.mousePosition;
@@ -40,11 +51,14 @@ public class cursorMove : MonoBehaviour
         mousePos = Camera.main.ScreenToWorldPoint(screenPos);
         transform.position = mousePos;
     }
-    void Stamp()
+
+   public void Stamp()
     {
-        var pos = new Vector3(-0.5f,0.5f,1f);
+        var pos = new Vector3(-0.5f, 0.5f, 1f);
         Instantiate(endorseStamp, transform.position + pos, Quaternion.identity);
+        if (stampSound != null) SoundMngt.Play(stampSound);
     }
+
     public void Go()
     {
         SceneManager.LoadScene(2);

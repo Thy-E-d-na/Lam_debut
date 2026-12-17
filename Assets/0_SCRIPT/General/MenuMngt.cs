@@ -32,6 +32,8 @@ public class MenuMngt : MonoBehaviour
             if (savedLabelTimer <= 0f) savedLabel.SetActive(false);
         }
 
+        if (TutorialState.IsOpen) return;
+
         if (!Input.GetKeyDown(KeyCode.Escape)) return;
 
         if (isMenuOpen) Resume();

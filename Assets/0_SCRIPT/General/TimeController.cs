@@ -3,8 +3,18 @@ using UnityEngine;
 public class TimeController : MonoBehaviour
 {
 
-    [SerializeField] private float dayDuration = 800f;
-    public float DayDuration => dayDuration;
+    [SerializeField] private float baseDuration = 860f;
+    [SerializeField] private float durationStep = 140f;
+    [SerializeField] private float minDuration = 300f;
+
+    public float DayDuration
+    {
+        get
+        {
+            int day = CoreMngt.CoreInstance != null ? CoreMngt.CoreInstance.CurrentDay : 1;
+            return Mathf.Max(minDuration, baseDuration - durationStep * (day - 1));
+        }
+    }
     public float TimeLeft { get; private set; }
     public bool isTimeOff => TimeLeft <= 0;
 
@@ -13,7 +23,7 @@ public class TimeController : MonoBehaviour
 
     private void Start()
     {
-        TimeLeft = dayDuration;
+        TimeLeft = DayDuration;
         if (SaveMngt.SaveInstance != null)
         {
             float saved = SaveMngt.SaveInstance.TakePendingTimeLeft();
@@ -38,7 +48,7 @@ public class TimeController : MonoBehaviour
     }
     public void ResetTimer()
     {
-        TimeLeft = dayDuration;
+        TimeLeft = DayDuration;
         isPaused = false;
     }
     public void SetPaused(bool paused)

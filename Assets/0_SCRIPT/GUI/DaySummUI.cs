@@ -38,7 +38,7 @@ public class DaySummUI : MonoBehaviour
     }
     private void OnDestroy()
     {
-        GameMngt.gmInstance.OnGameStateChanged -= HandleChanged;
+        if (GameMngt.gmInstance != null)  GameMngt.gmInstance.OnGameStateChanged -= HandleChanged;
     }
     private void ShowSummary()
     {

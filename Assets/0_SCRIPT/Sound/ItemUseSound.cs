@@ -2,33 +2,44 @@ using UnityEngine;
 using System.Collections;
 public class ItemUseSound : MonoBehaviour //put on Player
 {
-    [SerializeField] private SoundData takeOutSound; // same for every item
-    [SerializeField] private float useDelay = 0.3f;  // seconds between the two sounds (0 = play together)
+    [SerializeField] private SoundData takeOutSound;
+    [SerializeField] private SoundData storeSound;
+    [SerializeField] private float useDelay = 0.3f;
+
+    private ItemData pendingUse; // item waiting for its use sound
 
     private void Start()
     {
         CoreMngt.CoreInstance.OnItemUsed += HandleItemUsed;
+        CoreMngt.CoreInstance.OnItemStored += HandleItemStored;
     }
 
     private void OnDestroy()
     {
-        if (CoreMngt.CoreInstance != null) CoreMngt.CoreInstance.OnItemUsed -= HandleItemUsed;
+        if (CoreMngt.CoreInstance == null) return;
+        CoreMngt.CoreInstance.OnItemUsed -= HandleItemUsed;
+        CoreMngt.CoreInstance.OnItemStored -= HandleItemStored;
     }
 
     private void HandleItemUsed(ItemData item)
     {
         if (item == null) return;
-        StartCoroutine(PlayItemSounds(item));
+        if (takeOutSound != null) SoundMngt.Play(takeOutSound);
+        if (item.useSound == null) return;
+
+        pendingUse = item;
+        CancelInvoke(nameof(PlayPendingUse));
+        Invoke(nameof(PlayPendingUse), useDelay);
     }
 
-    private IEnumerator PlayItemSounds(ItemData item)
+    private void PlayPendingUse()
     {
-        // 1. Take the item out of the bag
-        if (takeOutSound != null) SoundMngt.Play(takeOutSound);
+        if (pendingUse != null) SoundMngt.Play(pendingUse.useSound);
+        pendingUse = null;
+    }
 
-        // 2. Use the item (its own sound), after a short gap
-        if (item.useSound == null) yield break;
-        if (useDelay > 0f) yield return new WaitForSeconds(useDelay);
-        SoundMngt.Play(item.useSound);
+    private void HandleItemStored(ItemData item)
+    {
+        if (storeSound != null) SoundMngt.Play(storeSound);
     }
 }

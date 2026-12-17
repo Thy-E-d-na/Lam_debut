@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 14031be50b525644c8007209f32d25aa, type: 3}
-  m_Name: ShopMusic
+  m_Name: ShopTrack 1
   m_EditorClassIdentifier: Assembly-CSharp::SoundData
-  clip: {fileID: 8300000, guid: cd42119345f10594baf1853bff9872a0, type: 3}
+  clip: {fileID: 8300000, guid: b05931c17cce2604686898ded43c3201, type: 3}
   volume: 1
   category: 4

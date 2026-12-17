@@ -25,6 +25,6 @@ public class FlowTeleporter : MonoBehaviour
     }
     private void OnDestroy()
     {
-        GameMngt.gmInstance.OnGameStateChanged -= HandleChanged;
+        if (GameMngt.gmInstance != null) GameMngt.gmInstance.OnGameStateChanged -= HandleChanged;
     }
 }

@@ -88,6 +88,7 @@ public class CrisisSequence : MonoBehaviour
     [SerializeField] private ParticleSystemSCript failedVfx;
     [SerializeField] private ParticleSystemSCript catchVfx;
     [SerializeField] protected GameObject soulObtainPnl;
+    [SerializeField] private TutorialPopup crisisTutorial;
     public bool ObtainPnl => soulObtainPnl.activeInHierarchy;
     private RhythmController rhythmController;
     private BaitCaster baitCaster;
@@ -153,6 +154,8 @@ public class CrisisSequence : MonoBehaviour
         currentLevel = 1;
         OnCrisisStart?.Invoke();
         StartCoroutine(Delay(crisisStartDelay));
+        if (crisisTutorial != null) crisisTutorial.Trigger();
+
     }
     void StartNewRound()
     {

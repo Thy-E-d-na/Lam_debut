@@ -50,7 +50,7 @@ MonoBehaviour:
   curentDay: 1
   startRods: 2
   fishingRodPrice: 11
-  limitDay: 7
+  limitDay: 5
   minRod: 0
   baseQuota: 3
   quotaStep: 1
@@ -86,6 +86,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameMngt
   menuSceneName: Menu
   newGameSceneName: Pledge
+  gameplaySceneIndex: 2
   finalSceneName: FinalEncounter
 --- !u!114 &6059456234556895407
 MonoBehaviour:

@@ -7,6 +7,5 @@ public class InteractPromptUI : MonoBehaviour
     public TMP_Text describeText;
     public GameObject E_talk;
     public GameObject X_quitFishing;
-    public GameObject Einteract;
     public GameObject E_teleport;
 }

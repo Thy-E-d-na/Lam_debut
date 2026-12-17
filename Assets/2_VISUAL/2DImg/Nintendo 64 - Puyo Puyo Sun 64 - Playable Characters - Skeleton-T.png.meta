@@ -1,0 +1,423 @@
+fileFormatVersion: 2
+guid: 19156046e4f76a5488c044017d7e62e3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_2
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 150
+        width: 135
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0070ece2dfe85e8428ec4d086cf0d007
+      internalID: 641233241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_6
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 151
+        width: 95
+        height: 117
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d77f39d9a145ec498202881f4621412
+      internalID: -388042248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 146
+        width: 85
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daa2a83493188ed45ad9f628cc381af9
+      internalID: 2097171037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_11
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 146
+        width: 85
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 812bf99d0235d194cb91b2870d9e42f9
+      internalID: -700187292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_16
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 85
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 834361e625122764b864d0345f39c7e8
+      internalID: 1430550656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_17
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 85
+        width: 42
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fef9be91c1a28c43bbb4b1112bc5004
+      internalID: 1699892826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_18
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 85
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8b4a8fadeb808543a5759c513a4f31a
+      internalID: -1893805263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_19
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 85
+        width: 40
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c292201c0da1754ea590a22cca36ce1
+      internalID: 816485630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_20
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 85
+        width: 40
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e7b0718bfeac7b43b0184830bdd03e2
+      internalID: -117841696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_21
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 0
+        width: 169
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d808b6f63c051246a294160b3805e81
+      internalID: -1629275736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_22
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62077d5090bbb494c984d5ea877e0e04
+      internalID: 327464579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 638c38c6d68e73e49be7a9fc4a4c3fd1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_0: -587624752
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_1: -1538740446
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_10: -1808749957
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_11: -700187292
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_12: 1735737589
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_13: 222284598
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_14: 1202223155
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_15: 306897572
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_16: 1430550656
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_17: 1699892826
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_18: -1893805263
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_19: 816485630
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_2: 641233241
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_20: -117841696
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_21: -1629275736
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_22: 327464579
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_3: 468209072
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_4: -718674976
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_5: -252713407
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_6: -388042248
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_7: -1419694588
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_8: -1996694749
+      Nintendo 64 - Puyo Puyo Sun 64 - Playable Characters - Skeleton-T_9: 2097171037
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

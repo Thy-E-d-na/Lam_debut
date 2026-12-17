@@ -104,6 +104,8 @@ public class CoreMngt : MonoBehaviour
     public event Action OnInventoryChanged;
     public event Action <bool> OnRodInHand;
     public event Action <int> OnSoulTalked;
+    public event Action<ItemData> OnItemUsed;
+    public event Action<ItemData> OnItemStored;
     #endregion
 
     #region ===================== GENERAL =====================
@@ -324,7 +326,7 @@ public class CoreMngt : MonoBehaviour
     #region[===================== INVENTORY & SHOP =====================]
 
 
-    public event Action<ItemData> OnItemUsed;
+  
     private ItemData[] inventory;
     public int InventorySize => inventory.Length;
     public bool HasSpace => TotalItems < inventoryCapacity;
@@ -392,6 +394,7 @@ public class CoreMngt : MonoBehaviour
         inventory[index] = rodItem;
         SetRodInHand(false);
         OnInventoryChanged?.Invoke();
+        OnItemStored?.Invoke(rodItem); // NEW
         return true;
     }
     public bool EquipRodFromBag()
@@ -456,7 +459,12 @@ public class CoreMngt : MonoBehaviour
                 added++;
             }
         }
-        if (added > 0) OnInventoryChanged?.Invoke();
+        if (added > 0)
+        {
+            OnInventoryChanged?.Invoke();
+            OnItemStored?.Invoke(item); 
+        }
+
     }
     public bool RemoveItem(ItemData item, int amount = 1)
     {

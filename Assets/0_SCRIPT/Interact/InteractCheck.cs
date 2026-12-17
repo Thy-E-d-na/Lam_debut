@@ -19,6 +19,8 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
     [SerializeField] private float interactRange = 1f;
     [SerializeField] private float promptHeight = 3f;
     private InteractableSoul activeSoul;
+
+    [SerializeField] private TutorialPopup fishingTutorial;
     private void Start()
     {
         interaction_text = promptUI.describeText.GetComponent<TMP_Text>();
@@ -74,6 +76,7 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
                     showPrompt = true;
                     if (Input.GetKeyDown(KeyCode.E))
                     {
+                        if (fishingTutorial != null) fishingTutorial.Trigger();
                         room1.StartFishing();
                         promptUI.X_quitFishing.SetActive(true);
                     }
@@ -122,17 +125,18 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
     public InteractableObject RiverCheck()
     {
 
-        int mask = LayerMask.GetMask("River");
+        int mask = LayerMask.GetMask("FishingSpot");
         Collider[] arr = Physics.OverlapSphere(transform.position, riverRange, mask);
         foreach (Collider col in arr)
         {
-            var _dir = col.transform.position - transform.position;
-            if (Vector3.Angle(transform.forward, _dir) <= 45f && col.TryGetComponent(out InteractableObject i))
+            Vector3 dir = col.bounds.center - transform.position;
+            dir.y = 0f;
+            var spot = col.GetComponentInParent<InteractableObject>();
+            if (spot != null && Vector3.Angle(transform.forward, dir) <= 45f)
             {
-                interaction_text.text = i.GetDescription();
-                return i;
+                interaction_text.text = spot.GetDescription();
+                return spot;
             }
-
         }
         return null;
     }
@@ -173,7 +177,7 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
             }
         }
         interaction_text.text = null;
-        promptUI.E_talk.SetActive(false);
+       
         return null;
     }
 
