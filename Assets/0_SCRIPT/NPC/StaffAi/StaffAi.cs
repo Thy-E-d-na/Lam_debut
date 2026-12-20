@@ -6,7 +6,8 @@ enum StaffState
     Chase, 
     FollowPortal, 
     Patrol, 
-    Hunt 
+    Hunt,
+    FinalChase
 }
 public class StaffAi : MonoBehaviour
 {
@@ -86,10 +87,14 @@ public class StaffAi : MonoBehaviour
 
     StaffState SelectState() //Selector in BT
     {
-        if (final.TimeLeft <= huntTime) return StaffState.Hunt;
+        if (final.TimeLeft <= huntTime) return StaffState.FinalChase;
         if (InRange()) return StaffState.Chase;
         if (pendingPortal != null) return StaffState.FollowPortal;
         return StaffState.Patrol;
+    }
+    void FinalChase()
+    {
+        if(SelectState() == StaffState.FinalChase) agent.enabled = false;
     }
     bool InRange()
     {

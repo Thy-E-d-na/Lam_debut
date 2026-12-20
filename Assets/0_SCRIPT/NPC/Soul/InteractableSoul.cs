@@ -97,7 +97,7 @@ public class InteractableSoul : MonoBehaviour, I_Interactable
 
         // Use the voice of whoever speaks this line.
         if (isLamSpeaking) DialogueMngt.DiaInstance.StartLamTyping();
-        else DialogueMngt.DiaInstance.StartTyping(dialogueData.typingSound, dialogueData.voicePitch);
+        else DialogueMngt.DiaInstance.StartTyping(dialogueData.typingSound, dialogueData.voicePitch,true);
 
         foreach (char letter in dialogueData.lines[dialogueIndex])
         {

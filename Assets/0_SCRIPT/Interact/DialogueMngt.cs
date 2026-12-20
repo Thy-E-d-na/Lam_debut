@@ -31,86 +31,92 @@ public class DialogueMngt : MonoBehaviour // set active dialogue panel, set text
 
     private void Awake()
     {
+        DiaInstance = this; // each scene has its own dialogue UI, the newest one wins
         typingSource = GetComponent<AudioSource>();
-        if (DiaInstance == null)
-        {
-            DiaInstance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-        nextButton.gameObject.SetActive(false);
+        showNext(false);
         HidePortrait();
     }
+
     private void Start()
     {
         if (GameMngt.gmInstance != null) GameMngt.gmInstance.OnPauseChanged += HandlePause;
     }
+
     private void OnDestroy()
     {
         if (GameMngt.gmInstance != null) GameMngt.gmInstance.OnPauseChanged -= HandlePause;
+        if (DiaInstance == this) DiaInstance = null;
     }
+
     private void HandlePause(bool paused)
     {
         if (paused) typingSource.Pause();
         else typingSource.UnPause();
     }
+
     public void ShowDialogue(bool show)
     {
-        dialoguePanel.SetActive(show);
+        if (dialoguePanel != null) dialoguePanel.SetActive(show);
         SetInDialogue(show);
         if (!show) HidePortrait();
     }
+
     private void SetInDialogue(bool value)
     {
         if (isInDialogue == value) return;
         isInDialogue = value;
         OnDialogueChanged?.Invoke(value);
     }
+
     public void SetNPCInfo(string name)
     {
-        nameText.text = name;
+        if (nameText != null) nameText.text = name;
     }
 
     public void SetLamInfo(string name)
     {
-        nameText.text = name;
+        if (nameText != null) nameText.text = name;
     }
 
     public void SetText(string text)
     {
-        dialogueText.text = text;
+        if (dialogueText != null) dialogueText.text = text;
     }
 
     public void showNext(bool act)
     {
-        nextButton.gameObject.SetActive(act);
+        if (nextButton != null) nextButton.gameObject.SetActive(act);
     }
 
     public void ShowPortrait(int soulIndex)
     {
-        for (int i = 0; i < soulPortraits.Length; i++)
+        if (soulPortraits != null)
         {
-            soulPortraits[i].SetActive(i == soulIndex);
+            for (int i = 0; i < soulPortraits.Length; i++)
+            {
+                if (soulPortraits[i] != null) soulPortraits[i].SetActive(i == soulIndex);
+            }
         }
-        playerPortrait.SetActive(true);
-        soulPortraitCam.enabled = true;
-        playerPortraitCam.enabled = true;
+        if (playerPortrait != null) playerPortrait.SetActive(true);
+        if (soulPortraitCam != null) soulPortraitCam.enabled = true;
+        if (playerPortraitCam != null) playerPortraitCam.enabled = true;
     }
 
     private void HidePortrait()
     {
-        foreach (GameObject model in soulPortraits)
+        if (soulPortraits != null)
         {
-            model.SetActive(false);
+            foreach (GameObject model in soulPortraits)
+            {
+                if (model != null) model.SetActive(false);
+            }
         }
-        playerPortrait.SetActive(false);
-        soulPortraitCam.enabled = false;
-        playerPortraitCam.enabled = false;
+        if (playerPortrait != null) playerPortrait.SetActive(false);
+        if (soulPortraitCam != null) soulPortraitCam.enabled = false;
+        if (playerPortraitCam != null) playerPortraitCam.enabled = false;
     }
 
-    public void StartTyping(SoundData sound, float pitch)
+    public void StartTyping(SoundData sound, float pitch, bool randomStart = false)
     {
         if (sound == null || sound.Clip == null) return;
         if (typingSource.isPlaying && typingSource.clip == sound.Clip && Mathf.Approximately(typingSource.pitch, pitch)) return;
@@ -120,6 +126,7 @@ public class DialogueMngt : MonoBehaviour // set active dialogue panel, set text
         typingSource.pitch = pitch;
         typingSource.loop = true;
         typingSource.outputAudioMixerGroup = SoundMngt.GetMixerGroup(sound.Category);
+        typingSource.time = randomStart ? UnityEngine.Random.Range(0f, sound.Clip.length) : 0f;
         typingSource.Play();
     }
 
@@ -134,8 +141,3 @@ public class DialogueMngt : MonoBehaviour // set active dialogue panel, set text
         typingSource.Stop();
     }
 }
-
-
-
-
-

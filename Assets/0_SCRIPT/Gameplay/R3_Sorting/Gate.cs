@@ -11,6 +11,7 @@ public enum GateType
     Mid,
     Good,
 }
+
 public class Gate : MonoBehaviour
 {
     [SerializeField] private Slider currentLoadSlider;
@@ -21,7 +22,7 @@ public class Gate : MonoBehaviour
     [SerializeField] private float clearDelay = 3f;
     [SerializeField] private ParticleSystem magCir;
     [SerializeField] private ParticleSystem soulRise;
-
+    [SerializeField] private GameObject overflowNotice;
     private List<SoulData> sortedSouls = new List<SoulData>();
     private int currentLoad;
 
@@ -29,25 +30,30 @@ public class Gate : MonoBehaviour
     public bool CanClear => currentLoad >= capacity;
     public bool IsOverflow => currentLoad > capacity + tolerance;
 
-    public event Action<GateType, List<SortedSoul>,bool> OnCleared;
+    public event Action<GateType, List<SortedSoul>, bool> OnCleared;
     public event Action<GateType> OnSoulPlaced;
     public event Action<GateType> OnClearStarted;
 
     private void Awake()
     {
         currentLoadSlider.maxValue = capacity;
+        UpdateLoadUI();
     }
-    private void Start()
+
+    // The only place that writes the load board: slider + "current/capacity".
+    private void UpdateLoadUI()
     {
-        currentLoadSlider.maxValue = capacity;
+        currentLoadSlider.value = currentLoad;
+        currentLoadText.text = $"{currentLoad}/{capacity}";
+        if (overflowNotice != null) overflowNotice.SetActive(IsOverflow);
     }
+
     public void Place(SoulData soul)
     {
         if (sortedSouls.Contains(soul)) return;
         sortedSouls.Add(soul);
         currentLoad += soul.Karma;
-        currentLoadSlider.value = currentLoad;
-        currentLoadText.text = currentLoad.ToString();
+        UpdateLoadUI();
         OnSoulPlaced?.Invoke(gateType);
         if (CanClear && !isClearing) StartCoroutine(ClearAfterDelay());
     }
@@ -70,51 +76,52 @@ public class Gate : MonoBehaviour
             Destroy(s.gameObject);
         }
         sortedSouls.Clear();
-        currentLoadSlider.value = currentLoad = 0;
-        currentLoadText.text = currentLoad.ToString();
+        currentLoad = 0;
+        UpdateLoadUI();
 
-        OnCleared?.Invoke(gateType,sentSoul,overflow);
+        OnCleared?.Invoke(gateType, sentSoul, overflow);
         isClearing = false;
 
         magCir.Stop();
         magCir.gameObject.SetActive(false);
-
         soulRise.gameObject.SetActive(false);
     }
+
     public void TakeOut()
     {
         if (sortedSouls.Count == 0) return;
-        else
-        {
-            var last = sortedSouls[sortedSouls.Count - 1];
-            sortedSouls.RemoveAt(sortedSouls.Count - 1);
-            currentLoad -= last.Karma;
-            currentLoadSlider.value = currentLoad;
-            currentLoadText.text = $"{currentLoad}";
-        }
-
+        var last = sortedSouls[sortedSouls.Count - 1];
+        sortedSouls.RemoveAt(sortedSouls.Count - 1);
+        currentLoad -= last.Karma;
+        UpdateLoadUI();
     }
+
+    // End of the work day: empty the basket without scoring it.
     public void ResetGate()
     {
         StopAllCoroutines();
         isClearing = false;
         foreach (var s in sortedSouls)
         {
-            if(soulRise != null) Destroy(s.gameObject);
+            if (s != null) Destroy(s.gameObject);
         }
         sortedSouls.Clear();
         currentLoad = 0;
-        ClearAfterDelay();
+        UpdateLoadUI();
 
+        magCir.Stop();
+        magCir.gameObject.SetActive(false);
+        soulRise.gameObject.SetActive(false);
     }
+
     public void RestoreSoul(SoulData soul)
     {
         sortedSouls.Add(soul);
         currentLoad += soul.Karma;
-        currentLoadSlider.value = currentLoad;
-        currentLoadText.text = currentLoad.ToString();
+        UpdateLoadUI();
         if (CanClear && !isClearing) StartCoroutine(ClearAfterDelay());
     }
+
     public void ExportTo(List<SavedSoul> list, int gateIndex)
     {
         foreach (SoulData soul in sortedSouls)

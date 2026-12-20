@@ -223,7 +223,11 @@ public class SaveMngt : MonoBehaviour
     {
         if (player == t) player = null;
     }
-
+    public void RecordEnding(EndingType reason)
+    {
+        if (!data.endingsAchieved.Contains(reason)) data.endingsAchieved.Add(reason);
+        WriteToDisk();
+    }
     public void ApplyPendingPosition(Transform target)
     {
         if (!hasPendingPosition) return;

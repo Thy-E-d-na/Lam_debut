@@ -936,6 +936,7 @@ MonoBehaviour:
   sounds:
   - {fileID: 11400000, guid: 682414e650c35ba4e8e5c8ea5b2a506f, type: 2}
   - {fileID: 11400000, guid: 2ecdbd91d45ac124ca186adff28b4156, type: 2}
+  randomStart: 1
 --- !u!82 &628798745
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1199,7 +1200,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1215246985094450558, guid: b6cf0fbfa29774340a25d04f98cda0a7, type: 3}
       propertyPath: limitDay
-      value: 5
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2085487781284580057, guid: b6cf0fbfa29774340a25d04f98cda0a7, type: 3}
       propertyPath: m_LocalPosition.x

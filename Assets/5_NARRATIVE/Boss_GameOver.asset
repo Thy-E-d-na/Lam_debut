@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 227c628126fc6b940a4025b138cc6895, type: 3}
+  m_Name: Boss_GameOver
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  npcName: Boss
+  soulAvt: {fileID: 0}
+  lines:
+  - This Husk serves no purpose and is but a burden.
+  - It functions poorly.
+  - Take it to the salvage yard and commit it to ruin!
+  autoNext: 
+  autoNextDelay: 1.5
+  typingSpeed: 0.05
+  typingSound: {fileID: 11400000, guid: c152550d4624f9a428de89c279fb82b7, type: 2}
+  voicePitch: 1
+  LamAvt: {fileID: 0}
+  LamResponses: 

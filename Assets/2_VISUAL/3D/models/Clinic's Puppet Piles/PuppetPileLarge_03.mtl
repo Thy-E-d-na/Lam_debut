@@ -1,0 +1,27 @@
+# Blender MTL File: 'None'
+# Material Count: 2
+
+newmtl Mat_PuppetPileLarge
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.100000 0.100000 0.100000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 0.000000
+illum 2
+map_Kd Diffuse_PuppetPileLarge.png
+map_Ks  Spec_PuppetPileLarge.png
+map_d  Diffuse_PuppetPileLarge.png
+
+newmtl Mat_PuppetPiles
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.100000 0.100000 0.100000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 0.000000
+illum 2
+map_Kd Diffuse_PuppetPile.png
+map_d  Diffuse_PuppetPile.png

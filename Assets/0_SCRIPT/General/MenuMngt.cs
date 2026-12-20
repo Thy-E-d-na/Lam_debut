@@ -8,6 +8,7 @@ public class MenuMngt : MonoBehaviour
     [SerializeField] private int menuSceneIndex = 0;
     [SerializeField] private GameObject saveButton;
     [SerializeField] private GameObject savedLabel;
+    [SerializeField] private GameObject settingPnl;
     [SerializeField] private float savedLabelTime = 1.5f;
     private float savedLabelTimer;
     private bool isMenuOpen;
@@ -68,6 +69,7 @@ public class MenuMngt : MonoBehaviour
         uiCanvas.SetActive(true);
         menuCanvas.SetActive(false);
         savedLabel.SetActive(false);
+        settingPnl.SetActive(false);
         isMenuOpen = false;
         GameMngt.gmInstance.SetPaused(false);
     }

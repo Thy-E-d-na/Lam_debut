@@ -104,6 +104,7 @@ public class CrisisSequence : MonoBehaviour
     public event Action OnReelPass;
     public event Action OnArrowWrong;
     public event Action OnReelFail;
+    public event Action OnRodBroken;
     #endregion
 
     private void Start()
@@ -310,7 +311,6 @@ public class CrisisSequence : MonoBehaviour
         else //branch FAIL
         {
             failedVfx.PlayVFX();
-            OnReelFail?.Invoke();
             foreach (Transform child in noteContainer)
             {
                 Destroy(child.gameObject);
@@ -319,12 +319,14 @@ public class CrisisSequence : MonoBehaviour
             currentLevel++;
             if (currentLevel > 5)
             {
+                OnRodBroken?.Invoke(); // NEW: the last fail breaks the rod
                 CoreMngt.CoreInstance.BrokenRod();
                 CleanupCrisis();
                 OnCrisisEnd?.Invoke();
                 GameMngt.gmInstance.SetDayTimerPaused(false);
                 return;
             }
+            OnReelFail?.Invoke(); // MOVED here: normal fail, the rod is still fine
             StartCoroutine(Delay(resolveDelay));
         }
     }

@@ -63,10 +63,18 @@ public class CoreMngt : MonoBehaviour
     [SerializeField] private int failLimit = 3;
     [SerializeField] private int interactionCount = 0;
     [SerializeField] private int interactionLimit = 3;
+    [SerializeField] private int inventoryCapacity = 6;
+    [SerializeField] private int soulPrice = 10;
+    [SerializeField] private int soulPriceStep = 1;
+    [SerializeField] private int minSoulPrice = 5;
 
+    [SerializeField] private ItemData rodItem;
+    [SerializeField] private ItemData[] allItems;
     private int passCount, failCount;
     private int daysWithoutFuel;
     private bool usedFuelToday;
+    private bool isGameOver = false;
+    private ItemData[] inventory;
 
     #endregion
 
@@ -93,6 +101,11 @@ public class CoreMngt : MonoBehaviour
     public int TotalRods => CountItem(rodItem) + (rodInHand ? 1 : 0);
     public bool TalkedToday => talkedToday;
     public bool FinalPending => interactionCount >= interactionLimit;
+    public bool IsGameOver => isGameOver;
+    public int InventorySize => inventory.Length;
+    public bool HasSpace => TotalItems < inventoryCapacity;
+    public ItemData GetSlot(int index) => inventory[index];
+    public int SoulPrice => Mathf.Max(minSoulPrice, soulPrice - soulPriceStep * (curentDay - 1));
 
     #endregion
 
@@ -109,10 +122,20 @@ public class CoreMngt : MonoBehaviour
     #endregion
 
     #region ===================== GENERAL =====================
-    private bool isGameOver = false;
-    public bool IsGameOver => isGameOver;
-    [SerializeField] private int soulPrice = 10;
-
+ 
+   
+#if UNITY_EDITOR
+    public void DebugLastDay() => curentDay = limitDay;
+    public void DebugOneFailLeft() => failCount = failLimit - 1;
+    public void DebugNoRodNoCoin()
+    {
+        for (int i = 0; i < inventory.Length; i++)
+            if (inventory[i] == rodItem) inventory[i] = null;
+        SetRodInHand(false);
+        coins = 0;
+        OnInventoryChanged?.Invoke();
+    }
+#endif
 
     #endregion
     public void SetRodInHand(bool value)
@@ -144,6 +167,7 @@ public class CoreMngt : MonoBehaviour
     }
     public void HazardDeath(EndingType reason)
     {
+        if (reason != EndingType.Drowned && reason != EndingType.Burned) return; // hazard zones only
         if (isGameOver) return;
         EndGame();
         OnGameOver?.Invoke(reason);
@@ -325,16 +349,6 @@ public class CoreMngt : MonoBehaviour
 
     #region[===================== INVENTORY & SHOP =====================]
 
-
-  
-    private ItemData[] inventory;
-    public int InventorySize => inventory.Length;
-    public bool HasSpace => TotalItems < inventoryCapacity;
-    public ItemData GetSlot(int index) => inventory[index];
-
-    [SerializeField] private int inventoryCapacity = 6;
-    [SerializeField] private ItemData rodItem;
-    [SerializeField] private ItemData[] allItems;
 
     private ItemData FindItem(int id)
     {

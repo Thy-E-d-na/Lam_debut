@@ -13,7 +13,7 @@ public class FishingSound : MonoBehaviour
     [SerializeField] private SoundData CrisisPass;     // round passed
     [SerializeField] private SoundData CrisisFail;     // round failed
     [SerializeField] private SoundData catchSound;        // soul caught
-
+    [SerializeField] private SoundData rodBreakSound;
     private Room1Controller room1;
     private BaitCaster baitCaster;
     private CrisisSequence crisis;
@@ -34,6 +34,7 @@ public class FishingSound : MonoBehaviour
         crisis.OnReelPass += PlayReelPass;
         crisis.OnReelFail += PlayReelFail;
         crisis.OnCatch += PlayCatch;
+        crisis.OnRodBroken += PlayRodBreak;
         SetupAimLoop();
     }
     private void Update()
@@ -73,11 +74,12 @@ public class FishingSound : MonoBehaviour
             crisis.OnReelPass -= PlayReelPass;
             crisis.OnReelFail -= PlayReelFail;
             crisis.OnCatch -= PlayCatch;
+            crisis.OnRodBroken -= PlayRodBreak;
         }
     }
 
-   
 
+    private void PlayRodBreak() => PlayIfSet(rodBreakSound);
     private void PlayCast() => PlayIfSet(castSound);
     private void PlaySplash(Vector3 point) => PlayIfSet(splashSound);
     private void PlayArrowCorrect(KeyCode key) => PlayIfSet(arrowCorrectSound);

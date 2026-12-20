@@ -57,14 +57,31 @@ public class GameMngt : MonoBehaviour
     private void Update()
     {
 #if UNITY_EDITOR
-        
-            if (Input.GetKeyDown(KeyCode.Keypad1)) EndDay();
-            if (Input.GetKeyDown(KeyCode.Keypad2)) CoreMngt.CoreInstance.InteractionCount();
-            if (Input.GetKeyDown(KeyCode.Keypad4)) CoreMngt.CoreInstance.SoulClassified();
-        
+
+        if (SceneManager.GetActiveScene().buildIndex != gameplaySceneIndex) return;
+
+        CoreMngt core = CoreMngt.CoreInstance;
+        if (Input.GetKeyDown(KeyCode.Keypad1)) EndDay();
+        if (Input.GetKeyDown(KeyCode.Keypad2)) core.InteractionCount();
+        if (Input.GetKeyDown(KeyCode.Keypad3)) core.SoulClassified();
+        if (Input.GetKeyDown(KeyCode.Keypad4)) TestFinal();
+        if (Input.GetKeyDown(KeyCode.Keypad5)) { core.Deadlock(); core.Deadlock(); core.Deadlock(); } // Deadlock game over, right away
+        if (Input.GetKeyDown(KeyCode.Keypad6)) { core.DebugLastDay(); EndDay(); }     // press OK on the summary -> BadEnding
+        if (Input.GetKeyDown(KeyCode.Keypad7)) { core.DebugOneFailLeft(); EndDay(); } // quota not met, press OK -> MissedQuota
+        if (Input.GetKeyDown(KeyCode.Keypad8)) core.DebugNoRodNoCoin();
+
 #endif
     }
-
+#if UNITY_EDITOR
+    // Test only: jump straight to 3 conversations and start the Final flow.
+    private void TestFinal()
+    {
+        CoreMngt core = CoreMngt.CoreInstance;
+        if (currentState != GameState.Working || core.IsGameOver) return;
+        while (!core.FinalPending) core.InteractionCount();
+        core.TryTriggerFinalEvent();
+    }
+#endif
     private void OnDestroy()
     {
         if (gmInstance != this || CoreMngt.CoreInstance == null) return;
@@ -182,11 +199,24 @@ public class GameMngt : MonoBehaviour
 
     void GameOverHandler(EndingType reason)
     {
+        bool inFinal = currentState == GameState.FinalEncounter; // must be read before ChangeState(Ending)
+
         PendingEnding = reason;
         ChangeState(GameState.Ending);
-        if (SaveMngt.SaveInstance != null) SaveMngt.SaveInstance.EndRun(reason);
-        SceneManager.LoadScene(menuSceneName);
+
+        if (SaveMngt.SaveInstance != null)
+        {
+            if (inFinal) SaveMngt.SaveInstance.RecordEnding(reason); // keep the run: Load Game restarts Final
+            else SaveMngt.SaveInstance.EndRun(reason);               // Gameplay endings wipe the run
+        }
+
+        bool hasCutscene = reason == EndingType.NoFishingRod
+                        || reason == EndingType.Deadlock
+                        || reason == EndingType.MissedQuota;
+        if (hasCutscene) PlayCutscene(new[] { gameOverJudgement, gameOverCutscene }, menuSceneName);
+        else SceneManager.LoadScene(menuSceneName);
     }
+
 
     #region[-----------Interact Menu----------] 
 
@@ -238,7 +268,34 @@ public class GameMngt : MonoBehaviour
         if (currentState != GameState.Working) return;
         ChangeState(GameState.FinalEncounter);
         if (SaveMngt.SaveInstance != null) SaveMngt.SaveInstance.SaveProgress();
-        SceneManager.LoadScene(finalSceneName);
+        PlayCutscene(new[] { finalCutsceneA, finalCutsceneB }, finalSceneName);
+    }
+    [Header("Cutscenes")]
+    [SerializeField] private string cutsceneSceneName = "Cutscene";
+    [SerializeField] private string finalCutsceneA = "Judgement";
+    [SerializeField] private string gameOverJudgement = "Judgement_GO";
+    [SerializeField] private string finalCutsceneB = "Execution";
+    [SerializeField] private string gameOverCutscene = "GameOver";
+
+    public string[] PendingCutscenes { get; private set; }
+    public string AfterCutsceneScene { get; private set; }
+
+    // Loads the Cutscene scene, which plays these states then loads nextScene.
+    public void PlayCutscene(string[] states, string nextScene)
+    {
+        if (IsPaused) SetPaused(false);
+        PendingCutscenes = states;
+        AfterCutsceneScene = nextScene;
+        SceneManager.LoadScene(cutsceneSceneName);
+    }
+
+    // Called by the Cutscene scene when it ends or is skipped.
+    public void FinishCutscene()
+    {
+        string next = AfterCutsceneScene;
+        PendingCutscenes = null;
+        AfterCutsceneScene = null;
+        SceneManager.LoadScene(next);
     }
 
     #endregion

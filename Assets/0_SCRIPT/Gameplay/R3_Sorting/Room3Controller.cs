@@ -43,6 +43,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
     [SerializeField] private GameObject readyCam;
     [SerializeField] private KarmaScale scale;
     [SerializeField] private Transform plate;
+    [SerializeField] private Collider aimArea;
     public bool isInRoom3;
     public bool isInSortingSession;
 
@@ -128,7 +129,14 @@ public class Room3Controller : MonoBehaviour, IRoomController
         }
 
         reticle3.SetActive(phase == SortingPhase.SortAiming);
+
         Vector3 pos = player.transform.position + player.transform.forward * reticleStartDistance;
+        if (aimArea != null)
+        {
+            pos.y = aimArea.bounds.center.y;                               // compare only the horizontal position
+            pos = aimArea.ClosestPoint(pos);                               // outside: pulled onto the edge, inside: unchanged
+            pos = Vector3.MoveTowards(pos, aimArea.bounds.center, 0.5f);   // step a little inward, off the edge
+        }
         pos.y = reticleHeight;
         reticle3.transform.position = pos;
     }
@@ -237,6 +245,7 @@ public class Room3Controller : MonoBehaviour, IRoomController
             if (soul != null && Matches(soul.tag, gate)) core.SoulClassified();
             else core.Deadlock();
         }
+        if (overflow) core.Deadlock();
     }
 
     private bool Matches(SoulTag tag, GateType gate)
