@@ -85,7 +85,8 @@ public class Room1Controller : MonoBehaviour, IRoomController
     }
     public void Freeze()
     {
-
+        if (isFishingSessionActive)
+            StopFishing();
     }
     #endregion
 

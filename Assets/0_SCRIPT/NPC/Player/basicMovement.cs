@@ -20,11 +20,23 @@ public class basicMovement : MonoBehaviour, IMovementState
     private CharacterController charCtrl;
     private float gravity = -9.81f;
     [SerializeField] private float speed = 5f;
-    [SerializeField] private float jumpForce;
-    [SerializeField] private float rotateForce;
+    [SerializeField] private float jumpForce = 2f;
+    private float rotateForce = 4f;
     private InputAction moveAction;
     [SerializeField] private InputActionReference jumpAction;
+    public float RotForce
+    {
+        get => rotateForce;
+        set => rotateForce = value;
+    }
+    [SerializeField] private float maxLevitation = 5f;
+    [SerializeField] private float levitation = 3f;
 
+    public float Levitation
+    {
+        get => levitation;
+        set => levitation = Mathf.Clamp(value, 0.1f, maxLevitation);
+    }
 
     Vector3 velocity;
     bool blockMove, blockRotate, blockJump;
@@ -63,9 +75,11 @@ public class basicMovement : MonoBehaviour, IMovementState
     void Move()
     {
         float mult = speedMod != null ? speedMod.Multiplier : 1f;
-        velocity.y += gravity * Time.deltaTime;
+       
         var input = moveAction.ReadValue<Vector2>();
-
+        if (charCtrl.isGrounded && velocity.y < 0f) velocity.y = -2f;
+        float g = gravity * (maxLevitation / levitation);
+        velocity.y += g * Time.deltaTime;
         var dir = blockMove ? Vector3.zero : (transform.forward * input.y);
         var rot = blockRotate ? Vector3.zero : (transform.right * input.x).normalized;
 
@@ -73,7 +87,7 @@ public class basicMovement : MonoBehaviour, IMovementState
 
         if (!blockJump && charCtrl.isGrounded && jumpAction.action.WasPressedThisFrame())
         {
-            velocity.y = Mathf.Sqrt(jumpForce * -2f * gravity);
+            velocity.y = Mathf.Sqrt(jumpForce * -2f * g);
         }
         if (rot != Vector3.zero)
         {

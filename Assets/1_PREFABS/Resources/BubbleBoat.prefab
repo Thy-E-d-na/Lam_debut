@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7259574674624567850}
   - component: {fileID: 5092164534346968572}
   - component: {fileID: 6193125308321579569}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: BubbleBoat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -147,9 +147,9 @@ MonoBehaviour:
   ItemName: 
   Describe: The Bubble Vessel permits thee to descend into the depths.
   offsetOnPlayer: {x: 0, y: 1, z: 0}
-  bob: {fileID: 7259574674624567850}
   lifeOutsideWater: 5
   waterCheckRadius: 0.3
+  vfx: {fileID: 0}
 --- !u!114 &6193125308321579569
 MonoBehaviour:
   m_ObjectHideFlags: 0

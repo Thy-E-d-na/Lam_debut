@@ -7,7 +7,7 @@ public class StaffSound : MonoBehaviour
     [SerializeField] private SoundData appearSound;       // staff appears, the chase begins
     [SerializeField] private SoundData chaseLoop;         // loops while the staff moves
     [SerializeField] private float moveThreshold = 0.2f;  // speed below this counts as standing still
-
+    private Vector3 lastPos;
     private NavMeshAgent agent;
     private AudioSource source;
 
@@ -21,6 +21,7 @@ public class StaffSound : MonoBehaviour
     {
         agent = GetComponentInParent<NavMeshAgent>();
         source = GetComponent<AudioSource>();
+        lastPos = transform.position;
         if (chaseLoop == null || chaseLoop.Clip == null) return;
 
         source.clip = chaseLoop.Clip;
@@ -35,11 +36,8 @@ public class StaffSound : MonoBehaviour
     {
         if (source == null || source.clip == null || agent == null) return;
 
-        bool moving = agent.enabled
-                      && agent.velocity.magnitude > moveThreshold
-                      && Time.timeScale > 0f;
-
-        if (moving && !source.isPlaying) source.UnPause();
-        else if (!moving && source.isPlaying) source.Pause();
+        float speed = (transform.position - lastPos).magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
+        lastPos = transform.position;
+        bool moving = speed > moveThreshold && Time.timeScale > 0f;
     }
 }

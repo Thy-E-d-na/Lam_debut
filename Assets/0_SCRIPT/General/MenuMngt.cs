@@ -16,7 +16,11 @@ public class MenuMngt : MonoBehaviour
     private InteractCheck interact;
     private PlayerTeleporter teleporter;
 
-
+    private bool CanOpenMenu()
+    {
+        var gm = GameMngt.gmInstance;
+        return gm.currentState != GameState.Shop && !gm.IsInteractMenuOpen;
+    }
     private void Start()
     {
         menuCanvas.SetActive(false);
@@ -32,13 +36,10 @@ public class MenuMngt : MonoBehaviour
             savedLabelTimer -= Time.unscaledDeltaTime;
             if (savedLabelTimer <= 0f) savedLabel.SetActive(false);
         }
-
         if (TutorialState.IsOpen) return;
+        if (!isMenuOpen && Input.GetKeyDown(KeyCode.Escape) && CanOpenMenu()) OpenMenu();
 
-        if (!Input.GetKeyDown(KeyCode.Escape)) return;
 
-        if (isMenuOpen) Resume();
-        else if (GameMngt.gmInstance.currentState != GameState.Shop) OpenMenu();
     }
     private bool CanSave
     {

@@ -40,6 +40,13 @@ public class SoulThrower : MonoBehaviour
             yield break;
         }
         soul.transform.position = end;
+
+        yield return new WaitForFixedUpdate();
+        if (soul == null)
+        {
+            OnSoulLanded?.Invoke(null);
+            yield break;
+        }
         OnSoulLanded?.Invoke(soul);
     }
 }

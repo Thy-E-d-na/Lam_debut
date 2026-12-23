@@ -33,7 +33,7 @@ public class Gate : MonoBehaviour
     public event Action<GateType, List<SortedSoul>, bool> OnCleared;
     public event Action<GateType> OnSoulPlaced;
     public event Action<GateType> OnClearStarted;
-
+    public bool Has(SoulData soul) => sortedSouls.Contains(soul);
     private void Awake()
     {
         currentLoadSlider.maxValue = capacity;

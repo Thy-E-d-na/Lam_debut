@@ -268,18 +268,34 @@ public class Room3Controller : MonoBehaviour, IRoomController
     #endregion
 
     #region||-------THROW------||
+    [Header("LostSoul")]
+    [SerializeField] private float flyAwayRadius = 1.5f;
+    [SerializeField] private float flyAwayHeight = 50f;
+    [SerializeField] private float flyAwayDuration = 2f;
 
     [Header("Throw")]
     [SerializeField] private SoulThrower thrower;
     [SerializeField] private SortingAimController aim;
     void HandleSoulLanded(SoulData s)
     {
+        if (s != null && !IsInAnyGate(s))
+            HandleMissedSoul(s);
         if (bag.Count == 0) StopSorting();
         else SetPhase(SortingPhase.SortAiming);
 
     }
 
-
+    void HandleMissedSoul(SoulData soul)
+    {
+        soul.isThrown = false;
+        soul.gameObject.AddComponent<LostSoul>().Begin(flyAwayRadius, flyAwayHeight, flyAwayDuration);
+    }
+    bool IsInAnyGate(SoulData soul)
+    {
+        foreach (var gate in gates)
+            if (gate.Has(soul)) return true;
+        return false;
+    }
 
     private void OnDestroy()
     {
