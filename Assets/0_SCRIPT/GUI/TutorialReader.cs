@@ -27,11 +27,28 @@ public class TutorialReader : MonoBehaviour
 
     private void Update()
     {
-        if (!isOpen || Time.frameCount == openedFrame) return;
+        if (!isOpen)
+        {
+            // Q opens the guide from anywhere in Gameplay
+            if (Input.GetKeyDown(KeyCode.Q) && CanOpenByKey()) Open();
+            return;
+        }
+        if (Time.frameCount == openedFrame) return;
 
         if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) ShowPage(index + 1);
         if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) ShowPage(index - 1);
-        if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Backspace) || Input.GetKeyDown(KeyCode.Escape)) Close();
+        if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Q)
+            || Input.GetKeyDown(KeyCode.Backspace) || Input.GetKeyDown(KeyCode.Escape)) Close();
+    }
+
+    // Same rule as the Esc menu: not while paused or while the shop/portal menu is open
+    private bool CanOpenByKey()
+    {
+        var gm = GameMngt.gmInstance;
+        return gm != null
+            && !gm.IsPaused
+            && !gm.IsInteractMenuOpen
+            && gm.currentState != GameState.DaySummary;
     }
 
     private void ShowPage(int i)

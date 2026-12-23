@@ -14,10 +14,8 @@ public class CursorController : MonoBehaviour
     private void Update()
     {
         var gm = GameMngt.gmInstance;
-        bool show = gm.currentState == GameState.DaySummary 
-                    || gm.IsInteractMenuOpen
-                    || gm.IsPaused
-                    || (portalMenu != null && portalMenu.IsOpen);
+        bool show = gm.currentState == GameState.DaySummary
+                    || gm.IsPaused;
         Cursor.lockState = show ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = show;
     }

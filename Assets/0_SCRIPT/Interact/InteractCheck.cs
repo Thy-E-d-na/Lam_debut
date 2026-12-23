@@ -39,7 +39,8 @@ public class InteractCheck : MonoBehaviour //= class PlayerInteract
             return;
         }
         bool soulTakesE = false;
-        if (GameMngt.gmInstance != null && GameMngt.gmInstance.IsInteractMenuOpen)
+        if ((GameMngt.gmInstance != null && GameMngt.gmInstance.IsInteractMenuOpen) 
+            || TutorialState.IsOpen)
         {
             ShowWorldPrompt(null);
             DescribeToggle(false);

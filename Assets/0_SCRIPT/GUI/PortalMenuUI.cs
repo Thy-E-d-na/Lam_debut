@@ -1,59 +1,77 @@
+using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
-using System;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
 public class PortalMenuUI : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
-    [SerializeField] private Transform container;
-    [SerializeField] private Button buttonPrefab;
+    [SerializeField] private Button[] buttons; 
     [SerializeField] private SoundData teleportSound;
 
     private Action chosenCallback;
     private PlayerTeleporter teleporter;
-    private Button firstButton;
+    private Portal[] current;
+    private int count;
+
     public bool IsOpen => panel.activeSelf;
 
     private void Start()
     {
         teleporter = FindAnyObjectByType<PlayerTeleporter>();
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            int index = i;
+            buttons[i].onClick.AddListener(() => Choose(index));
+        }
         SetVisible(false);
     }
 
     private void Update()
     {
         if (!IsOpen) return;
-        if (Input.GetKeyDown(KeyCode.Backspace))
-        {
-            Close();
-            return;
-        }
+        if (Input.GetKeyDown(KeyCode.Backspace)) { Close(); return; }
 
-        if (EventSystem.current.currentSelectedGameObject == null && firstButton != null)
-            EventSystem.current.SetSelectedGameObject(firstButton.gameObject);
+        var selected = EventSystem.current.currentSelectedGameObject;
+        if (count > 0 && (selected == null || !selected.activeInHierarchy))
+            EventSystem.current.SetSelectedGameObject(buttons[0].gameObject);
     }
 
     public void Open(Portal[] list, Action onChosen = null)
     {
+        current = list;
         chosenCallback = onChosen;
-        firstButton = null;
-        foreach (Transform child in container) Destroy(child.gameObject);
+        count = Mathf.Min(list.Length, buttons.Length);
+        if (list.Length > buttons.Length) Debug.LogWarning("PortalMenuUI: not enough buttons");
 
-        foreach (Portal dest in list)
+        for (int i = 0; i < buttons.Length; i++)
         {
-            Button b = Instantiate(buttonPrefab, container);
-            b.GetComponentInChildren<TMP_Text>().text = dest.PortalName;
-            b.onClick.AddListener(() => Choose(dest));
-            if (firstButton == null) firstButton = b;
+            bool used = i < count;
+            buttons[i].gameObject.SetActive(used);
+            if (used) buttons[i].GetComponentInChildren<TMP_Text>().text = list[i].PortalName;
         }
+        LinkNavigation();
 
         SetVisible(true);
-        EventSystem.current.SetSelectedGameObject(firstButton.gameObject);
+        if (count > 0) EventSystem.current.SetSelectedGameObject(buttons[0].gameObject);
     }
 
-    private void Choose(Portal dest)
+    private void LinkNavigation()
     {
+        for (int i = 0; i < count; i++)
+        {
+            var nav = new Navigation { mode = Navigation.Mode.Explicit };
+            nav.selectOnUp = buttons[(i - 1 + count) % count];
+            nav.selectOnDown = buttons[(i + 1) % count];
+            buttons[i].navigation = nav;
+        }
+    }
+
+    private void Choose(int index)
+    {
+        if (current == null || index >= count) return;
+        Portal dest = current[index];
         Close();
         SoundMngt.Play(teleportSound);
         teleporter.TeleportTo(dest.ArrivalPoint);

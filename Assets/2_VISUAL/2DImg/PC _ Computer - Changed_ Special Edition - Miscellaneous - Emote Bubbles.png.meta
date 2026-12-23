@@ -139,10 +139,10 @@ TextureImporter:
       name: PC _ Computer - Changed_ Special Edition - Miscellaneous - Emote Bubbles_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 34
-        width: 32
-        height: 32
+        x: 4
+        y: 42
+        width: 26
+        height: 21
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -161,10 +161,10 @@ TextureImporter:
       name: PC _ Computer - Changed_ Special Edition - Miscellaneous - Emote Bubbles_1
       rect:
         serializedVersion: 2
-        x: 34
-        y: 34
-        width: 32
-        height: 32
+        x: 37
+        y: 42
+        width: 26
+        height: 21
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

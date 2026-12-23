@@ -24,7 +24,7 @@ public class FinMovement : MonoBehaviour, IMovementState
     private void Start()
     {
         charCtrl = GetComponent<CharacterController>();
-        moveAction = InputSystem.actions["Move"];
+        moveAction = InputSystem.actions["FinalMove"];
         speedMod = GetComponent<SpeedModifier>();
 
     }
