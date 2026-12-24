@@ -1,5 +1,5 @@
+using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class cursorMove : MonoBehaviour
 {
@@ -7,11 +7,12 @@ public class cursorMove : MonoBehaviour
     bool endorse = false;
     Vector3 screenPos, mousePos;
     [SerializeField] private GameObject endorseStamp;
-    [SerializeField] private GameObject nextBtn;
 
     [Header("Sound")]
-    [SerializeField] private SoundData pressSound; // NEW: optional, right when clicking (lift the stamp)
-    [SerializeField] private SoundData stampSound; // NEW: stamp hits the paper (mark appears)
+    [SerializeField] private SoundData pressSound; // right when clicking (lift the stamp)
+    [SerializeField] private SoundData stampSound; // stamp hits the paper (mark appears)
+
+    public event Action OnStamped; // fired once the stamp mark is on the paper
 
     private void Start()
     {
@@ -23,24 +24,11 @@ public class cursorMove : MonoBehaviour
     private void Update()
     {
         Move();
-        if (!endorse)
+        if (!endorse && Input.GetMouseButtonDown(0))
         {
-            if (Input.GetMouseButtonDown(0))
-            {
-                _anim.SetTrigger("Stamp");
-                endorse = true;
-                if (pressSound != null) SoundMngt.Play(pressSound); // NEW
-                if (Input.GetMouseButtonDown(0))
-                {
-                    _anim.SetTrigger("Stamp");
-                    endorse = true;
-                    if (pressSound != null) SoundMngt.Play(pressSound);
-                }
-            }
-        }
-        if (endorse)
-        {
-            nextBtn.SetActive(true);
+            _anim.SetTrigger("Stamp");
+            endorse = true;
+            if (pressSound != null) SoundMngt.Play(pressSound);
         }
     }
 
@@ -52,15 +40,12 @@ public class cursorMove : MonoBehaviour
         transform.position = mousePos;
     }
 
-   public void Stamp()
+    // Called by the animation event when the stamp hits the paper
+    public void Stamp()
     {
         var pos = new Vector3(-0.5f, 0.5f, 1f);
         Instantiate(endorseStamp, transform.position + pos, Quaternion.identity);
         if (stampSound != null) SoundMngt.Play(stampSound);
-    }
-
-    public void Go()
-    {
-        SceneManager.LoadScene(2);
+        OnStamped?.Invoke();
     }
 }
