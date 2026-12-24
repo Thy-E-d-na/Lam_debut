@@ -351,6 +351,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8824174579450275749, guid: 731da922204fe9f4883c6741c55f129d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8421301404681295128}
+    - targetCorrespondingSourceObject: {fileID: 8824174579450275749, guid: 731da922204fe9f4883c6741c55f129d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7326409874487193776}
   m_SourcePrefab: {fileID: 100100000, guid: 731da922204fe9f4883c6741c55f129d, type: 3}
 --- !u!4 &7037297602649820156 stripped
 Transform:
@@ -393,6 +396,18 @@ MonoBehaviour:
   speedMul: 1.2
   deltaY: 5
   speedMul_PoolFish: 0
+--- !u!114 &7326409874487193776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701806612756222278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab372b535b6904e47b30661fe28eb13a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fish_Soul
 --- !u!1001 &1219186470002842866
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -467,6 +482,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1624880245541680465, guid: 8b9517c8d55a4c246ba7fb490fd65642, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1439769173835069936}
+    - targetCorrespondingSourceObject: {fileID: 1624880245541680465, guid: 8b9517c8d55a4c246ba7fb490fd65642, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 672566789126062146}
   m_SourcePrefab: {fileID: 100100000, guid: 8b9517c8d55a4c246ba7fb490fd65642, type: 3}
 --- !u!1 &461566579939010979 stripped
 GameObject:
@@ -504,6 +522,18 @@ MonoBehaviour:
   speedMul: 1.2
   deltaY: 5
   speedMul_PoolFish: 0
+--- !u!114 &672566789126062146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 461566579939010979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab372b535b6904e47b30661fe28eb13a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fish_Soul
 --- !u!4 &949134684468851481 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2145801764387942379, guid: 8b9517c8d55a4c246ba7fb490fd65642, type: 3}
@@ -571,6 +601,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5318854415759809061, guid: a5b0cc7536b2d3b489b1f03d29f8a4b2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8847520955604525099}
+    - targetCorrespondingSourceObject: {fileID: 5318854415759809061, guid: a5b0cc7536b2d3b489b1f03d29f8a4b2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4426074904906863571}
   m_SourcePrefab: {fileID: 100100000, guid: a5b0cc7536b2d3b489b1f03d29f8a4b2, type: 3}
 --- !u!1 &6193560177881627152 stripped
 GameObject:
@@ -608,6 +641,18 @@ MonoBehaviour:
   speedMul: 1.2
   deltaY: 5
   speedMul_PoolFish: 0
+--- !u!114 &4426074904906863571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6193560177881627152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab372b535b6904e47b30661fe28eb13a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fish_Soul
 --- !u!4 &6825243194789453994 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4799585157630771359, guid: a5b0cc7536b2d3b489b1f03d29f8a4b2, type: 3}
@@ -898,6 +943,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2037896635442737439, guid: aeb5becc5466e5f45b9636d87466fbc9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1528025802072347746}
+    - targetCorrespondingSourceObject: {fileID: 2037896635442737439, guid: aeb5becc5466e5f45b9636d87466fbc9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7615064240686413217}
   m_SourcePrefab: {fileID: 100100000, guid: aeb5becc5466e5f45b9636d87466fbc9, type: 3}
 --- !u!1 &4621718133665812154 stripped
 GameObject:
@@ -920,6 +968,18 @@ MonoBehaviour:
   speedMul: 1.2
   deltaY: 10
   speedMul_PoolFish: 0
+--- !u!114 &7615064240686413217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4621718133665812154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab372b535b6904e47b30661fe28eb13a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fish_Soul
 --- !u!4 &5433721091905393664 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1658380871804611493, guid: aeb5becc5466e5f45b9636d87466fbc9, type: 3}

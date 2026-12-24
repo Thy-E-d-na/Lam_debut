@@ -35,24 +35,28 @@ public struct NoteData
 [RequireComponent(typeof(RhythmController))]
 public class CrisisSequence : MonoBehaviour
 {
-    //private readonly LevelData[] levelData =
-    //{
-    //    new LevelData { lv = 1, speedMulti = 1f,   notesCount = 1 }, //5f
-    //    new LevelData { lv = 2, speedMulti = 0.8f, notesCount = 2 }, //4.5f
-    //    new LevelData { lv = 3, speedMulti = 0.6f,   notesCount = 3 }, //4f
-    //    new LevelData { lv = 4, speedMulti = 0.4f,   notesCount = 4 }, //3f
-    //    new LevelData { lv = 5, speedMulti = 0.2f, notesCount = 5 }, //2.5f
-    //};
+    [Header("Speed sets by hands near bait")]
+    [SerializeField] private float handCountRadius = 20f;
+    [SerializeField] private int fewHands = 3;   // fewer than this -> slow set
+    [SerializeField] private int manyHands = 5;  // more than this -> fast set
+    private readonly LevelData[] slowSet =
+    {
+        new LevelData { lv = 1, speedMulti = 0.8f,   notesCount = 1 }, //5f
+        new LevelData { lv = 2, speedMulti = 0.75f, notesCount = 2 }, //4.5f
+        new LevelData { lv = 3, speedMulti = 0.6f,   notesCount = 3 }, //4f
+        new LevelData { lv = 4, speedMulti = 0.5f,   notesCount = 4 }, //3f
+        new LevelData { lv = 5, speedMulti = 0.4f, notesCount = 5 }, //2.5f
+    };
 
-    //private readonly LevelData[] levelData =
-    //{
-    //    new LevelData { lv = 1, speedMulti = 0.8f,   notesCount = 1 }, //5f
-    //    new LevelData { lv = 2, speedMulti = 0.75f, notesCount = 2 }, //4.5f
-    //    new LevelData { lv = 3, speedMulti = 0.7f,   notesCount = 3 }, //4f
-    //    new LevelData { lv = 4, speedMulti = 0.65f,   notesCount = 4 }, //3f
-    //    new LevelData { lv = 5, speedMulti = 0.5f, notesCount = 5 }, //2.5f
-    //};
-    private readonly LevelData[] levelData =
+    private readonly LevelData[] medSet =
+    {
+        new LevelData { lv = 1, speedMulti = 1f,   notesCount = 1 }, //5f
+        new LevelData { lv = 2, speedMulti = 0.8f, notesCount = 2 }, //4.5f
+        new LevelData { lv = 3, speedMulti = 0.7f,   notesCount = 3 }, //4f
+        new LevelData { lv = 4, speedMulti = 0.65f,   notesCount = 4 }, //3f
+        new LevelData { lv = 5, speedMulti = 0.5f, notesCount = 5 }, //2.5f
+    };
+    private readonly LevelData[] fastSet =
     {
         new LevelData { lv = 1, speedMulti = 1.5f,   notesCount = 1 }, //5f
         new LevelData { lv = 2, speedMulti = 1.2f, notesCount = 2 }, //4.5f
@@ -60,7 +64,15 @@ public class CrisisSequence : MonoBehaviour
         new LevelData { lv = 4, speedMulti = 0.8f,   notesCount = 4 }, //3f
         new LevelData { lv = 5, speedMulti = 0.6f, notesCount = 5 }, //2.5f
     };
-
+    private readonly LevelData[] hyperSet =
+    {
+        new LevelData { lv = 1, speedMulti = 1.8f,   notesCount = 1 }, //5f
+        new LevelData { lv = 2, speedMulti = 1.5f, notesCount = 2 }, //4.5f
+        new LevelData { lv = 3, speedMulti = 1.2f,   notesCount = 3 }, //4f
+        new LevelData { lv = 4, speedMulti = 1f,   notesCount = 4 }, //3f
+        new LevelData { lv = 5, speedMulti = 0.8f, notesCount = 5 }, //2.5f
+    };
+    private LevelData[] currentSet;
     private static readonly Dictionary<int, KeyCode> Note = new Dictionary<int, KeyCode>
     {
         { 0, KeyCode.UpArrow },
@@ -109,6 +121,7 @@ public class CrisisSequence : MonoBehaviour
 
     private void Start()
     {
+        currentSet = fastSet;
         currentLevel = 1;
         rhythmController = GetComponent<RhythmController>();
         baitCaster = GetComponent<BaitCaster>();
@@ -136,7 +149,7 @@ public class CrisisSequence : MonoBehaviour
             return;
         }
     }
-    private LevelData GetLvData(int n) => levelData[n - 1];
+    private LevelData GetLvData(int n) => currentSet[n - 1];
 
     private void OnDestroy()
     {
@@ -145,10 +158,21 @@ public class CrisisSequence : MonoBehaviour
         room1.OnSessionEnd -= AbortCrisis;
     }
 
-
-
     #region ||-------Set up--------||
-    void HandleBaitLanded(Vector3 p) => StartCrisis();
+    [SerializeField] private int crowdHands = 8; // more than this -> hyper set
+    void HandleBaitLanded(Vector3 p)
+    {
+        int nearHands = Fish_Soul.CountNear(p, handCountRadius);
+        string setName;
+
+        if (nearHands < fewHands) { currentSet = slowSet; setName = "slow"; }   // 0-2 hands
+        else if (nearHands <= manyHands) { currentSet = medSet; setName = "med"; }    // 3-5 hands
+        else if (nearHands <= crowdHands) { currentSet = fastSet; setName = "fast"; }   // 6-8 hands
+        else { currentSet = hyperSet; setName = "hyper"; }  // 9+ hands
+
+        Debug.Log($"[Crisis] hands near bait: {nearHands} -> {setName} set");
+        StartCrisis();
+    }
     private void StartCrisis()
     {
         GameMngt.gmInstance.SetDayTimerPaused(true);
